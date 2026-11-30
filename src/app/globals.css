@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/*
+ * My Yuvan design tokens.
+ * In Tailwind v4 this @theme block is the Tailwind config: every token becomes
+ * both a utility (bg-teal-deep, text-saffron, font-display…) and a CSS variable
+ * (--color-teal-deep…). Change a colour here and it updates everywhere.
+ */
+@theme {
+  --color-teal-deep: #15332f; /* main dark: overlays, dark sections, footer */
+  --color-teal: #1f4a45; /* secondary dark, cards on dark */
+  --color-cream: #f6efe3; /* page background */
+  --color-beige: #ece4d8; /* alternate section background */
+  --color-saffron: #e3a33b; /* highlights, numbers, icons, script labels on dark */
+  --color-coral: #d9503a; /* accents, decorative dots, active pill outlines */
+  --color-coral-strong: #c4432f; /* buttons & active pills: white text passes WCAG AA (5:1) */
+  --color-ink: #1e2523; /* body text on light */
+  --color-ink-soft: #4a524f; /* secondary text on light (7.4:1 on cream) */
+
+  --shadow-soft: 0 10px 30px -12px rgb(21 51 47 / 0.18);
+  --shadow-lift: 0 22px 45px -18px rgb(21 51 47 / 0.32);
+
+  --animate-hero-in: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drawer-in: drawer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Fonts come from next/font (see app/layout.tsx), so map them inline. */
+@theme inline {
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-script: var(--font-parisienne), cursive;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Uppercase, generously tracked serif heading used for H1/H2. */
+@utility heading-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+}
+
+/* Arched hero bottom edge (convex curve). */
+@utility curve-bottom {
+  clip-path: ellipse(140% 100% at 50% 0%);
+}
+
+@utility curve-top {
+  clip-path: ellipse(140% 100% at 50% 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: var(--color-teal-deep);
+  }
+
+  /* Two-tone ring: coral outline reads on light sections, white halo on dark ones. */
+  :focus-visible {
+    outline: 3px solid var(--color-coral-strong);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Hide scrollbar on horizontal carousels while keeping them scrollable. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

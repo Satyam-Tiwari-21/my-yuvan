@@ -1,0 +1,30 @@
+import { MembershipCta } from "@/components/sections/MembershipCta";
+import { PageHero } from "@/components/sections/PageHero";
+import { Container, Section } from "@/components/ui/Section";
+import { EventsBrowser } from "@/features/events/EventsBrowser";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Signature Events",
+  description:
+    "Fifteen My Yuvan signature events across culture, sport, careers, celebration and travel, from YPL cricket and KBC Quiz to Adab Ki Mehfil and our Overseas Trip.",
+  path: "/events",
+});
+
+export default function EventsPage() {
+  return (
+    <>
+      <PageHero
+        script="Moments"
+        title="Signature Events"
+        intro="Culture, sport, careers, celebration and travel. Fifteen signature events that bring the community together all year."
+      />
+      <Section className="pt-16! sm:pt-20!">
+        <Container>
+          <EventsBrowser />
+        </Container>
+      </Section>
+      <MembershipCta background="bg-cream" />
+    </>
+  );
+}
