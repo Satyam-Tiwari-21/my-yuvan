@@ -95,8 +95,13 @@ export const navLinks = [
 ] as const;
 
 /** Absolute site URL, used for metadata, sitemap and Open Graph. */
+/** The live address. Canonical links, the sitemap and share previews always point here. */
+export const PRODUCTION_URL = "https://myyuvan.com";
+
+/**
+ * Absolute site URL for metadata, sitemap, Open Graph and admin links in staff emails.
+ * NEXT_PUBLIC_SITE_URL overrides it; on Vercel (including preview deployments) it is the
+ * live domain, so previews never compete with the real site in search results.
+ */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? PRODUCTION_URL : "http://localhost:3000");

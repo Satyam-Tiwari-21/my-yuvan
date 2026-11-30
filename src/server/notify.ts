@@ -8,7 +8,7 @@ import type { Submission } from "./db/types";
  *
  * Email via Resend (free tier) when these are set:
  *   RESEND_API_KEY      API key from resend.com
- *   ALERT_EMAIL_FROM    a sender on your verified domain, e.g. "My Yuvan <alerts@yourdomain.com>"
+ *   ALERT_EMAIL_FROM    a sender on your verified domain, e.g. "My Yuvan <alerts@myyuvan.com>"
  *   ALERT_EMAIL_TO      default recipients, comma-separated
  *   ALERT_EMAIL_<ROLE>  optional per-team recipients, e.g. ALERT_EMAIL_WELFARE=a@x.com,b@y.com
  *                       (roles: MEMBERSHIP, EVENTS, MATCHMAKING, WELFARE, BUSINESS, CAREERS, PARTNERSHIPS, GENERAL)

@@ -38,7 +38,7 @@ As soon as both keys are set, the site uses Supabase automatically. No code chan
 Run from the project folder (with the Supabase keys in `.env.local`):
 
 ```bash
-node scripts/staff.mjs add --email you@yourdomain.com --name "Your Name" --roles admin
+node scripts/staff.mjs add --email you@example.com --name "Your Name" --roles admin
 ```
 
 A temporary password is printed **once**. Share it privately and ask the person to keep it safe. Run the same command again to reset a password.

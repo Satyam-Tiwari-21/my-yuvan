@@ -178,7 +178,7 @@ Each one re-validates with the same Zod schema the form uses, then calls `send()
 
 1. Push this folder to a GitHub repository.
 2. In Vercel: **Add New → Project →** import the repo. The framework is auto-detected as Next.js; keep the default build settings.
-3. Optional: under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final domain (e.g. `https://www.myyuvan.com`). Without it, the site uses Vercel's production URL for canonical links, the sitemap and share images.
+3. Optional: under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to `https://myyuvan.com` (already the default on Vercel). Without it, the site uses Vercel's production URL for canonical links, the sitemap and share images.
 4. Deploy. Every push to the main branch redeploys automatically.
 5. To use a custom domain: **Settings → Domains**.
 
@@ -209,7 +209,7 @@ Everything below is clearly marked in the UI and/or code. Nothing has been inven
 | **Privacy policy page** | not built | Recommended before launch, especially for the matrimony biodata form |
 | **Social media URLs** | `src/data/site.ts` → `social` | Not supplied; icons shown as inactive placeholders |
 | **Logo & favicon** | `Wordmark.tsx`, `src/app/icon.svg` | Text wordmark and placeholder monogram |
-| **Production domain** | `NEXT_PUBLIC_SITE_URL` | Not set |
+| **Production domain** | `src/data/site.ts` → `PRODUCTION_URL` | **myyuvan.com** (GoDaddy). DNS still to be pointed at Vercel |
 | **Form backend** | `src/lib/api.ts` | Simulated; submissions are only logged in the browser console |
 
 ## Not in Phase 1 (by design)
