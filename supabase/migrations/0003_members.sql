@@ -27,3 +27,10 @@ create index if not exists submissions_phone_idx on public.submissions ((payload
 
 alter table public.memberships enable row level security;
 alter table public.member_otps enable row level security;
+
+-- Permissions: only the website's server (service_role) may use these tables.
+-- Works whether or not "Grant API access to new tables automatically" was ticked.
+revoke all on table public.memberships from anon, authenticated;
+grant select, insert, update, delete on table public.memberships to service_role;
+revoke all on table public.member_otps from anon, authenticated;
+grant select, insert, update, delete on table public.member_otps to service_role;

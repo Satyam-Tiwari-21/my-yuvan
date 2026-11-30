@@ -46,3 +46,12 @@ create table if not exists public.staff (
 alter table public.submissions enable row level security;
 alter table public.submission_notes enable row level security;
 alter table public.staff enable row level security;
+
+-- Permissions: only the website's server (service_role) may use these tables.
+-- Works whether or not "Grant API access to new tables automatically" was ticked.
+revoke all on table public.submissions from anon, authenticated;
+grant select, insert, update, delete on table public.submissions to service_role;
+revoke all on table public.submission_notes from anon, authenticated;
+grant select, insert, update, delete on table public.submission_notes to service_role;
+revoke all on table public.staff from anon, authenticated;
+grant select, insert, update, delete on table public.staff to service_role;
