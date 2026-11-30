@@ -48,7 +48,8 @@ async function upsertSupabase(row) {
     method: "POST",
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // Newer Supabase secret keys (sb_secret_...) go only in "apikey"; legacy JWT keys also need Authorization.
+      ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },
