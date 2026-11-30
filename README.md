@@ -64,6 +64,18 @@ src/app/(site)/account/            # member login + dashboard
 scripts/staff.mjs
 ```
 
+## Launch switches (environment variables)
+
+All of these are off until their keys are set, so the site works without them. See `.env.example`.
+
+| Feature | Turn on with | Notes |
+|---|---|---|
+| **Bot protection** (Cloudflare Turnstile) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Invisible for most people; Cloudflare shows a check box only when unsure. Every form is verified on the server. |
+| **Staff email alerts** (Resend) | `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` (+ optional `ALERT_EMAIL_<ROLE>`) | Sent after the response, so submitting stays fast. **No personal details** in the email, only the form type, reference and an admin link. |
+| **Member login links** | `NEXT_PUBLIC_MEMBER_LOGIN=on` | Hidden on the live site until SMS is connected. Always shown in development. |
+
+Also: **sample testimonials are hidden**. The homepage section appears once a real quote (`isPlaceholder: false`) is added in `src/data/testimonials.ts`. **Director cards show a monogram** until their portraits are added.
+
 ## Run it locally
 
 Requirements: **Node.js 20.9+** (developed on Node 24) and npm.

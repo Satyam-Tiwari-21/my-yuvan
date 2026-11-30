@@ -8,6 +8,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Checkbox, Field, Fieldset, FormError, FormSuccess, Input, Select, Textarea } from "@/components/ui/Form";
 import { site } from "@/data/site";
+import { memberLoginEnabled } from "@/lib/features";
 import { verticals } from "@/data/verticals";
 import { submitMembershipApplication } from "@/lib/api";
 import {
@@ -99,9 +100,11 @@ export function MembershipForm() {
     return (
       <FormSuccess title="Thank you!" headingRef={successRef}>
         <p className="text-lg text-teal-deep">Thank you — our team will contact you within 48 hours.</p>
-        <p className="mt-2 text-sm">
-          You can check your application status any time: log in with this mobile number under <strong>Member login</strong>.
-        </p>
+        {memberLoginEnabled && (
+          <p className="mt-2 text-sm">
+            You can check your application status any time: log in with this mobile number under <strong>Member login</strong>.
+          </p>
+        )}
         <p className="mt-3 text-sm">
           Your application reference is <strong className="text-teal-deep">{reference}</strong>. If you have
           questions in the meantime, call{" "}
@@ -114,7 +117,11 @@ export function MembershipForm() {
           <ButtonLink href="/events" variant="outline">
             Explore events
           </ButtonLink>
-          <ButtonLink href="/account/login">Track your application</ButtonLink>
+          {memberLoginEnabled ? (
+            <ButtonLink href="/account/login">Track your application</ButtonLink>
+          ) : (
+            <ButtonLink href="/">Back to home</ButtonLink>
+          )}
         </div>
       </FormSuccess>
     );

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { navLinks, site } from "@/data/site";
+import { memberLoginEnabled } from "@/lib/features";
 import { cn } from "@/lib/utils";
 import { Wordmark } from "./Wordmark";
 
@@ -81,6 +82,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {memberLoginEnabled && (
           <Link
             href="/account"
             aria-label="Member login"
@@ -91,6 +93,7 @@ export function Navbar() {
           >
             <UserRound className="size-4" aria-hidden /> Login
           </Link>
+          )}
           <div className="hidden sm:block">
             <ButtonLink href="/join" size="sm">
               Join Now
@@ -158,9 +161,11 @@ export function Navbar() {
           <ButtonLink href="/join" onClick={closeMenu} size="lg" className="mt-8 w-full">
             Join My Yuvan
           </ButtonLink>
-          <ButtonLink href="/account" onClick={closeMenu} size="lg" variant="outline-light" className="mt-3 w-full">
-            <UserRound className="size-4" aria-hidden /> Member login
-          </ButtonLink>
+          {memberLoginEnabled && (
+            <ButtonLink href="/account" onClick={closeMenu} size="lg" variant="outline-light" className="mt-3 w-full">
+              <UserRound className="size-4" aria-hidden /> Member login
+            </ButtonLink>
+          )}
 
           <div className="mt-auto space-y-3 border-t border-cream/15 pt-6 text-sm text-cream/85">
             <p className="font-script text-2xl text-saffron">{site.secondaryLine}</p>

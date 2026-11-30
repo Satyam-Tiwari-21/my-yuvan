@@ -55,4 +55,13 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const hasPlaceholderTestimonials = testimonials.some((t) => t.isPlaceholder);
+/**
+ * Sample quotes stay hidden on the site. The homepage "What members say" section
+ * appears automatically once at least one real quote (isPlaceholder: false) is added.
+ * Set to true only to preview the layout with the samples.
+ */
+export const SHOW_SAMPLE_TESTIMONIALS = false;
+
+export const visibleTestimonials = SHOW_SAMPLE_TESTIMONIALS ? testimonials : testimonials.filter((t) => !t.isPlaceholder);
+
+export const hasPlaceholderTestimonials = visibleTestimonials.some((t) => t.isPlaceholder);

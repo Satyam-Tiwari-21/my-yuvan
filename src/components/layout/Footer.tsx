@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Section";
 import { navLinks, site } from "@/data/site";
 import { verticalHref, verticals } from "@/data/verticals";
+import { memberLoginEnabled } from "@/lib/features";
 import { SocialIcon } from "./SocialIcon";
 import { Wordmark } from "./Wordmark";
 
 const quickLinks = [
   ...navLinks.filter((l) => l.href !== "/"),
   { href: "/join", label: "Become a Member" },
-  { href: "/account", label: "Member login" },
+  ...(memberLoginEnabled ? [{ href: "/account", label: "Member login" }] : []),
 ];
 
 /** Cached so prerendering does not read the clock at request time (Cache Components rule). */

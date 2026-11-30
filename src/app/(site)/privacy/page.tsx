@@ -45,8 +45,8 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className="mt-3">
-          We do not use advertising trackers or analytics cookies. The only cookie is a security cookie used when our
-          staff sign in to the admin area.
+          We do not use advertising trackers or analytics cookies. The only cookies are security cookies that keep our
+          staff, and members who log in to check their application, signed in.
         </p>
       </section>
 
@@ -75,6 +75,11 @@ export default function PrivacyPage() {
           <li>
             Trusted service providers that host this website and its database for us, under contract, and only to
             provide that service.
+          </li>
+          <li>
+            To protect our forms from spam, we use Cloudflare Turnstile. When you submit a form it checks your browser
+            for signs of automated abuse, using technical information such as your IP address and browser details, only
+            for that check.
           </li>
           <li>Authorities, if the law requires it.</li>
         </ul>

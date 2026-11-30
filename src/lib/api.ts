@@ -16,6 +16,7 @@ import type { Biodata } from "@/features/matrimony/schema";
 import type { MembershipApplication } from "@/features/membership/schema";
 import type { ChapterInterest, HelpOffer, SupportRequest } from "@/features/welfare/schema";
 import type { FormKind } from "./forms";
+import { getTurnstileToken } from "./turnstile";
 
 export type ApiResult = { ok: true; reference: string } | { ok: false; error: string };
 
@@ -23,10 +24,12 @@ const GENERIC_ERROR = "Something went wrong. Please try again, or call us if it 
 
 async function send(kind: FormKind, data: unknown): Promise<ApiResult> {
   try {
+    // Bot check (only when Cloudflare Turnstile is configured).
+    const turnstileToken = await getTurnstileToken();
     const res = await fetch("/api/submissions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind, data }),
+      body: JSON.stringify({ kind, data, turnstileToken }),
     });
     const body = (await res.json().catch(() => null)) as ApiResult | null;
     if (body && typeof body === "object" && "ok" in body) return body;

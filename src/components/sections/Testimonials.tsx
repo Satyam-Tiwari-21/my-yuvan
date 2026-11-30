@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { hasPlaceholderTestimonials, testimonials } from "@/data/testimonials";
+import { hasPlaceholderTestimonials, visibleTestimonials as testimonials } from "@/data/testimonials";
 import { initials } from "@/lib/utils";
 
 /**
@@ -26,6 +26,7 @@ export function Testimonials() {
   };
 
   return (
+    testimonials.length === 0 ? null : (
     <Section tone="beige" aria-labelledby="testimonials-title">
       <Container>
         <Reveal>
@@ -89,6 +90,7 @@ export function Testimonials() {
         </div>
       </Container>
     </Section>
+    )
   );
 }
 
