@@ -29,7 +29,7 @@ export const site = {
     "My Yuvan is a membership-based community network from Indore, starting with the Maheshwari community: business networking, matrimony, careers, culture and events in one trusted circle.",
 
   contact: {
-    email: "info@maheshwariyuvan.com",
+    email: "myyuvan2026@gmail.com",
     phone: "+91 93013 00600",
     phoneHref: "+919301300600",
     whatsappHref: "https://wa.me/919301300600",
