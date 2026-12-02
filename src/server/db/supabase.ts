@@ -5,6 +5,7 @@ import { nextMemberNumber } from "./memberNumber";
 import type {
   DeletionRecord,
   FeeStatus,
+  GalleryItem,
   MembershipRecord,
   MembershipStage,
   StaffRecord,
@@ -32,6 +33,9 @@ function db(): SupabaseClient {
 }
 
 type Row = Record<string, unknown>;
+
+/** Public Storage bucket for gallery photos (created by supabase/migrations/0005_gallery.sql). */
+const GALLERY_BUCKET = "gallery";
 
 const toSubmission = (r: Row): Submission => ({
   id: String(r.id),
@@ -226,6 +230,57 @@ export const supabaseStore: Store = {
     check(await db().from("member_otps").delete().eq("phone", phone));
   },
 
+  async listGalleryItems() {
+    const rows = check(await db().from("gallery_items").select("*").order("created_at", { ascending: false })) as Row[];
+    return rows.map(toGalleryItem);
+  },
+
+  async getGalleryItem(id) {
+    const r = check(await db().from("gallery_items").select("*").eq("id", id).maybeSingle()) as Row | null;
+    return r ? toGalleryItem(r) : null;
+  },
+
+  async createGalleryItem(input) {
+    const row = check(
+      await db()
+        .from("gallery_items")
+        .insert({
+          event_slug: input.eventSlug,
+          kind: input.kind,
+          src: input.src,
+          thumb: input.thumb,
+          caption: input.caption,
+          width: input.width,
+          height: input.height,
+          created_by: input.createdBy,
+        })
+        .select("*")
+        .single(),
+    );
+    return toGalleryItem(row as Row);
+  },
+
+  async deleteGalleryItem(id) {
+    check(await db().from("gallery_items").delete().eq("id", id));
+  },
+
+  async putGalleryFile(path, data, contentType) {
+    const { error } = await db()
+      .storage.from(GALLERY_BUCKET)
+      .upload(path, data, { contentType, cacheControl: "31536000", upsert: false });
+    if (error) throw new Error(`Storage upload failed: ${error.message}`);
+  },
+
+  async removeGalleryFiles(paths) {
+    if (paths.length === 0) return;
+    const { error } = await db().storage.from(GALLERY_BUCKET).remove(paths);
+    if (error) throw new Error(`Storage delete failed: ${error.message}`);
+  },
+
+  galleryFileUrl(path) {
+    return `${env.supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${GALLERY_BUCKET}/${path}`;
+  },
+
   async getSetting(key) {
     const r = check(await db().from("app_settings").select("value, updated_at").eq("key", key).maybeSingle()) as Row | null;
     return r ? { value: String(r.value), updatedAt: String(r.updated_at) } : null;
@@ -245,4 +300,17 @@ const toMembership = (r: Row): MembershipRecord => ({
   feeStatus: r.fee_status as FeeStatus,
   reviewAt: r.review_at ? String(r.review_at) : null,
   updatedAt: String(r.updated_at),
+});
+
+const toGalleryItem = (r: Row): GalleryItem => ({
+  id: String(r.id),
+  eventSlug: String(r.event_slug),
+  kind: r.kind === "video" ? "video" : "photo",
+  src: String(r.src),
+  thumb: r.thumb ? String(r.thumb) : null,
+  caption: String(r.caption ?? ""),
+  width: r.width == null ? null : Number(r.width),
+  height: r.height == null ? null : Number(r.height),
+  createdBy: String(r.created_by),
+  createdAt: String(r.created_at),
 });

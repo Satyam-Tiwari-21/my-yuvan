@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { nextMemberNumber } from "./memberNumber";
@@ -9,6 +10,7 @@ import type {
   MembershipRecord,
   MembershipStage,
   FeeStatus,
+  GalleryItem,
   StaffRecord,
   Store,
   Submission,
@@ -24,6 +26,14 @@ import type {
  */
 
 const DB_PATH = path.join(process.cwd(), ".data", "my-yuvan.db");
+/** Gallery uploads in local development; served by app/media/gallery/[...path]/route.ts. */
+export const LOCAL_GALLERY_DIR = path.join(process.cwd(), ".data", "gallery");
+
+/** Resolve a gallery storage path inside LOCAL_GALLERY_DIR, refusing anything that escapes it. */
+export function localGalleryFile(relPath: string): string | null {
+  const full = path.resolve(LOCAL_GALLERY_DIR, relPath);
+  return full.startsWith(LOCAL_GALLERY_DIR + path.sep) ? full : null;
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS submissions (
@@ -81,6 +91,19 @@ CREATE TABLE IF NOT EXISTS staff (
   last_login_at TEXT,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS gallery_items (
+  id TEXT PRIMARY KEY,
+  event_slug TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  src TEXT NOT NULL,
+  thumb TEXT,
+  caption TEXT NOT NULL DEFAULT '',
+  width INTEGER,
+  height INTEGER,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS gallery_items_created_idx ON gallery_items (created_at DESC);
 CREATE TABLE IF NOT EXISTS app_settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
@@ -91,7 +114,7 @@ CREATE TABLE IF NOT EXISTS app_settings (
 type Row = Record<string, unknown>;
 
 /** Bump when SCHEMA changes so an already-open dev connection re-applies it. */
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 function open(): DatabaseSync {
   const g = globalThis as unknown as { __myYuvanDb?: DatabaseSync; __myYuvanDbVersion?: number };
@@ -321,6 +344,48 @@ export const localStore: Store = {
     open().prepare("DELETE FROM member_otps WHERE phone = ?").run(phone);
   },
 
+  async listGalleryItems() {
+    const rows = open().prepare("SELECT * FROM gallery_items ORDER BY created_at DESC").all() as Row[];
+    return rows.map(toGalleryItem);
+  },
+
+  async getGalleryItem(id) {
+    const r = open().prepare("SELECT * FROM gallery_items WHERE id = ?").get(id) as Row | undefined;
+    return r ? toGalleryItem(r) : null;
+  },
+
+  async createGalleryItem(input) {
+    const item: GalleryItem = { ...input, id: randomUUID(), createdAt: new Date().toISOString() };
+    open()
+      .prepare(
+        "INSERT INTO gallery_items (id, event_slug, kind, src, thumb, caption, width, height, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .run(item.id, item.eventSlug, item.kind, item.src, item.thumb, item.caption, item.width, item.height, item.createdBy, item.createdAt);
+    return item;
+  },
+
+  async deleteGalleryItem(id) {
+    open().prepare("DELETE FROM gallery_items WHERE id = ?").run(id);
+  },
+
+  async putGalleryFile(relPath, data) {
+    const file = localGalleryFile(relPath);
+    if (!file) throw new Error("Invalid gallery path");
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, data);
+  },
+
+  async removeGalleryFiles(paths) {
+    for (const p of paths) {
+      const file = localGalleryFile(p);
+      if (file) await rm(file, { force: true });
+    }
+  },
+
+  galleryFileUrl(relPath) {
+    return `/media/gallery/${relPath}`;
+  },
+
   async getSetting(key) {
     const r = open().prepare("SELECT value, updated_at FROM app_settings WHERE key = ?").get(key) as Row | undefined;
     return r ? { value: String(r.value), updatedAt: String(r.updated_at) } : null;
@@ -346,3 +411,16 @@ const toMembership = (r: Row): MembershipRecord => ({
   updatedAt: String(r.updated_at),
 });
 
+
+const toGalleryItem = (r: Row): GalleryItem => ({
+  id: String(r.id),
+  eventSlug: String(r.event_slug),
+  kind: r.kind === "video" ? "video" : "photo",
+  src: String(r.src),
+  thumb: r.thumb ? String(r.thumb) : null,
+  caption: String(r.caption ?? ""),
+  width: r.width == null ? null : Number(r.width),
+  height: r.height == null ? null : Number(r.height),
+  createdBy: String(r.created_by),
+  createdAt: String(r.created_at),
+});

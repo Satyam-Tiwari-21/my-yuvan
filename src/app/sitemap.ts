@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/event-management", priority: 0.6 },
     { path: "/house-of-brands", priority: 0.6 },
     { path: "/events", priority: 0.8 },
+    { path: "/gallery", priority: 0.7 },
     { path: "/about", priority: 0.7 },
     { path: "/verticals", priority: 0.7 },
     { path: "/contact", priority: 0.6 },

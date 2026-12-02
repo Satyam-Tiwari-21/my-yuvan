@@ -117,6 +117,7 @@ export function Navbar() {
       <dialog
         ref={dialogRef}
         onClose={onDialogClose}
+        onCancel={onDialogClose} // Esc: some browsers fire "cancel" without a later "close"
         onClick={(e) => {
           if (e.target === e.currentTarget) closeMenu(); // backdrop click
         }}

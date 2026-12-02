@@ -11,8 +11,10 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { categoryLabel, events, getEvent } from "@/data/events";
 import { EventCard } from "@/features/events/EventCard";
 import { EventGallery } from "@/features/events/EventGallery";
+import { GalleryGrid } from "@/features/gallery/GalleryGrid";
 import { InterestForm } from "@/features/events/InterestForm";
 import { pageMetadata } from "@/lib/seo";
+import { getEventGallery } from "@/server/gallery";
 
 export function generateStaticParams() {
   return events.map((e) => ({ slug: e.slug }));
@@ -38,6 +40,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const { slug } = await params;
   const event = getEvent(slug);
   if (!event) notFound();
+
+  const media = await getEventGallery(event.slug);
+  const PREVIEW = 6;
 
   const related = [
     ...events.filter((e) => e.category === event.category && e.slug !== event.slug),
@@ -95,7 +100,20 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             <div className="mt-14">
               <p className="font-script text-3xl text-coral-strong">Past editions</p>
               <h2 className="heading-display mt-2 mb-8 text-2xl text-teal-deep sm:text-3xl">Gallery</h2>
-              <EventGallery event={event} />
+              {media.length > 0 ? (
+                <>
+                  <GalleryGrid items={media.slice(0, PREVIEW)} showEventNames={false} compact />
+                  {media.length > PREVIEW && (
+                    <div className="mt-6">
+                      <ButtonLink href={`/gallery?event=${event.slug}`} variant="outline" size="sm">
+                        See all {media.length} photos &amp; videos
+                      </ButtonLink>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <EventGallery event={event} />
+              )}
             </div>
           </div>
 

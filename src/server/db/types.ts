@@ -58,6 +58,27 @@ export type MembershipUpdate = {
   reviewAt: string | null;
 };
 
+/**
+ * Event gallery: an uploaded photo (files in storage) or a linked video (YouTube/Instagram URL).
+ * `eventSlug` is a slug from data/events.ts, or "general" for photos not tied to one event.
+ */
+export type GalleryItem = {
+  id: string;
+  eventSlug: string;
+  kind: "photo" | "video";
+  /** Photo: storage path of the full-size image. Video: the YouTube/Instagram URL. */
+  src: string;
+  /** Photo: storage path of the small grid image. Video: null. */
+  thumb: string | null;
+  caption: string;
+  width: number | null;
+  height: number | null;
+  createdBy: string;
+  createdAt: string;
+};
+
+export type NewGalleryItem = Omit<GalleryItem, "id" | "createdAt">;
+
 /** A server-side key/value setting. `updatedAt` is an ISO date-time. */
 export type SettingRecord = { value: string; updatedAt: string };
 
@@ -112,6 +133,16 @@ export interface Store {
   getOtp(phone: string): Promise<OtpRecord | null>;
   bumpOtpAttempts(phone: string): Promise<void>;
   deleteOtp(phone: string): Promise<void>;
+
+  /* Event gallery. Files live in local .data/gallery or the Supabase "gallery" bucket. */
+  listGalleryItems(): Promise<GalleryItem[]>;
+  getGalleryItem(id: string): Promise<GalleryItem | null>;
+  createGalleryItem(input: NewGalleryItem): Promise<GalleryItem>;
+  deleteGalleryItem(id: string): Promise<void>;
+  putGalleryFile(path: string, data: Uint8Array, contentType: string): Promise<void>;
+  removeGalleryFiles(paths: string[]): Promise<void>;
+  /** Public URL a browser can load the stored file from. */
+  galleryFileUrl(path: string): string;
 
   /* Small server-side settings, e.g. the auto-renewed Instagram access token. */
   getSetting(key: string): Promise<SettingRecord | null>;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getStaff } from "@/server/auth/dal";
+import { canManageGallery } from "./gallery/access";
 import { LogoutButton } from "./LogoutButton";
 
 export const metadata: Metadata = {
@@ -43,7 +44,17 @@ async function StaffMenu() {
   if (!staff) return null;
   return (
     <div className="flex items-center gap-4 text-sm">
-      <span className="hidden text-cream/80 sm:inline">
+      <nav aria-label="Admin sections" className="flex items-center gap-3">
+        <Link href="/admin" className="text-cream/90 hover:text-saffron">
+          Inbox
+        </Link>
+        {canManageGallery(staff) && (
+          <Link href="/admin/gallery" className="text-cream/90 hover:text-saffron">
+            Gallery
+          </Link>
+        )}
+      </nav>
+      <span className="hidden text-cream/80 md:inline">
         {staff.name} <span className="text-cream/50">· {staff.roles.join(", ")}</span>
       </span>
       <LogoutButton />
