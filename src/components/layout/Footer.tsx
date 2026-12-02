@@ -31,30 +31,24 @@ export async function Footer() {
             <p className="mt-6 font-display text-lg tracking-wide text-cream">{site.tagline}</p>
             <p className="mt-1 font-script text-2xl text-saffron">{site.secondaryLine}</p>
             <ul className="mt-6 flex gap-3" aria-label="Social media">
-              {site.social.map((s) => (
-                <li key={s.platform}>
-                  {s.href ? (
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-cream/25 transition-colors hover:border-saffron hover:text-saffron"
-                    >
-                      <SocialIcon platform={s.platform} className="size-[18px]" />
-                    </a>
-                  ) : (
-                    // PLACEHOLDER: no URL supplied yet; rendered as a non-link.
-                    <span
-                      title={`${s.label} link coming soon`}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-dashed border-cream/25 text-cream/55"
-                    >
-                      <SocialIcon platform={s.platform} className="size-[18px]" />
-                      <span className="sr-only">{s.label} (coming soon)</span>
-                    </span>
-                  )}
-                </li>
-              ))}
+              {/* Platforms without a link in data/site.ts are left out until one is added. */}
+              {site.social.flatMap((s) =>
+                s.href
+                  ? [
+                      <li key={s.platform}>
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={s.label}
+                          className="inline-flex size-10 items-center justify-center rounded-full border border-cream/25 transition-colors hover:border-saffron hover:text-saffron"
+                        >
+                          <SocialIcon platform={s.platform} className="size-[18px]" />
+                        </a>
+                      </li>,
+                    ]
+                  : [],
+              )}
             </ul>
           </div>
 

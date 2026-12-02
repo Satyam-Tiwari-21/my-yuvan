@@ -15,7 +15,7 @@ export type Director = {
 export type SocialLink = {
   platform: "instagram" | "facebook" | "linkedin" | "youtube" | "whatsapp";
   label: string;
-  href: string | null; // null = not supplied yet (shown as a placeholder)
+  href: string | null; // null = no link yet; the icon is hidden until one is added
 };
 
 export const site = {
@@ -79,10 +79,10 @@ export const site = {
 
   /** PLACEHOLDER: add real profile URLs when the client supplies them. */
   social: [
-    { platform: "instagram", label: "Instagram", href: null },
+    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/maheshwari_yuvaan/" },
     { platform: "facebook", label: "Facebook", href: null },
     { platform: "linkedin", label: "LinkedIn", href: null },
-    { platform: "youtube", label: "YouTube", href: null },
+    { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/@maheshwariyuvaan" },
   ] satisfies SocialLink[],
 } as const;
 
