@@ -12,7 +12,12 @@ export function Hero() {
         {/* Dark warm overlay for legible text */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(21_51_47/0.78)_0%,rgb(21_51_47/0.55)_45%,rgb(42_24_18/0.82)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(21_51_47/0.82)_0%,rgb(21_51_47/0.7)_45%,rgb(42_24_18/0.86)_100%)]"
+        />
+        {/* Extra shade behind the headline so it reads over the busy photo collage */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_50%,rgb(21_51_47/0.55),transparent)]"
         />
         <HeroDots />
 

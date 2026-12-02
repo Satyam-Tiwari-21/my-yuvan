@@ -35,7 +35,7 @@ const tones: ImageTone[] = ["warm", "teal", "saffron", "dusk"];
 const base: Omit<ImageSlot, "src">[] = [
   {
     key: "hero",
-    alt: "Illustration of a heritage palace lit up at dusk, with string lights and a row of diyas",
+    alt: "Collage of My Yuvan community gatherings: group photos, festivals, a packed award night and team meet-ups",
     tone: "dusk",
     brief: "Homepage hero, landscape 2400×1400+. Warm, low-light gathering or heritage venue.",
   },
