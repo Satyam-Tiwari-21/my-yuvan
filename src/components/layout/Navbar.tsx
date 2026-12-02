@@ -56,7 +56,7 @@ export function Navbar() {
         solid ? "bg-cream/95 py-3 shadow-[0_6px_24px_-12px_rgb(21_51_47/0.35)] backdrop-blur-md" : "bg-transparent py-5",
       )}
     >
-      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-8 xl:gap-6 xl:px-10">
         <Wordmark tone={solid ? "dark" : "light"} />
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -68,10 +68,10 @@ export function Navbar() {
                   href={l.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors",
+                    "relative rounded-full px-3 py-2 text-sm whitespace-nowrap xl:px-4 font-medium tracking-wide transition-colors",
                     solid ? "text-teal-deep hover:text-coral-strong" : "text-cream/90 hover:text-saffron",
                     active &&
-                      "after:absolute after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-coral",
+                      "after:absolute after:inset-x-3 xl:after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-coral",
                   )}
                 >
                   {l.label}
