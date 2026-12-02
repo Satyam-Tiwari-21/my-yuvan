@@ -41,14 +41,14 @@ export function EventsBrowser() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search events, e.g. Quiz"
-            className="w-full rounded-full border border-teal-deep/20 bg-white py-3 pr-11 pl-12 text-base shadow-sm placeholder:text-ink/45 focus:border-teal [&::-webkit-search-cancel-button]:hidden"
+            className="w-full rounded-full border border-navy/20 bg-white py-3 pr-11 pl-12 text-base shadow-sm placeholder:text-ink/45 focus:border-navy-soft [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft hover:bg-beige"
+              className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft hover:bg-white"
             >
               <X className="size-4" aria-hidden />
             </button>
@@ -70,7 +70,7 @@ export function EventsBrowser() {
         </ul>
       ) : (
         <div className="mx-auto mt-10 max-w-md rounded-3xl bg-white p-10 text-center shadow-soft">
-          <p className="font-display text-xl tracking-wide text-teal-deep uppercase">No events found</p>
+          <p className="font-display text-xl tracking-wide text-navy uppercase">No events found</p>
           <p className="mt-2 text-sm text-ink-soft">Try a different name or category.</p>
           <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
             Show all events

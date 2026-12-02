@@ -3,15 +3,15 @@ import { getImage, isImageReady, type ImageTone } from "@/data/images";
 import { cn } from "@/lib/utils";
 
 const gradients: Record<ImageTone, string> = {
-  warm: "radial-gradient(120% 90% at 20% 15%, #b4643d 0%, #6e3a2a 38%, #1f2a27 100%)",
-  teal: "radial-gradient(120% 90% at 75% 20%, #3c7068 0%, #1f4a45 40%, #10261f 100%)",
-  saffron: "radial-gradient(110% 90% at 30% 25%, #e3a33b 0%, #a8582c 42%, #2a221c 100%)",
-  dusk: "radial-gradient(120% 100% at 70% 10%, #d9503a 0%, #7a3a35 35%, #15332f 85%)",
+  warm: "radial-gradient(120% 90% at 20% 15%, #c47a1c 0%, #5a3a1e 38%, #14213d 100%)",
+  teal: "radial-gradient(120% 90% at 75% 20%, #3a5487 0%, #22355c 40%, #0c1527 100%)",
+  saffron: "radial-gradient(110% 90% at 30% 25%, #e89424 0%, #a35a08 42%, #1c1a1f 100%)",
+  dusk: "radial-gradient(120% 100% at 70% 10%, #e89424 0%, #6b4a3a 35%, #14213d 85%)",
 };
 
 /** Subtle jaali-style dot pattern laid over placeholder gradients. */
 const pattern =
-  "radial-gradient(circle at 1px 1px, rgb(246 239 227 / 0.16) 1px, transparent 1.4px)";
+  "radial-gradient(circle at 1px 1px, rgb(255 245 230 / 0.16) 1px, transparent 1.4px)";
 
 type Props = {
   /** Key from data/images.ts, e.g. "hero" or "event-ypl". */

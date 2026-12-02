@@ -52,7 +52,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["sear
   return (
     <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
       <aside aria-label="Forms">
-        <h1 className="heading-display text-2xl text-teal-deep">Inbox</h1>
+        <h1 className="heading-display text-2xl text-navy">Inbox</h1>
         <p className="mt-1 text-sm text-ink-soft">
           {totalNew} new across {allowed.length} form{allowed.length === 1 ? "" : "s"}
         </p>
@@ -73,7 +73,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["sear
 
       <section aria-label="Submissions" className="min-w-0">
         {deletedRef && (
-          <p role="status" className="mb-5 rounded-2xl bg-teal/10 px-4 py-3 text-sm text-teal-deep">
+          <p role="status" className="mb-5 rounded-2xl bg-navy-soft/10 px-4 py-3 text-sm text-navy">
             <strong className="font-mono">{deletedRef}</strong> was permanently deleted. Only a record of the deletion
             (no personal data) was kept.
           </p>
@@ -88,8 +88,8 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["sear
                 className={cn(
                   "rounded-full border-2 px-4 py-1.5 text-sm font-medium",
                   status === s
-                    ? "border-coral-strong bg-coral-strong text-white"
-                    : "border-teal-deep/20 text-teal-deep hover:border-coral-strong",
+                    ? "border-saffron-deep bg-saffron-deep text-white"
+                    : "border-navy/20 text-navy hover:border-saffron-deep",
                 )}
               >
                 {s ? statusLabel[s] : "All open"}
@@ -108,20 +108,20 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["sear
               name="q"
               defaultValue={q}
               placeholder="Search name, phone, reference…"
-              className="w-full rounded-full border border-teal-deep/20 bg-white py-2.5 pr-4 pl-10 text-sm"
+              className="w-full rounded-full border border-navy/20 bg-white py-2.5 pr-4 pl-10 text-sm"
             />
           </form>
         </div>
 
         {rows.length === 0 ? (
           <div className="mt-8 rounded-3xl bg-white p-10 text-center shadow-soft">
-            <p className="font-display text-lg tracking-wide text-teal-deep uppercase">Nothing here</p>
+            <p className="font-display text-lg tracking-wide text-navy uppercase">Nothing here</p>
             <p className="mt-2 text-sm text-ink-soft">No submissions match this view yet.</p>
           </div>
         ) : (
           <div className="mt-6 overflow-x-auto rounded-3xl bg-white shadow-soft">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-beige text-xs tracking-wider text-ink-soft uppercase">
+              <thead className="border-b border-white text-xs tracking-wider text-ink-soft uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Received</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Form</th>
@@ -135,16 +135,16 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin">["sear
                 {rows.map((r) => {
                   const s = summarize(r.payload);
                   return (
-                    <tr key={r.id} className="border-b border-beige/70 last:border-0 hover:bg-cream/60">
+                    <tr key={r.id} className="border-b border-white/70 last:border-0 hover:bg-cream/60">
                       <td className="px-5 py-3.5 whitespace-nowrap text-ink-soft">{formatDate(r.createdAt)}</td>
                       <td className="px-5 py-3.5">
                         <span className="inline-flex items-center gap-1.5">
-                          {r.sensitive && <Lock className="size-3.5 text-coral-strong" aria-label="Sensitive" />}
+                          {r.sensitive && <Lock className="size-3.5 text-saffron-deep" aria-label="Sensitive" />}
                           {formDef(r.kind as FormKind).label}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 font-medium text-teal-deep">
-                        <Link href={`/admin/submissions/${r.id}`} className="hover:text-coral-strong hover:underline">
+                      <td className="px-5 py-3.5 font-medium text-navy">
+                        <Link href={`/admin/submissions/${r.id}`} className="hover:text-saffron-deep hover:underline">
                           {s.name}
                         </Link>
                       </td>
@@ -185,15 +185,15 @@ function KindLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex items-center justify-between gap-2 rounded-xl px-3 py-2",
-        active ? "bg-teal-deep text-cream" : "text-teal-deep hover:bg-white",
+        active ? "bg-navy text-cream" : "text-navy hover:bg-white",
       )}
     >
       <span className="inline-flex items-center gap-1.5">
-        {sensitive && <Lock className={cn("size-3.5", active ? "text-saffron" : "text-coral-strong")} aria-label="Sensitive" />}
+        {sensitive && <Lock className={cn("size-3.5", active ? "text-saffron" : "text-saffron-deep")} aria-label="Sensitive" />}
         {label}
       </span>
       {count > 0 && (
-        <span className={cn("rounded-full px-2 text-xs font-semibold", active ? "bg-saffron text-teal-deep" : "bg-coral-strong text-white")}>
+        <span className={cn("rounded-full px-2 text-xs font-semibold", active ? "bg-saffron text-navy" : "bg-saffron-deep text-white")}>
           {count}
         </span>
       )}

@@ -9,9 +9,9 @@ type Tone = "cream" | "beige" | "dark" | "white";
 
 const tones: Record<Tone, string> = {
   cream: "bg-cream text-ink",
-  beige: "bg-beige text-ink",
-  white: "bg-white text-ink",
-  dark: "bg-teal-deep text-cream",
+  beige: "bg-white bg-contours text-ink", // legacy name: white with faint contour lines
+  white: "bg-white bg-contours text-ink",
+  dark: "bg-navy text-white",
 };
 
 export function Section({

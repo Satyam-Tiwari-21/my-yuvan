@@ -31,8 +31,8 @@ export default async function GalleryPage() {
         <Container>
           {items.length === 0 ? (
             <div className="mx-auto max-w-xl rounded-3xl bg-white px-8 py-14 text-center shadow-soft">
-              <Camera className="mx-auto size-10 text-coral-strong" aria-hidden />
-              <h2 className="heading-display mt-4 text-2xl text-teal-deep">Photos coming soon</h2>
+              <Camera className="mx-auto size-10 text-saffron-deep" aria-hidden />
+              <h2 className="heading-display mt-4 text-2xl text-navy">Photos coming soon</h2>
               <p className="mt-3 text-ink-soft">
                 We are gathering pictures and videos from past events. In the meantime, see what is coming up next.
               </p>
@@ -48,7 +48,7 @@ export default async function GalleryPage() {
           )}
         </Container>
       </Section>
-      <MembershipCta background="bg-cream" />
+      <MembershipCta />
     </>
   );
 }

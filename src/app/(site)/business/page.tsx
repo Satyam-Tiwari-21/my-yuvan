@@ -64,7 +64,7 @@ export default function BusinessPage() {
         </Container>
       </Section>
 
-      <TractionStrip curveTop="text-beige" curveBottom="text-cream" />
+      <TractionStrip />
 
       <FormSection
         id="connect"
@@ -81,7 +81,7 @@ export default function BusinessPage() {
                 title: "Prefer to talk?",
                 text: (
                   <>
-                    Call <span className="font-semibold text-teal-deep">{site.contact.phone}</span>.
+                    Call <span className="font-semibold text-navy">{site.contact.phone}</span>.
                   </>
                 ),
               },

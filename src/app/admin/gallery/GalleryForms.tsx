@@ -13,10 +13,10 @@ import {
   type GalleryActionResult,
 } from "./actions";
 
-const field = "block w-full rounded-xl border border-teal-deep/20 bg-white px-3 py-2.5 text-sm";
-const label = "block text-sm font-semibold text-teal-deep";
+const field = "block w-full rounded-xl border border-navy/20 bg-white px-3 py-2.5 text-sm";
+const label = "block text-sm font-semibold text-navy";
 const primaryBtn =
-  "inline-flex items-center gap-2 rounded-full bg-coral-strong px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#a93826] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center gap-2 rounded-full bg-saffron-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#8a4b06] disabled:cursor-not-allowed disabled:opacity-50";
 
 function EventSelect({ id, defaultValue }: { id: string; defaultValue?: string }) {
   return (
@@ -173,7 +173,7 @@ export function PhotoUploader({ defaultEvent, defaultTenure, tenures }: UploadPr
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
-          className="block w-full rounded-xl border border-dashed border-teal-deep/30 bg-white px-3 py-4 text-sm file:mr-4 file:rounded-full file:border-0 file:bg-teal-deep file:px-4 file:py-2 file:text-sm file:font-semibold file:text-cream"
+          className="block w-full rounded-xl border border-dashed border-navy/30 bg-white px-3 py-4 text-sm file:mr-4 file:rounded-full file:border-0 file:bg-navy file:px-4 file:py-2 file:text-sm file:font-semibold file:text-cream"
         />
         <p className="text-xs text-ink-soft">
           Pick as many as you like. They are resized before uploading, so large camera photos are fine. Only add photos
@@ -181,7 +181,7 @@ export function PhotoUploader({ defaultEvent, defaultTenure, tenures }: UploadPr
         </p>
       </div>
       {formError && (
-        <p role="alert" className="text-sm text-coral-strong">
+        <p role="alert" className="text-sm text-saffron-deep">
           {formError}
         </p>
       )}
@@ -201,7 +201,7 @@ export function PhotoUploader({ defaultEvent, defaultTenure, tenures }: UploadPr
           {files
             .filter((f) => f.state === "error")
             .map((f) => (
-              <li key={f.name} className="flex items-start gap-2 text-coral-strong">
+              <li key={f.name} className="flex items-start gap-2 text-saffron-deep">
                 <XCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
                 <span>
                   <strong>{f.name}</strong>: {f.error}
@@ -264,7 +264,7 @@ export function VideoForm({ defaultEvent, defaultTenure, tenures }: UploadProps)
         <input id={`${uid}-caption`} name="caption" maxLength={200} placeholder="e.g. Highlights" className={field} />
       </div>
       {state && !state.ok && (
-        <p role="alert" className="text-sm text-coral-strong">
+        <p role="alert" className="text-sm text-saffron-deep">
           {state.error}
         </p>
       )}
@@ -274,7 +274,7 @@ export function VideoForm({ defaultEvent, defaultTenure, tenures }: UploadProps)
           Add video
         </button>
         {state?.ok && !pending && (
-          <p role="status" className="flex items-center gap-1.5 text-sm text-teal-deep">
+          <p role="status" className="flex items-center gap-1.5 text-sm text-navy">
             <CheckCircle2 className="size-4" aria-hidden /> Video added.
           </p>
         )}
@@ -303,7 +303,7 @@ export function DeleteItemButton({ id, what }: { id: string; what: string }) {
             setError(r.ok ? null : r.error);
           });
         }}
-        className="inline-flex size-9 items-center justify-center rounded-full bg-white/95 text-coral-strong shadow-soft hover:bg-coral-strong hover:text-white disabled:opacity-50"
+        className="inline-flex size-9 items-center justify-center rounded-full bg-white/95 text-saffron-deep shadow-soft hover:bg-saffron-deep hover:text-white disabled:opacity-50"
       >
         {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Trash2 className="size-4" aria-hidden />}
       </button>
@@ -345,7 +345,7 @@ export function TenureEditor({ id, value, options }: { id: string; value: string
         }}
         className={cn(
           "w-full min-w-0 rounded-lg border bg-white px-1.5 py-1 text-xs disabled:opacity-60",
-          value ? "border-teal-deep/20 text-teal-deep" : "border-coral-strong/50 text-coral-strong",
+          value ? "border-navy/20 text-navy" : "border-saffron-deep/50 text-saffron-deep",
         )}
       >
         <option value="">No tenure</option>
@@ -357,7 +357,7 @@ export function TenureEditor({ id, value, options }: { id: string; value: string
       </select>
       {pending && <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-soft" aria-hidden />}
       {error && (
-        <span role="alert" className="text-xs text-coral-strong">
+        <span role="alert" className="text-xs text-saffron-deep">
           {error}
         </span>
       )}

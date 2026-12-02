@@ -65,9 +65,9 @@ export function EventsCollage() {
 
         <div className="relative mt-12">
           {/* Decorative scattered dots */}
-          <span aria-hidden className="absolute -top-4 -left-3 size-3 rounded-full bg-coral" />
+          <span aria-hidden className="absolute -top-4 -left-3 size-3 rounded-full bg-saffron" />
           <span aria-hidden className="absolute top-1/3 -right-3 size-2.5 rounded-full bg-saffron" />
-          <span aria-hidden className="absolute -bottom-6 left-1/3 size-2 rounded-full bg-coral/80" />
+          <span aria-hidden className="absolute -bottom-6 left-1/3 size-2 rounded-full bg-saffron/80" />
           <span aria-hidden className="absolute -bottom-2 left-[36%] size-1.5 rounded-full bg-saffron" />
 
           <p aria-live="polite" className="sr-only">

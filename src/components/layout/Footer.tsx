@@ -23,13 +23,13 @@ async function currentYear() {
 export async function Footer() {
   const year = await currentYear();
   return (
-    <footer className="relative border-t border-cream/10 bg-teal-deep text-cream">
+    <footer className="relative border-t-4 border-saffron bg-navy text-white">
       <Container className="pt-16 pb-10 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Wordmark tone="light" />
-            <p className="mt-6 font-display text-lg tracking-wide text-cream">{site.tagline}</p>
-            <p className="mt-1 font-script text-2xl text-saffron">{site.secondaryLine}</p>
+            <p className="mt-6 font-display text-xl font-bold tracking-wide text-white uppercase">{site.tagline}</p>
+            <p className="mt-1 eyebrow text-saffron">{site.secondaryLine}</p>
             <ul className="mt-6 flex gap-3" aria-label="Social media">
               {/* Platforms without a link in data/site.ts are left out until one is added. */}
               {site.social.flatMap((s) =>
@@ -41,7 +41,7 @@ export async function Footer() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={s.label}
-                          className="inline-flex size-10 items-center justify-center rounded-full border border-cream/25 transition-colors hover:border-saffron hover:text-saffron"
+                          className="inline-flex size-10 items-center justify-center bg-white/10 transition-colors hover:bg-saffron hover:text-navy"
                         >
                           <SocialIcon platform={s.platform} className="size-[18px]" />
                         </a>
@@ -73,14 +73,14 @@ export async function Footer() {
           </FooterColumn>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold tracking-[0.25em] text-saffron uppercase">Contact</h2>
+            <h2 className="font-display text-base font-bold tracking-[0.18em] text-saffron uppercase">Contact</h2>
             {/* Email and phone shown as visible text (not only as links) */}
-            <ul className="mt-5 space-y-4 text-sm text-cream/85">
+            <ul className="mt-5 space-y-4 text-sm text-white/85">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0 text-saffron" aria-hidden />
                 <span>
-                  <span className="block text-cream/60">Email</span>
-                  <a href={`mailto:${site.contact.email}`} className="break-all text-cream hover:text-saffron">
+                  <span className="block text-white/60">Email</span>
+                  <a href={`mailto:${site.contact.email}`} className="break-all text-white hover:text-saffron">
                     {site.contact.email}
                   </a>
                 </span>
@@ -88,8 +88,8 @@ export async function Footer() {
               <li className="flex gap-3">
                 <Phone className="mt-0.5 size-4 shrink-0 text-saffron" aria-hidden />
                 <span>
-                  <span className="block text-cream/60">Phone</span>
-                  <a href={`tel:${site.contact.phoneHref}`} className="text-cream hover:text-saffron">
+                  <span className="block text-white/60">Phone</span>
+                  <a href={`tel:${site.contact.phoneHref}`} className="text-white hover:text-saffron">
                     {site.contact.phone}
                   </a>
                 </span>
@@ -97,20 +97,22 @@ export async function Footer() {
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-saffron" aria-hidden />
                 <span>
-                  <span className="block text-cream/60">Based in</span>
-                  <span className="text-cream">{site.contact.city}</span>
+                  <span className="block text-white/60">Based in</span>
+                  <span className="text-white">{site.contact.city}</span>
                 </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 border-t border-cream/15 pt-8 text-center">
-          <p className="font-script text-3xl text-saffron sm:text-4xl">{site.closingLine}</p>
-          <p className="mt-6 text-xs tracking-wide text-cream/60">
+        <p className="mt-14 border-t border-white/15 pt-8 text-center eyebrow text-saffron">{site.closingLine}</p>
+      </Container>
+      <div className="bg-charcoal">
+        <Container className="flex flex-col items-center justify-between gap-3 py-5 text-center text-xs text-white/70 sm:flex-row sm:text-left">
+          <p className="tracking-wide">
             © {year} {site.legalName}. All rights reserved.
           </p>
-          <p className="mt-3 flex justify-center gap-5 text-xs text-cream/70">
+          <p className="flex gap-5">
             <Link href="/privacy" className="hover:text-saffron">
               Privacy policy
             </Link>
@@ -118,8 +120,8 @@ export async function Footer() {
               Terms of use
             </Link>
           </p>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </footer>
   );
 }
@@ -127,8 +129,8 @@ export async function Footer() {
 function FooterColumn({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <div className={className}>
-      <h2 className="text-xs font-semibold tracking-[0.25em] text-saffron uppercase">{title}</h2>
-      <ul className="mt-5 space-y-2.5 text-sm text-cream/85">{children}</ul>
+      <h2 className="font-display text-base font-bold tracking-[0.18em] text-saffron uppercase">{title}</h2>
+      <ul className="mt-5 space-y-2.5 text-sm text-white/85">{children}</ul>
     </div>
   );
 }

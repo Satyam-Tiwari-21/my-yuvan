@@ -99,16 +99,16 @@ export function MembershipForm() {
   if (reference) {
     return (
       <FormSuccess title="Thank you!" headingRef={successRef}>
-        <p className="text-lg text-teal-deep">Thank you — our team will contact you within 48 hours.</p>
+        <p className="text-lg text-navy">Thank you — our team will contact you within 48 hours.</p>
         {memberLoginEnabled && (
           <p className="mt-2 text-sm">
             You can check your application status any time: log in with this mobile number under <strong>Member login</strong>.
           </p>
         )}
         <p className="mt-3 text-sm">
-          Your application reference is <strong className="text-teal-deep">{reference}</strong>. If you have
+          Your application reference is <strong className="text-navy">{reference}</strong>. If you have
           questions in the meantime, call{" "}
-          <a className="font-semibold text-coral-strong underline" href={`tel:${site.contact.phoneHref}`}>
+          <a className="font-semibold text-saffron-deep underline" href={`tel:${site.contact.phoneHref}`}>
             {site.contact.phone}
           </a>
           .
@@ -138,9 +138,9 @@ export function MembershipForm() {
           id="join-step-title"
           ref={headingRef}
           tabIndex={-1}
-          className="heading-display text-xl text-teal-deep focus:outline-none sm:text-2xl"
+          className="heading-display text-xl text-navy focus:outline-none sm:text-2xl"
         >
-          <span className="text-coral-strong">0{step + 1}.</span> {current.heading}
+          <span className="text-saffron-deep">0{step + 1}.</span> {current.heading}
         </h3>
 
         <div className="mt-6 space-y-5">
@@ -264,14 +264,14 @@ export function MembershipForm() {
                   {...register("consent")}
                 />
                 {errors.consent?.message && (
-                  <p id="consent-error" role="alert" className="mt-1.5 text-sm text-coral-strong">
+                  <p id="consent-error" role="alert" className="mt-1.5 text-sm text-saffron-deep">
                     {errors.consent.message}
                   </p>
                 )}
               </div>
               <p className="text-xs text-ink-soft">
                 No payment is taken now. Fees are confirmed on your review call. Read how we use your details in our{" "}
-                <Link href="/privacy" target="_blank" className="underline hover:text-coral-strong">
+                <Link href="/privacy" target="_blank" className="underline hover:text-saffron-deep">
                   privacy policy
                 </Link>
                 .
@@ -282,7 +282,7 @@ export function MembershipForm() {
 
         <FormError message={serverError} />
 
-        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-beige pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-white pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step > 0 ? (
             <Button variant="outline" onClick={goBack}>
               <ArrowLeft className="size-4" aria-hidden /> Back

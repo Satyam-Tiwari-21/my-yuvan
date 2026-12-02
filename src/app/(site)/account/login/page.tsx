@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default function MemberLoginPage() {
   return (
     <>
-      <section className="bg-teal-deep pt-32 pb-24 text-cream sm:pt-40">
+      <section className="bg-navy pt-16 pb-24 text-cream sm:pt-20">
         <Container className="max-w-xl text-center">
-          <p className="font-script text-3xl text-saffron sm:text-4xl">Welcome back</p>
+          <p className="eyebrow text-saffron">Welcome back</p>
           <h1 className="heading-display mt-2 text-3xl sm:text-5xl">Member login</h1>
           <p className="mx-auto mt-4 max-w-md text-cream/85">
             Check your application status, your membership card and your requests. Use the mobile number you gave us.

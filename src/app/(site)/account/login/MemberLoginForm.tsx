@@ -58,7 +58,7 @@ export function MemberLoginForm() {
       </Button>
       <p className="text-center text-xs text-ink-soft">
         Not a member yet?{" "}
-        <Link href="/join" className="font-semibold text-coral-strong underline">
+        <Link href="/join" className="font-semibold text-saffron-deep underline">
           Apply here
         </Link>
       </p>
@@ -88,15 +88,15 @@ function CodeStep({
     <form action={verify} className="space-y-5">
       <input type="hidden" name="phone" value={phone} />
       <p className="flex items-start gap-2 text-sm text-ink-soft">
-        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden />
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-navy-soft" aria-hidden />
         <span>
-          We sent a 6-digit code to <strong className="text-teal-deep">{mask(phone)}</strong>. It expires in 10 minutes.
+          We sent a 6-digit code to <strong className="text-navy">{mask(phone)}</strong>. It expires in 10 minutes.
         </span>
       </p>
       {devCode && (
         <p className="rounded-2xl border border-dashed border-saffron bg-saffron/15 px-4 py-3 text-sm text-ink">
           <strong>Development only:</strong> no SMS provider is connected, so your code is{" "}
-          <span className="font-mono text-base font-semibold tracking-widest text-teal-deep">{devCode}</span>. This box never
+          <span className="font-mono text-base font-semibold tracking-widest text-navy">{devCode}</span>. This box never
           appears on the live site.
         </p>
       )}
@@ -125,7 +125,7 @@ function CodeStep({
       <button
         type="button"
         onClick={() => onBack()}
-        className="w-full text-center text-sm text-ink-soft underline hover:text-coral-strong"
+        className="w-full text-center text-sm text-ink-soft underline hover:text-saffron-deep"
       >
         Use a different number or resend the code
       </button>

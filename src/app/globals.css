@@ -3,22 +3,24 @@
 /*
  * My Yuvan design tokens.
  * In Tailwind v4 this @theme block is the Tailwind config: every token becomes
- * both a utility (bg-teal-deep, text-saffron, font-display…) and a CSS variable
- * (--color-teal-deep…). Change a colour here and it updates everywhere.
+ * both a utility (bg-navy, text-saffron, font-display…) and a CSS variable
+ * (--color-navy…). Change a colour here and it updates everywhere.
+ *
+ * Contrast rules: navy text on saffron (6.8:1) — never white on saffron (2.3:1).
+ * Accent text on light backgrounds uses saffron-deep (4.9:1 on white).
  */
 @theme {
-  --color-teal-deep: #15332f; /* main dark: overlays, dark sections, footer */
-  --color-teal: #1f4a45; /* secondary dark, cards on dark */
-  --color-cream: #f6efe3; /* page background */
-  --color-beige: #ece4d8; /* alternate section background */
-  --color-saffron: #e3a33b; /* highlights, numbers, icons, script labels on dark */
-  --color-coral: #d9503a; /* accents, decorative dots, active pill outlines */
-  --color-coral-strong: #c4432f; /* buttons & active pills: white text passes WCAG AA (5:1) */
-  --color-ink: #1e2523; /* body text on light */
-  --color-ink-soft: #4a524f; /* secondary text on light (7.4:1 on cream) */
+  --color-navy: #14213d; /* main dark: hero overlay, dark sections, footer, headings */
+  --color-navy-soft: #22355c; /* secondary dark, cards on navy */
+  --color-cream: #fff5e6; /* page background, alternate sections */
+  --color-saffron: #e89424; /* nav bar, stat band, buttons (with navy text), accents on navy */
+  --color-saffron-deep: #a35a08; /* accent text on light, white-text buttons (4.9:1) */
+  --color-charcoal: #333333; /* footer bottom strip */
+  --color-ink: #333333; /* body text on light */
+  --color-ink-soft: #5c5c5c; /* secondary text on light (6.4:1 on white) */
 
-  --shadow-soft: 0 10px 30px -12px rgb(21 51 47 / 0.18);
-  --shadow-lift: 0 22px 45px -18px rgb(21 51 47 / 0.32);
+  --shadow-soft: 0 10px 30px -12px rgb(20 33 61 / 0.18);
+  --shadow-lift: 0 22px 45px -18px rgb(20 33 61 / 0.32);
 
   --animate-hero-in: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-drawer-in: drawer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,26 +48,33 @@
 
 /* Fonts come from next/font (see app/layout.tsx), so map them inline. */
 @theme inline {
-  --font-display: var(--font-marcellus), Georgia, serif;
-  --font-script: var(--font-parisienne), cursive;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
 }
 
-/* Uppercase, generously tracked serif heading used for H1/H2. */
+/* Bold, condensed, uppercase heading used for H1/H2. */
 @utility heading-display {
   font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  line-height: 1.15;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
 }
 
-/* Arched hero bottom edge (convex curve). */
-@utility curve-bottom {
-  clip-path: ellipse(140% 100% at 50% 0%);
+/* Small tracked label above headings ("About us", "Membership"…). */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
 }
 
-@utility curve-top {
-  clip-path: ellipse(140% 100% at 50% 100%);
+/* Faint navy contour lines for white/cream sections. */
+@utility bg-contours {
+  background-image: url("/images/contours.svg");
+  background-size: 720px 480px;
 }
 
 @layer base {
@@ -75,7 +84,7 @@
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -83,12 +92,12 @@
 
   ::selection {
     background-color: var(--color-saffron);
-    color: var(--color-teal-deep);
+    color: var(--color-navy);
   }
 
-  /* Two-tone ring: coral outline reads on light sections, white halo on dark ones. */
+  /* Two-tone ring: deep saffron outline reads on light sections, white halo on dark ones. */
   :focus-visible {
-    outline: 3px solid var(--color-coral-strong);
+    outline: 3px solid var(--color-saffron-deep);
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #fff;
   }

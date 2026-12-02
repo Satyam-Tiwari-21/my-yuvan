@@ -45,7 +45,7 @@ export function GalleryGrid({
           <button
             type="button"
             onClick={() => setVisible((v) => v + pageSize)}
-            className="rounded-full border-2 border-teal-deep px-6 py-3 text-sm font-semibold text-teal-deep hover:bg-teal-deep hover:text-cream"
+            className="rounded-full border-2 border-navy px-6 py-3 text-sm font-semibold text-navy hover:bg-navy hover:text-cream"
           >
             Show more ({items.length - visible} left)
           </button>
@@ -79,7 +79,7 @@ function Tile({ item, showEventName, onOpen }: { item: PublicGalleryItem; showEv
       onClick={onOpen}
       aria-label={label}
       aria-haspopup="dialog"
-      className="group relative block w-full overflow-hidden rounded-2xl bg-teal-deep shadow-soft"
+      className="group relative block w-full overflow-hidden rounded-2xl bg-navy shadow-soft"
       style={{ aspectRatio: ratio }}
     >
       {picture ? (
@@ -93,7 +93,7 @@ function Tile({ item, showEventName, onOpen }: { item: PublicGalleryItem; showEv
           className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100"
         />
       ) : (
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_20%,#1f4a45,#15332f_70%)] text-cream">
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_20%,#22355c,#14213d_70%)] text-cream">
           <SocialIcon platform="instagram" className="size-9 text-saffron" />
           <span className="text-sm font-medium">Watch the reel</span>
         </span>

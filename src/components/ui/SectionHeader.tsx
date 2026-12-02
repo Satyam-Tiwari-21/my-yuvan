@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  /** Small handwritten-style label above the heading, e.g. "Our Story". */
+  /** Small uppercase label above the heading, e.g. "Our Story". */
   script: string;
   title: ReactNode;
   intro?: ReactNode;
   align?: "center" | "left";
-  /** "dark" when the header sits on a teal background. */
+  /** "dark" when the header sits on a navy background. */
   tone?: "light" | "dark";
   as?: "h1" | "h2";
   id?: string;
@@ -28,9 +28,9 @@ export function SectionHeader({
     <div className={cn("max-w-3xl", align === "center" ? "mx-auto text-center" : "text-left", className)}>
       <p
         className={cn(
-          "font-script text-3xl leading-none sm:text-4xl",
-          // Coral on light (large text, 3.5:1), saffron on dark (6.2:1).
-          tone === "dark" ? "text-saffron" : "text-coral-strong",
+          "eyebrow",
+          // Deep saffron on light (4.9:1), saffron on navy (6.8:1).
+          tone === "dark" ? "text-saffron" : "text-saffron-deep",
         )}
       >
         {script}
@@ -38,8 +38,8 @@ export function SectionHeader({
       <Heading
         id={id}
         className={cn(
-          "heading-display mt-3 text-3xl sm:text-4xl lg:text-5xl",
-          tone === "dark" ? "text-cream" : "text-teal-deep",
+          "heading-display mt-2 text-4xl sm:text-5xl lg:text-6xl",
+          tone === "dark" ? "text-white" : "text-navy",
         )}
       >
         {title}
@@ -59,13 +59,7 @@ export function SectionHeader({
   );
 }
 
-/** Small decorative divider: line · dot · line. */
-export function Ornament({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
-  return (
-    <div aria-hidden className={cn("flex w-28 items-center gap-2", className)}>
-      <span className={cn("h-px flex-1", tone === "dark" ? "bg-saffron/60" : "bg-coral/50")} />
-      <span className="size-1.5 rotate-45 bg-coral" />
-      <span className={cn("h-px flex-1", tone === "dark" ? "bg-saffron/60" : "bg-coral/50")} />
-    </div>
-  );
+/** Short saffron bar under headings. */
+export function Ornament({ className }: { className?: string; tone?: "light" | "dark" }) {
+  return <div aria-hidden className={cn("h-1 w-14 bg-saffron", className)} />;
 }

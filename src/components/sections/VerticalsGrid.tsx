@@ -38,21 +38,21 @@ export function VerticalsGrid({
                   className="group relative flex h-full flex-col rounded-3xl bg-white p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-teal-deep text-saffron transition-colors duration-300 group-hover:bg-coral-strong group-hover:text-white">
+                    <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-navy text-saffron transition-colors duration-300 group-hover:bg-saffron-deep group-hover:text-white">
                       <Icon className="size-6" aria-hidden strokeWidth={1.6} />
                     </span>
                     {live ? (
                       <ArrowUpRight
                         aria-hidden
-                        className="size-5 text-teal-deep/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-coral-strong"
+                        className="size-5 text-navy/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-saffron-deep"
                       />
                     ) : (
                       <Tag tone="outline">Coming soon</Tag>
                     )}
                   </div>
-                  <h3 className="mt-6 font-display text-lg tracking-wide text-teal-deep uppercase">{v.title}</h3>
+                  <h3 className="mt-6 font-display text-lg tracking-wide text-navy uppercase">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{v.value}</p>
-                  <span className="mt-auto pt-5 text-sm font-semibold text-coral-strong">
+                  <span className="mt-auto pt-5 text-sm font-semibold text-saffron-deep">
                     {live ? "Explore" : "Get notified"}
                     <span className="sr-only"> about {v.title}</span>
                   </span>

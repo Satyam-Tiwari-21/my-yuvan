@@ -74,8 +74,8 @@ export default function ChaptersPage() {
             <JoinExplainer />
           </div>
           <div className="min-w-0 lg:col-span-6">
-            <div className="rounded-3xl bg-teal-deep p-8 text-cream shadow-lift sm:p-10 lg:sticky lg:top-28">
-              <p className="font-script text-3xl text-saffron">Ready?</p>
+            <div className="rounded-3xl bg-navy p-8 text-cream shadow-lift sm:p-10 lg:sticky lg:top-28">
+              <p className="eyebrow text-saffron">Ready?</p>
               <h2 id="ch-membership-title" className="heading-display mt-2 text-2xl sm:text-3xl">
                 Join your chapter
               </h2>

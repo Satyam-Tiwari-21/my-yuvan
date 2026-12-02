@@ -39,11 +39,11 @@ export function InterestForm({ eventSlug, eventName }: { eventSlug: string; even
     return (
       <FormSuccess title="Thank you!" headingRef={successRef}>
         <p>
-          We have noted your interest in <strong className="text-teal-deep">{eventName}</strong>. Our team will share
+          We have noted your interest in <strong className="text-navy">{eventName}</strong>. Our team will share
           the date, venue and details with you as soon as they are announced.
         </p>
         <p className="mt-2 text-sm">
-          Reference <strong className="text-teal-deep">{done}</strong>
+          Reference <strong className="text-navy">{done}</strong>
         </p>
       </FormSuccess>
     );

@@ -23,8 +23,8 @@ export function FormSection({
     <Section tone={tone} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="min-w-0 lg:col-span-4">
-          <p className="font-script text-3xl text-coral-strong">{script}</p>
-          <h2 id={`${id}-title`} className="heading-display mt-2 text-2xl text-teal-deep sm:text-3xl">
+          <p className="eyebrow text-saffron-deep">{script}</p>
+          <h2 id={`${id}-title`} className="heading-display mt-2 text-2xl text-navy sm:text-3xl">
             {title}
           </h2>
           <div className="mt-4 leading-relaxed text-ink-soft">{intro}</div>

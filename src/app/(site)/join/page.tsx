@@ -33,8 +33,8 @@ export default function JoinPage() {
           </div>
           <div className="min-w-0 lg:col-span-7">
             <div id="apply" className="rounded-3xl bg-white p-6 shadow-lift sm:p-10">
-              <p className="font-script text-3xl text-coral-strong">Apply now</p>
-              <h2 className="heading-display mt-1 mb-8 text-2xl text-teal-deep sm:text-3xl">Membership application</h2>
+              <p className="eyebrow text-saffron-deep">Apply now</p>
+              <h2 className="heading-display mt-1 mb-8 text-2xl text-navy sm:text-3xl">Membership application</h2>
               <MembershipForm />
             </div>
           </div>

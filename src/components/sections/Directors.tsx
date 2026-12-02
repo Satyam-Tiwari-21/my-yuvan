@@ -34,8 +34,8 @@ export function Directors({ tone = "white" }: { tone?: "white" | "cream" | "beig
                   )}
                 </div>
                 <div className="px-7 pt-6 pb-8 text-center">
-                  <h3 className="heading-display text-xl text-teal-deep sm:text-2xl">{d.name}</h3>
-                  <p className="mt-2 text-xs font-semibold tracking-[0.18em] text-coral-strong uppercase">{d.role}</p>
+                  <h3 className="heading-display text-xl text-navy sm:text-2xl">{d.name}</h3>
+                  <p className="mt-2 text-xs font-semibold tracking-[0.18em] text-saffron-deep uppercase">{d.role}</p>
                   <p className="mt-4 text-sm leading-relaxed text-ink-soft sm:text-base">{d.focus}</p>
                 </div>
               </article>
@@ -50,17 +50,17 @@ export function Directors({ tone = "white" }: { tone?: "white" | "cream" | "beig
 /** Shown until a real portrait is added (see PENDING_IMAGES in data/images.ts). */
 function Monogram({ name }: { name: string }) {
   return (
-    <div role="img" aria-label={`${name} (portrait coming soon)`} className="absolute inset-0 bg-teal-deep">
+    <div role="img" aria-label={`${name} (portrait coming soon)`} className="absolute inset-0 bg-navy">
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, #F6EFE3 1.2px, transparent 1.6px), linear-gradient(45deg, transparent 48%, #F6EFE3 49%, #F6EFE3 51%, transparent 52%)",
+            "radial-gradient(circle at 1px 1px, #FFF5E6 1.2px, transparent 1.6px), linear-gradient(45deg, transparent 48%, #FFF5E6 49%, #FFF5E6 51%, transparent 52%)",
           backgroundSize: "18px 18px, 36px 36px",
         }}
       />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,rgb(227_163_59/0.25),transparent)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,rgb(232_148_36/0.25),transparent)]" />
       <div className="absolute inset-x-[22%] top-[14%] bottom-[18%] flex items-center justify-center rounded-t-full border border-saffron/50">
         <span className="font-display text-6xl tracking-[0.12em] text-saffron sm:text-7xl">{initials(name)}</span>
       </div>

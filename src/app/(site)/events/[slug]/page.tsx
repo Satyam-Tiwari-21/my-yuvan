@@ -68,8 +68,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <Section className="pt-16! sm:pt-20!">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <p className="font-script text-3xl text-coral-strong">About the event</p>
-            <h2 className="heading-display mt-2 text-2xl text-teal-deep sm:text-3xl">{event.name}</h2>
+            <p className="eyebrow text-saffron-deep">About the event</p>
+            <h2 className="heading-display mt-2 text-2xl text-navy sm:text-3xl">{event.name}</h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft sm:text-lg">
               {event.description.map((p) => (
                 <p key={p}>{p}</p>
@@ -78,30 +78,30 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
             <Card className="mt-10 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-display text-lg tracking-wide text-teal-deep uppercase">Next edition</h3>
+                <h3 className="font-display text-lg tracking-wide text-navy uppercase">Next edition</h3>
                 {!event.nextEdition.date && <Tag tone="outline">Details coming soon</Tag>}
               </div>
               <dl className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div className="flex gap-3">
-                  <CalendarDays className="mt-0.5 size-5 shrink-0 text-coral-strong" aria-hidden />
+                  <CalendarDays className="mt-0.5 size-5 shrink-0 text-saffron-deep" aria-hidden />
                   <div>
                     <dt className="text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Date</dt>
-                    <dd className="mt-1 font-medium text-teal-deep">{event.nextEdition.date ?? TBA}</dd>
+                    <dd className="mt-1 font-medium text-navy">{event.nextEdition.date ?? TBA}</dd>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <MapPin className="mt-0.5 size-5 shrink-0 text-coral-strong" aria-hidden />
+                  <MapPin className="mt-0.5 size-5 shrink-0 text-saffron-deep" aria-hidden />
                   <div>
                     <dt className="text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Venue</dt>
-                    <dd className="mt-1 font-medium text-teal-deep">{event.nextEdition.venue ?? TBA}</dd>
+                    <dd className="mt-1 font-medium text-navy">{event.nextEdition.venue ?? TBA}</dd>
                   </div>
                 </div>
               </dl>
             </Card>
 
             <div className="mt-14">
-              <p className="font-script text-3xl text-coral-strong">Past editions</p>
-              <h2 className="heading-display mt-2 mb-8 text-2xl text-teal-deep sm:text-3xl">Gallery</h2>
+              <p className="eyebrow text-saffron-deep">Past editions</p>
+              <h2 className="heading-display mt-2 mb-8 text-2xl text-navy sm:text-3xl">Gallery</h2>
               {media.length > 0 ? (
                 <>
                   {tenures.length > 0 && (
@@ -110,7 +110,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                         <Link
                           key={tenure}
                           href={`/gallery?event=${event.slug}&tenure=${tenure}`}
-                          className="rounded-full border border-teal-deep/20 bg-white px-3.5 py-1.5 text-sm text-teal-deep hover:border-teal-deep"
+                          className="rounded-full border border-navy/20 bg-white px-3.5 py-1.5 text-sm text-navy hover:border-navy"
                         >
                           {tenure} <span className="text-ink-soft">{count}</span>
                         </Link>
@@ -134,8 +134,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
           <aside id="interest" className="scroll-mt-24 lg:col-span-5" aria-labelledby="interest-title">
             <div className="rounded-3xl bg-white p-6 shadow-lift sm:p-8 lg:sticky lg:top-28">
-              <p className="font-script text-3xl text-coral-strong">Join us</p>
-              <h2 id="interest-title" className="heading-display mt-1 text-2xl text-teal-deep">
+              <p className="eyebrow text-saffron-deep">Join us</p>
+              <h2 id="interest-title" className="heading-display mt-1 text-2xl text-navy">
                 I&apos;m interested
               </h2>
               <p className="mt-2 mb-6 text-sm text-ink-soft">

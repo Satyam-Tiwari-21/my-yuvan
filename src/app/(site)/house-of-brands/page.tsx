@@ -87,7 +87,7 @@ export default function HouseOfBrandsPage() {
                 title: "Prefer to talk?",
                 text: (
                   <>
-                    Call <span className="font-semibold text-teal-deep">{site.contact.phone}</span>.
+                    Call <span className="font-semibold text-navy">{site.contact.phone}</span>.
                   </>
                 ),
               },
@@ -111,7 +111,7 @@ export default function HouseOfBrandsPage() {
         </Container>
       </Section>
 
-      <MembershipCta background="bg-cream" />
+      <MembershipCta />
     </>
   );
 }

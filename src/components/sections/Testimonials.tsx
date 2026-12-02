@@ -35,7 +35,7 @@ export function Testimonials() {
 
         {hasPlaceholderTestimonials && (
           <p className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-ink-soft">
-            <Info className="size-4 text-coral-strong" aria-hidden />
+            <Info className="size-4 text-saffron-deep" aria-hidden />
             Sample testimonials shown for layout. Real member stories are coming soon.
           </p>
         )}
@@ -68,15 +68,15 @@ export function Testimonials() {
                   {t.isPlaceholder && <Tag tone="outline">Sample</Tag>}
                 </div>
                 <blockquote className="mt-5 flex-1 text-base leading-relaxed text-ink">“{t.quote}”</blockquote>
-                <figcaption className="mt-7 flex items-center gap-4 border-t border-beige pt-6">
+                <figcaption className="mt-7 flex items-center gap-4 border-t border-white pt-6">
                   <span
                     aria-hidden
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-teal-deep font-display text-lg text-saffron"
+                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-navy font-display text-lg text-saffron"
                   >
                     {initials(t.name)}
                   </span>
                   <span>
-                    <span className="block font-semibold text-teal-deep">{t.name}</span>
+                    <span className="block font-semibold text-navy">{t.name}</span>
                     <span className="block text-sm text-ink-soft">{t.city}</span>
                   </span>
                 </figcaption>
@@ -101,7 +101,7 @@ function ArrowButton({ direction, onClick }: { direction: "prev" | "next"; onCli
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous testimonial" : "Next testimonial"}
-      className="inline-flex size-12 items-center justify-center rounded-full border-2 border-teal-deep/20 bg-white text-teal-deep shadow-soft transition-colors hover:border-coral-strong hover:bg-coral-strong hover:text-white"
+      className="inline-flex size-12 items-center justify-center rounded-full border-2 border-navy/20 bg-white text-navy shadow-soft transition-colors hover:border-saffron-deep hover:bg-saffron-deep hover:text-white"
     >
       <Icon className="size-5" aria-hidden />
     </button>

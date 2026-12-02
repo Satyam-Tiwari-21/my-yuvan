@@ -40,10 +40,10 @@ async function AccountContent() {
   const firstName = d.name.split(" ")[0];
   return (
     <>
-      <section className="bg-teal-deep pt-32 pb-24 text-cream sm:pt-40">
+      <section className="bg-navy pt-16 pb-24 text-cream sm:pt-20">
         <Container className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-script text-3xl text-saffron sm:text-4xl">Your account</p>
+            <p className="eyebrow text-saffron">Your account</p>
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">{firstName ? `Namaste, ${firstName}` : "Welcome"}</h1>
             <p className="mt-3 text-sm text-cream/75">Logged in with {maskPhone(d.phone)}</p>
           </div>
@@ -71,8 +71,8 @@ function MembershipCard({ dashboard: d }: { dashboard: Dashboard }) {
   if (!d.application) {
     return (
       <section className="rounded-3xl bg-white p-6 shadow-lift sm:p-8" aria-labelledby="mem-h">
-        <p className="font-script text-2xl text-coral-strong">Membership</p>
-        <h2 id="mem-h" className="heading-display mt-1 text-2xl text-teal-deep">
+        <p className="eyebrow text-saffron-deep">Membership</p>
+        <h2 id="mem-h" className="heading-display mt-1 text-2xl text-navy">
           No application yet
         </h2>
         <p className="mt-3 text-ink-soft">
@@ -91,21 +91,21 @@ function MembershipCard({ dashboard: d }: { dashboard: Dashboard }) {
     <section className="rounded-3xl bg-white p-6 shadow-lift sm:p-8" aria-labelledby="mem-h">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-script text-2xl text-coral-strong">Membership</p>
-          <h2 id="mem-h" className="heading-display mt-1 text-2xl text-teal-deep">
+          <p className="eyebrow text-saffron-deep">Membership</p>
+          <h2 id="mem-h" className="heading-display mt-1 text-2xl text-navy">
             {m.stage === "approved" ? "You're a member" : m.stage === "declined" ? "Application update" : "Your application"}
           </h2>
         </div>
         <p className="text-right text-xs text-ink-soft">
-          Reference <span className="font-mono font-semibold text-teal-deep">{reference}</span>
+          Reference <span className="font-mono font-semibold text-navy">{reference}</span>
           <br />
           Applied {fmtDate(submittedAt)}
         </p>
       </div>
 
       {m.stage === "declined" ? (
-        <p className="mt-6 flex items-start gap-3 rounded-2xl bg-beige px-5 py-4 text-ink">
-          <XCircle className="mt-0.5 size-5 shrink-0 text-coral-strong" aria-hidden />
+        <p className="mt-6 flex items-start gap-3 rounded-2xl bg-white px-5 py-4 text-ink">
+          <XCircle className="mt-0.5 size-5 shrink-0 text-saffron-deep" aria-hidden />
           <span>
             Thank you for your interest in My Yuvan. We are unable to offer membership at this time. If you have
             questions, please call us on <strong>{site.contact.phone}</strong>.
@@ -149,22 +149,22 @@ function Timeline({ membership: m, submittedAt }: { membership: MembershipRecord
         return (
           <li key={s.title} className="relative flex gap-4 pb-7 last:pb-0">
             {n < steps.length && (
-              <span aria-hidden className={cn("absolute top-10 left-[19px] h-[calc(100%-2.5rem)] w-0.5", done ? "bg-teal" : "bg-beige")} />
+              <span aria-hidden className={cn("absolute top-10 left-[19px] h-[calc(100%-2.5rem)] w-0.5", done ? "bg-navy-soft" : "bg-white")} />
             )}
             <span
               className={cn(
                 "relative inline-flex size-10 shrink-0 items-center justify-center rounded-full border-2 font-display",
-                done && "border-teal bg-teal text-cream",
-                isCurrent && "border-coral-strong bg-coral-strong text-white",
-                !done && !isCurrent && "border-beige bg-white text-ink-soft",
+                done && "border-navy-soft bg-navy-soft text-cream",
+                isCurrent && "border-saffron-deep bg-saffron-deep text-white",
+                !done && !isCurrent && "border-white bg-white text-ink-soft",
               )}
             >
               {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : isCurrent ? <Clock className="size-4" aria-hidden /> : n}
             </span>
             <div className={cn("pt-1.5", !done && !isCurrent && "opacity-60")}>
-              <h3 className="font-semibold text-teal-deep">
+              <h3 className="font-semibold text-navy">
                 {s.title}
-                {isCurrent && <span className="ml-2 rounded-full bg-saffron/25 px-2 py-0.5 text-xs font-semibold text-teal-deep">Current step</span>}
+                {isCurrent && <span className="ml-2 rounded-full bg-saffron/25 px-2 py-0.5 text-xs font-semibold text-navy">Current step</span>}
               </h3>
               <p className="mt-0.5 text-sm text-ink-soft">{s.text}</p>
             </div>
@@ -181,7 +181,7 @@ function MemberIdCard({ name, membership: m }: { name: string; membership: Membe
   const fee = { pending: "Payment pending", paid: "Paid", waived: "Waived" }[m.feeStatus];
   return (
     <div className="mt-8">
-      <div className="relative overflow-hidden rounded-3xl bg-teal-deep p-6 text-cream shadow-lift sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-navy p-6 text-cream shadow-lift sm:p-8">
         <span aria-hidden className="absolute -top-16 -right-16 size-56 rounded-full border border-saffron/25" />
         <span aria-hidden className="absolute -bottom-20 -left-10 size-56 rounded-full border border-saffron/15" />
         <div className="relative flex items-start justify-between gap-4">
@@ -192,7 +192,7 @@ function MemberIdCard({ name, membership: m }: { name: string; membership: Membe
           <span
             className={cn(
               "rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase",
-              expired ? "bg-coral-strong text-white" : "bg-saffron text-teal-deep",
+              expired ? "bg-saffron-deep text-white" : "bg-saffron text-navy",
             )}
           >
             {expired ? "Renewal due" : "Active"}
@@ -208,7 +208,7 @@ function MemberIdCard({ name, membership: m }: { name: string; membership: Membe
       </div>
       {m.feeStatus === "pending" && (
         <p className="mt-4 flex items-start gap-2 text-sm text-ink-soft">
-          <PartyPopper className="mt-0.5 size-4 shrink-0 text-coral-strong" aria-hidden />
+          <PartyPopper className="mt-0.5 size-4 shrink-0 text-saffron-deep" aria-hidden />
           Our team will share how to pay your membership fee. Online payment is coming soon.
         </p>
       )}
@@ -230,7 +230,7 @@ function CardField({ label, value, mono }: { label: string; value: string; mono?
 function Requests({ requests }: { requests: Dashboard["requests"] }) {
   return (
     <section className="rounded-3xl bg-white p-6 shadow-soft sm:p-8" aria-labelledby="req-h">
-      <h2 id="req-h" className="font-display text-xl tracking-wide text-teal-deep uppercase">
+      <h2 id="req-h" className="font-display text-xl tracking-wide text-navy uppercase">
         Your other requests
       </h2>
       {requests.length === 0 ? (
@@ -238,12 +238,12 @@ function Requests({ requests }: { requests: Dashboard["requests"] }) {
           Event registrations, enquiries and other forms you send us with this number will appear here.
         </p>
       ) : (
-        <ul className="mt-5 divide-y divide-beige">
+        <ul className="mt-5 divide-y divide-white">
           {requests.map((r) => (
             <li key={r.reference} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
               <div>
-                <p className="flex items-center gap-1.5 font-medium text-teal-deep">
-                  {r.sensitive && <Lock className="size-3.5 text-coral-strong" aria-label="Confidential" />}
+                <p className="flex items-center gap-1.5 font-medium text-navy">
+                  {r.sensitive && <Lock className="size-3.5 text-saffron-deep" aria-label="Confidential" />}
                   {r.label}
                 </p>
                 <p className="text-xs text-ink-soft">
@@ -253,7 +253,7 @@ function Requests({ requests }: { requests: Dashboard["requests"] }) {
               <span
                 className={cn(
                   "rounded-full px-3 py-1 text-xs font-semibold",
-                  r.status === "Completed" ? "bg-teal text-cream" : r.status === "Closed" ? "bg-beige text-ink-soft" : "bg-saffron/25 text-teal-deep",
+                  r.status === "Completed" ? "bg-navy-soft text-cream" : r.status === "Closed" ? "bg-white text-ink-soft" : "bg-saffron/25 text-navy",
                 )}
               >
                 {r.status}
@@ -271,21 +271,21 @@ function Requests({ requests }: { requests: Dashboard["requests"] }) {
 function Details({ dashboard: d }: { dashboard: Dashboard }) {
   return (
     <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="det-h">
-      <h2 id="det-h" className="font-display text-lg tracking-wide text-teal-deep uppercase">
+      <h2 id="det-h" className="font-display text-lg tracking-wide text-navy uppercase">
         Your details
       </h2>
       <ul className="mt-4 space-y-3 text-sm">
         <li className="flex items-center gap-3">
-          <Phone className="size-4 text-coral-strong" aria-hidden /> {maskPhone(d.phone)}
+          <Phone className="size-4 text-saffron-deep" aria-hidden /> {maskPhone(d.phone)}
         </li>
         {d.email && (
           <li className="flex items-center gap-3 break-all">
-            <Mail className="size-4 shrink-0 text-coral-strong" aria-hidden /> {d.email}
+            <Mail className="size-4 shrink-0 text-saffron-deep" aria-hidden /> {d.email}
           </li>
         )}
         {d.city && (
           <li className="flex items-center gap-3">
-            <MapPin className="size-4 text-coral-strong" aria-hidden /> {d.city}
+            <MapPin className="size-4 text-saffron-deep" aria-hidden /> {d.city}
           </li>
         )}
       </ul>
@@ -298,19 +298,19 @@ function Details({ dashboard: d }: { dashboard: Dashboard }) {
 
 function Help() {
   return (
-    <section className="rounded-3xl bg-beige p-6" aria-labelledby="help-h">
-      <h2 id="help-h" className="font-display text-lg tracking-wide text-teal-deep uppercase">
+    <section className="rounded-3xl bg-white p-6" aria-labelledby="help-h">
+      <h2 id="help-h" className="font-display text-lg tracking-wide text-navy uppercase">
         Need help?
       </h2>
       <p className="mt-3 text-sm text-ink-soft">
-        Call <strong className="text-teal-deep">{site.contact.phone}</strong> or email{" "}
-        <strong className="break-all text-teal-deep">{site.contact.email}</strong>.
+        Call <strong className="text-navy">{site.contact.phone}</strong> or email{" "}
+        <strong className="break-all text-navy">{site.contact.email}</strong>.
       </p>
       <div className="mt-5 flex flex-col gap-2 text-sm">
-        <Link href="/events" className="font-semibold text-coral-strong hover:underline">
+        <Link href="/events" className="font-semibold text-saffron-deep hover:underline">
           Upcoming signature events →
         </Link>
-        <Link href="/verticals" className="font-semibold text-coral-strong hover:underline">
+        <Link href="/verticals" className="font-semibold text-saffron-deep hover:underline">
           Explore all verticals →
         </Link>
       </div>
@@ -321,7 +321,7 @@ function Help() {
 function AccountSkeleton() {
   return (
     <section aria-busy="true" aria-label="Loading your account">
-      <div className="bg-teal-deep pt-32 pb-24 sm:pt-40">
+      <div className="bg-navy pt-16 pb-24 sm:pt-20">
         <Container>
           <span className="block h-8 w-40 animate-pulse rounded-full bg-cream/10" />
           <span className="mt-4 block h-12 w-72 animate-pulse rounded-full bg-cream/10" />

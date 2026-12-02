@@ -9,7 +9,7 @@ export function ChapterCards({ yourCityHref = "#chapter-form", yourCityText = "R
       {chapters.map((c) => (
         <li
           key={c.city}
-          className="flex flex-col items-center rounded-3xl border border-saffron/30 bg-teal px-6 py-6 text-center text-cream sm:rounded-t-[999px] sm:pt-10 sm:pb-7"
+          className="flex flex-col items-center rounded-3xl border border-saffron/30 bg-navy-soft px-6 py-6 text-center text-cream sm:rounded-t-[999px] sm:pt-10 sm:pb-7"
         >
           <MapPin className="size-6 text-saffron" aria-hidden />
           <p className="mt-3 font-display text-2xl tracking-wide uppercase">{c.city}</p>

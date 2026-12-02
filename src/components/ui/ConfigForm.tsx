@@ -87,7 +87,7 @@ export function ConfigForm<S extends z.ZodType>({
       <FormSuccess title={config.success.title} headingRef={successRef}>
         <div>{config.success.body}</div>
         <p className="mt-3 text-sm">
-          Reference <strong className="text-teal-deep">{reference}</strong>
+          Reference <strong className="text-navy">{reference}</strong>
         </p>
       </FormSuccess>
     );

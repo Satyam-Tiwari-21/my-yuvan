@@ -18,10 +18,10 @@ export function IconCards({ items, columns = 4 }: { items: ReadonlyArray<IconIte
         return (
           <Reveal as="li" key={p.title} delay={(i % columns) * 0.06}>
             <Card interactive className="h-full p-7 text-center">
-              <span className="mx-auto inline-flex size-16 items-center justify-center rounded-t-full rounded-b-2xl bg-teal-deep text-saffron">
+              <span className="mx-auto inline-flex size-16 items-center justify-center rounded-t-full rounded-b-2xl bg-navy text-saffron">
                 <Icon className="size-7" strokeWidth={1.5} aria-hidden />
               </span>
-              <h3 className="mt-5 font-display text-lg tracking-wide text-teal-deep uppercase">{p.title}</h3>
+              <h3 className="mt-5 font-display text-lg tracking-wide text-navy uppercase">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.text}</p>
             </Card>
           </Reveal>
@@ -39,7 +39,7 @@ export function NumberedSteps({
   steps: ReadonlyArray<{ title: string; text: string }>;
   tone?: "beige" | "cream" | "dark";
 }) {
-  const ring = { beige: "ring-beige", cream: "ring-cream", dark: "ring-teal-deep" }[tone];
+  const ring = { beige: "ring-white", cream: "ring-cream", dark: "ring-navy" }[tone];
   const dark = tone === "dark";
   return (
     <ol className={cn("relative mt-14 grid gap-10 sm:grid-cols-2 lg:gap-8", steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
@@ -47,7 +47,7 @@ export function NumberedSteps({
         aria-hidden
         className={cn(
           "absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed lg:block",
-          dark ? "border-saffron/30" : "border-coral/40",
+          dark ? "border-saffron/30" : "border-saffron/40",
         )}
       />
       {steps.map((s, i) => (
@@ -55,13 +55,13 @@ export function NumberedSteps({
           <span
             className={cn(
               "relative mx-auto inline-flex size-14 items-center justify-center rounded-full font-display text-xl shadow-soft ring-8",
-              dark ? "bg-saffron text-teal-deep" : "bg-coral-strong text-white",
+              dark ? "bg-saffron text-navy" : "bg-saffron-deep text-white",
               ring,
             )}
           >
             {i + 1}
           </span>
-          <h3 className={cn("mt-5 font-display text-lg tracking-wide uppercase", dark ? "text-cream" : "text-teal-deep")}>
+          <h3 className={cn("mt-5 font-display text-lg tracking-wide uppercase", dark ? "text-cream" : "text-navy")}>
             {s.title}
           </h3>
           <p className={cn("mx-auto mt-2 max-w-xs text-sm leading-relaxed", dark ? "text-cream/80" : "text-ink-soft")}>
@@ -79,11 +79,11 @@ export function FaqList({ items }: { items: ReadonlyArray<{ q: string; a: string
     <div className="mt-12 space-y-3">
       {items.map((f) => (
         <details key={f.q} className="group rounded-2xl bg-white shadow-soft open:shadow-lift">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-semibold text-teal-deep [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-semibold text-navy [&::-webkit-details-marker]:hidden">
             {f.q}
             <ChevronDown
               aria-hidden
-              className="size-5 shrink-0 text-coral-strong transition-transform duration-300 group-open:rotate-180"
+              className="size-5 shrink-0 text-saffron-deep transition-transform duration-300 group-open:rotate-180"
             />
           </summary>
           <p className="px-6 pb-6 leading-relaxed text-ink-soft">{f.a}</p>
@@ -99,11 +99,11 @@ export function NoteList({ items }: { items: ReadonlyArray<{ icon: LucideIcon; t
     <ul className="mt-8 space-y-5 text-sm">
       {items.map(({ icon: Icon, title, text }) => (
         <li key={title} className="flex gap-4">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-saffron/20 text-coral-strong">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-saffron/20 text-saffron-deep">
             <Icon className="size-[18px]" aria-hidden />
           </span>
           <span>
-            <span className="block font-semibold text-teal-deep">{title}</span>
+            <span className="block font-semibold text-navy">{title}</span>
             <span className="text-ink-soft">{text}</span>
           </span>
         </li>

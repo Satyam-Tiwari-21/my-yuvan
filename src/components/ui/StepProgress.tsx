@@ -18,9 +18,9 @@ export function StepProgress({ steps, current }: { steps: ReadonlyArray<{ title:
                 <span
                   className={cn(
                     "inline-flex size-10 items-center justify-center rounded-full border-2 font-display text-base transition-colors duration-300",
-                    done && "border-teal bg-teal text-cream",
-                    active && "border-coral-strong bg-coral-strong text-white shadow-soft",
-                    !done && !active && "border-teal-deep/20 bg-white text-ink-soft",
+                    done && "border-navy-soft bg-navy-soft text-cream",
+                    active && "border-saffron-deep bg-saffron-deep text-white shadow-soft",
+                    !done && !active && "border-navy/20 bg-white text-ink-soft",
                   )}
                 >
                   {done ? <Check className="size-4" strokeWidth={3} /> : i + 1}
@@ -29,16 +29,16 @@ export function StepProgress({ steps, current }: { steps: ReadonlyArray<{ title:
                   className={cn(
                     // Labels hidden on phones; the step heading below names the current step.
                     "hidden text-xs font-semibold tracking-wider uppercase sm:block",
-                    active ? "text-coral-strong" : done ? "text-teal" : "text-ink-soft",
+                    active ? "text-saffron-deep" : done ? "text-navy-soft" : "text-ink-soft",
                   )}
                 >
                   {s.title}
                 </span>
               </div>
               {i < steps.length - 1 && (
-                <span className="relative mx-2 h-0.5 min-w-4 flex-1 overflow-hidden rounded-full bg-teal-deep/15 sm:mx-4 sm:mb-6">
+                <span className="relative mx-2 h-0.5 min-w-4 flex-1 overflow-hidden rounded-full bg-navy/15 sm:mx-4 sm:mb-6">
                   <span
-                    className="absolute inset-y-0 left-0 bg-teal transition-[width] duration-500"
+                    className="absolute inset-y-0 left-0 bg-navy-soft transition-[width] duration-500"
                     style={{ width: done ? "100%" : "0%" }}
                   />
                 </span>

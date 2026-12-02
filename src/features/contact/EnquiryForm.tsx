@@ -42,7 +42,7 @@ export function EnquiryForm() {
       <FormSuccess title="Message received" headingRef={successRef}>
         <p>Thank you for reaching out. Our team will get back to you within two working days.</p>
         <p className="mt-2 text-sm">
-          Reference <strong className="text-teal-deep">{done}</strong>
+          Reference <strong className="text-navy">{done}</strong>
         </p>
         <Button variant="outline" size="sm" className="mt-6" onClick={() => setDone(null)}>
           Send another enquiry

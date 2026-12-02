@@ -41,7 +41,7 @@ export function ChapterInterestForm() {
       <FormSuccess title="Your city is on our map" headingRef={successRef}>
         <p>
           Thank you. Our core team will call you to talk about starting a chapter. Reference{" "}
-          <strong className="text-teal-deep">{reference}</strong>.
+          <strong className="text-navy">{reference}</strong>.
         </p>
       </FormSuccess>
     );

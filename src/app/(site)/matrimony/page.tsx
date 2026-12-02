@@ -56,10 +56,10 @@ export default function MatrimonyPage() {
               return (
                 <Reveal as="li" key={p.title} delay={i * 0.06}>
                   <Card interactive className="h-full p-7 text-center">
-                    <span className="mx-auto inline-flex size-16 items-center justify-center rounded-t-full rounded-b-2xl bg-teal-deep text-saffron">
+                    <span className="mx-auto inline-flex size-16 items-center justify-center rounded-t-full rounded-b-2xl bg-navy text-saffron">
                       <Icon className="size-7" strokeWidth={1.5} aria-hidden />
                     </span>
-                    <h3 className="mt-5 font-display text-lg tracking-wide text-teal-deep uppercase">{p.title}</h3>
+                    <h3 className="mt-5 font-display text-lg tracking-wide text-navy uppercase">{p.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.text}</p>
                   </Card>
                 </Reveal>
@@ -76,13 +76,13 @@ export default function MatrimonyPage() {
             <SectionHeader script="How It Works" title="From biodata to introduction" id="how-title" />
           </Reveal>
           <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            <span aria-hidden className="absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed border-coral/40 lg:block" />
+            <span aria-hidden className="absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed border-saffron/40 lg:block" />
             {matrimonySteps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.08} className="relative text-center">
-                <span className="relative mx-auto inline-flex size-14 items-center justify-center rounded-full bg-coral-strong font-display text-xl text-white shadow-soft ring-8 ring-beige">
+                <span className="relative mx-auto inline-flex size-14 items-center justify-center rounded-full bg-saffron-deep font-display text-xl text-white shadow-soft ring-8 ring-white">
                   {i + 1}
                 </span>
-                <h3 className="mt-5 font-display text-lg tracking-wide text-teal-deep uppercase">{s.title}</h3>
+                <h3 className="mt-5 font-display text-lg tracking-wide text-navy uppercase">{s.title}</h3>
                 <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-ink-soft">{s.text}</p>
               </Reveal>
             ))}
@@ -113,7 +113,7 @@ export default function MatrimonyPage() {
             <Reveal delay={0.1}>
               <ul className="mt-8 space-y-4">
                 {privacyPromises.map((p) => (
-                  <li key={p} className="flex items-start gap-4 rounded-2xl bg-teal px-5 py-4">
+                  <li key={p} className="flex items-start gap-4 rounded-2xl bg-navy-soft px-5 py-4">
                     <Lock className="mt-0.5 size-5 shrink-0 text-saffron" aria-hidden />
                     <span className="text-cream/95">{p}</span>
                   </li>
@@ -128,8 +128,8 @@ export default function MatrimonyPage() {
       <Section id="biodata" aria-labelledby="biodata-title" className="scroll-mt-16">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-4">
-            <p className="font-script text-3xl text-coral-strong">Get started</p>
-            <h2 id="biodata-title" className="heading-display mt-2 text-2xl text-teal-deep sm:text-3xl">
+            <p className="eyebrow text-saffron-deep">Get started</p>
+            <h2 id="biodata-title" className="heading-display mt-2 text-2xl text-navy sm:text-3xl">
               Submit a biodata
             </h2>
             <p className="mt-4 leading-relaxed text-ink-soft">
@@ -146,7 +146,7 @@ export default function MatrimonyPage() {
                 We request photos privately after the verification call.
               </Note>
               <Note icon={Phone} title="Prefer to talk?">
-                Call <span className="font-semibold text-teal-deep">{site.contact.phone}</span> and we will help you fill
+                Call <span className="font-semibold text-navy">{site.contact.phone}</span> and we will help you fill
                 it in.
               </Note>
             </ul>
@@ -166,11 +166,11 @@ export default function MatrimonyPage() {
           <div className="mt-12 space-y-3">
             {matrimonyFaqs.map((f) => (
               <details key={f.q} className="group rounded-2xl bg-white shadow-soft open:shadow-lift">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-semibold text-teal-deep [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 font-semibold text-navy [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <ChevronDown
                     aria-hidden
-                    className="size-5 shrink-0 text-coral-strong transition-transform duration-300 group-open:rotate-180"
+                    className="size-5 shrink-0 text-saffron-deep transition-transform duration-300 group-open:rotate-180"
                   />
                 </summary>
                 <p className="px-6 pb-6 leading-relaxed text-ink-soft">{f.a}</p>
@@ -196,11 +196,11 @@ function Note({
 }) {
   return (
     <li className="flex gap-4">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-saffron/20 text-coral-strong">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-saffron/20 text-saffron-deep">
         <Icon className="size-[18px]" aria-hidden />
       </span>
       <span>
-        <span className="block font-semibold text-teal-deep">{title}</span>
+        <span className="block font-semibold text-navy">{title}</span>
         <span className="text-ink-soft">{children}</span>
       </span>
     </li>

@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
  */
 
 const control =
-  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-ink/45 shadow-sm transition-colors focus:border-teal";
+  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-ink/45 shadow-sm transition-colors focus:border-navy-soft";
 
 const controlState = (invalid?: boolean) =>
-  invalid ? "border-coral-strong" : "border-teal-deep/20 hover:border-teal-deep/40";
+  invalid ? "border-saffron-deep" : "border-navy/20 hover:border-navy/40";
 
 export function Field({
   id,
@@ -35,7 +35,7 @@ export function Field({
 }) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-sm font-semibold text-teal-deep">
+      <label htmlFor={id} className="block text-sm font-semibold text-navy">
         {label}
         {optional && <span className="ml-1.5 font-normal text-ink-soft">(optional)</span>}
       </label>
@@ -53,7 +53,7 @@ export function Field({
 export function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className="flex items-start gap-1.5 text-sm text-coral-strong">
+    <p id={id} role="alert" className="flex items-start gap-1.5 text-sm text-saffron-deep">
       <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
       {message}
     </p>
@@ -131,15 +131,15 @@ export function Checkbox({
     <label
       htmlFor={id}
       className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-xl border bg-white px-4 py-3 transition-colors has-[:checked]:border-teal has-[:checked]:bg-teal/5",
-        invalid ? "border-coral-strong" : "border-teal-deep/15 hover:border-teal-deep/35",
+        "flex cursor-pointer items-start gap-3 rounded-xl border bg-white px-4 py-3 transition-colors has-[:checked]:border-navy-soft has-[:checked]:bg-navy-soft/5",
+        invalid ? "border-saffron-deep" : "border-navy/15 hover:border-navy/35",
         className,
       )}
     >
       <input
         id={id}
         type="checkbox"
-        className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-teal-deep"
+        className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-navy"
         aria-invalid={invalid || undefined}
         {...props}
       />
@@ -161,7 +161,7 @@ export function ConsentCheckbox({
       <FieldError id={`${id}-error`} message={error} />
       <p className="mt-1.5 text-xs text-ink-soft">
         How we use and protect your details:{" "}
-        <Link href="/privacy" target="_blank" className="underline hover:text-coral-strong">
+        <Link href="/privacy" target="_blank" className="underline hover:text-saffron-deep">
           privacy policy
         </Link>
         .
@@ -186,7 +186,7 @@ export function Fieldset({
 }) {
   return (
     <fieldset className={cn("space-y-3", className)} aria-describedby={error ? errorId : undefined}>
-      <legend className="mb-1 text-sm font-semibold text-teal-deep">{legend}</legend>
+      <legend className="mb-1 text-sm font-semibold text-navy">{legend}</legend>
       {children}
       <FieldError id={errorId} message={error} />
     </fieldset>
@@ -204,9 +204,9 @@ export function FormSuccess({
   headingRef?: Ref<HTMLHeadingElement>;
 }) {
   return (
-    <div className="rounded-3xl border border-teal/15 bg-white p-8 text-center shadow-soft sm:p-12" role="status">
-      <CheckCircle2 aria-hidden className="mx-auto size-14 text-teal" strokeWidth={1.5} />
-      <h3 ref={headingRef} tabIndex={-1} className="heading-display mt-5 text-2xl text-teal-deep focus:outline-none sm:text-3xl">
+    <div className="rounded-3xl border border-navy-soft/15 bg-white p-8 text-center shadow-soft sm:p-12" role="status">
+      <CheckCircle2 aria-hidden className="mx-auto size-14 text-navy-soft" strokeWidth={1.5} />
+      <h3 ref={headingRef} tabIndex={-1} className="heading-display mt-5 text-2xl text-navy focus:outline-none sm:text-3xl">
         {title}
       </h3>
       {children && <div className="mx-auto mt-4 max-w-md text-ink-soft">{children}</div>}
@@ -217,7 +217,7 @@ export function FormSuccess({
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-xl bg-coral-strong/10 px-4 py-3 text-sm text-coral-strong">
+    <p role="alert" className="rounded-xl bg-saffron-deep/10 px-4 py-3 text-sm text-saffron-deep">
       {message}
     </p>
   );

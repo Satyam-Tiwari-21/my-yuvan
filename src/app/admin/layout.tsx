@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-svh flex-col bg-cream">
-      <header className="bg-teal-deep text-cream">
+      <header className="bg-navy text-cream">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link href="/admin" className="flex items-baseline gap-3">
             <span className="font-display text-lg tracking-[0.25em] uppercase">My · Yuvan</span>
-            <span className="rounded-full bg-saffron px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-teal-deep uppercase">
+            <span className="rounded-full bg-saffron px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-navy uppercase">
               Admin
             </span>
           </Link>
@@ -30,7 +30,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
       <div className="flex-1">{children}</div>
       <footer className="px-5 py-6 text-center text-xs text-ink-soft">
         Staff only. Submissions contain personal data: handle them in line with the{" "}
-        <Link href="/privacy" className="underline hover:text-coral-strong">
+        <Link href="/privacy" className="underline hover:text-saffron-deep">
           privacy policy
         </Link>
         .

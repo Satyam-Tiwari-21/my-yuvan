@@ -37,22 +37,22 @@ export default async function ComingSoonPage({ params }: PageProps<"/verticals/[
   const Icon = vertical.icon;
 
   return (
-    <section className="relative isolate overflow-hidden bg-teal-deep text-cream">
+    <section className="relative isolate overflow-hidden bg-navy text-cream">
       <Media image="page-hero" sizes="100vw" decorative showLabel={false} className="-z-20 opacity-60" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-teal-deep/80" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-navy/80" />
       <div aria-hidden className="absolute -right-32 -bottom-40 -z-10 size-[34rem] rounded-full border border-saffron/15" />
       <div aria-hidden className="absolute -top-24 -left-24 -z-10 size-80 rounded-full border border-saffron/15" />
-      <span aria-hidden className="absolute top-[30%] left-[12%] size-2.5 rounded-full bg-coral" />
+      <span aria-hidden className="absolute top-[30%] left-[12%] size-2.5 rounded-full bg-saffron" />
       <span aria-hidden className="absolute right-[15%] bottom-[25%] size-2 rounded-full bg-saffron" />
 
       <Container className="flex min-h-svh flex-col items-center justify-center py-36 text-center">
-        <span className="inline-flex size-20 animate-hero-in items-center justify-center rounded-t-full rounded-b-2xl border border-saffron/40 bg-teal text-saffron">
+        <span className="inline-flex size-20 animate-hero-in items-center justify-center rounded-t-full rounded-b-2xl border border-saffron/40 bg-navy-soft text-saffron">
           <Icon className="size-8" strokeWidth={1.5} aria-hidden />
         </span>
         <Tag tone="saffron" className="mt-8">
           Coming soon
         </Tag>
-        <p className="mt-6 font-script text-3xl text-saffron sm:text-4xl">Something new is on its way</p>
+        <p className="mt-6 eyebrow text-saffron">Something new is on its way</p>
         <h1 className="heading-display mt-3 max-w-3xl text-3xl sm:text-5xl">{vertical.title}</h1>
         <Ornament tone="dark" className="mx-auto mt-6" />
         <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/85 sm:text-lg">{vertical.intro}</p>

@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Marcellus, Parisienne } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const display = Marcellus({ variable: "--font-marcellus", weight: "400", subsets: ["latin"], display: "swap" });
-const script = Parisienne({ variable: "--font-parisienne", weight: "400", subsets: ["latin"], display: "swap" });
-const sans = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const display = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+const sans = Barlow({ variable: "--font-barlow", weight: ["400", "500", "600", "700"], subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,12 +42,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#15332F",
+  themeColor: "#14213D",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${script.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${display.variable} ${sans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <MotionProvider>{children}</MotionProvider>
       </body>

@@ -131,7 +131,7 @@ export default function PrivacyPage() {
         <p className="mt-3">
           If we change how we use personal data, we will update this page and the date above. Each form submission
           records which version of this policy it was made under. See also our{" "}
-          <Link href="/terms" className="font-semibold text-coral-strong underline">
+          <Link href="/terms" className="font-semibold text-saffron-deep underline">
             terms of use
           </Link>
           .

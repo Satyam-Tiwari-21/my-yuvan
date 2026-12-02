@@ -25,7 +25,7 @@ export default function EventsPage() {
           <EventsBrowser />
         </Container>
       </Section>
-      <MembershipCta background="bg-cream" />
+      <MembershipCta />
     </>
   );
 }

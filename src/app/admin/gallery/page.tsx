@@ -31,7 +31,7 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
   if (!canManageGallery(staff)) {
     return (
       <div className={card}>
-        <h1 className="heading-display text-2xl text-teal-deep">Gallery</h1>
+        <h1 className="heading-display text-2xl text-navy">Gallery</h1>
         <p className="mt-3 text-ink-soft">
           Only administrators and the events team can manage the gallery. Ask an administrator to add the Events role to
           your account.
@@ -81,13 +81,13 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/admin" className="text-sm text-ink-soft hover:text-coral-strong">
+          <Link href="/admin" className="text-sm text-ink-soft hover:text-saffron-deep">
             ← Inbox
           </Link>
-          <h1 className="heading-display mt-1 text-3xl text-teal-deep">Gallery</h1>
+          <h1 className="heading-display mt-1 text-3xl text-navy">Gallery</h1>
           <p className="mt-1 text-sm text-ink-soft">
             {all.length} item{all.length === 1 ? "" : "s"} on the website. New uploads appear on{" "}
-            <Link href="/gallery" target="_blank" className="underline hover:text-coral-strong">
+            <Link href="/gallery" target="_blank" className="underline hover:text-saffron-deep">
               /gallery
             </Link>{" "}
             and the event&apos;s page straight away.
@@ -97,7 +97,7 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="add-photos" className={card}>
-          <h2 id="add-photos" className="heading-display text-xl text-teal-deep">
+          <h2 id="add-photos" className="heading-display text-xl text-navy">
             Add photos
           </h2>
           <div className="mt-5">
@@ -105,7 +105,7 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
           </div>
         </section>
         <section aria-labelledby="add-video" className={card}>
-          <h2 id="add-video" className="heading-display text-xl text-teal-deep">
+          <h2 id="add-video" className="heading-display text-xl text-navy">
             Add a video
           </h2>
           <div className="mt-5">
@@ -115,13 +115,13 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
       </div>
 
       <section aria-labelledby="on-site" className="space-y-5">
-        <h2 id="on-site" className="heading-display text-xl text-teal-deep">
+        <h2 id="on-site" className="heading-display text-xl text-navy">
           On the website
         </h2>
         {missingTenure > 0 && (
-          <p className="rounded-2xl bg-saffron/15 px-4 py-3 text-sm text-teal-deep">
+          <p className="rounded-2xl bg-saffron/15 px-4 py-3 text-sm text-navy">
             {missingTenure} item{missingTenure === 1 ? " has" : "s have"} no tenure yet.{" "}
-            <Link href={href("", "none")} className="font-semibold underline hover:text-coral-strong">
+            <Link href={href("", "none")} className="font-semibold underline hover:text-saffron-deep">
               Show them
             </Link>{" "}
             and pick a tenure under each one.
@@ -183,13 +183,13 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
 function SetupNeeded() {
   return (
     <div className={card}>
-      <Link href="/admin" className="text-sm text-ink-soft hover:text-coral-strong">
+      <Link href="/admin" className="text-sm text-ink-soft hover:text-saffron-deep">
         ← Inbox
       </Link>
-      <h1 className="heading-display mt-1 text-2xl text-teal-deep">Gallery isn&apos;t set up yet</h1>
+      <h1 className="heading-display mt-1 text-2xl text-navy">Gallery isn&apos;t set up yet</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
         The website couldn&apos;t reach the gallery in the database. If this is a new setup, an administrator needs to run{" "}
-        <code className="rounded bg-beige px-1.5 py-0.5 text-sm text-teal-deep">supabase/migrations/0005_gallery.sql</code> once
+        <code className="rounded bg-white px-1.5 py-0.5 text-sm text-navy">supabase/migrations/0005_gallery.sql</code> once
         in Supabase (Dashboard → SQL Editor → paste → Run), in the same project the website uses. Then reload this page.
       </p>
       <p className="mt-3 max-w-2xl text-sm text-ink-soft">
@@ -206,7 +206,7 @@ function FilterLink({ href, active, label, count }: { href: string; active: bool
       aria-current={active ? "page" : undefined}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-sm",
-        active ? "border-teal-deep bg-teal-deep text-cream" : "border-teal-deep/20 bg-white text-teal-deep hover:border-teal-deep",
+        active ? "border-navy bg-navy text-cream" : "border-navy/20 bg-white text-navy hover:border-navy",
       )}
     >
       {label} <span className={active ? "text-cream/70" : "text-ink-soft"}>{count}</span>
@@ -220,7 +220,7 @@ function AdminTile({ item, url, tenures }: { item: GalleryItem; url: string | nu
   const what = item.kind === "photo" ? "photo" : "video";
   return (
     <li className="overflow-hidden rounded-2xl bg-white shadow-soft">
-      <div className="relative aspect-square bg-teal-deep">
+      <div className="relative aspect-square bg-navy">
         {picture ? (
           <Image src={picture} alt="" fill unoptimized sizes="240px" className="object-cover" />
         ) : (
@@ -236,7 +236,7 @@ function AdminTile({ item, url, tenures }: { item: GalleryItem; url: string | nu
         </div>
       </div>
       <div className="space-y-1 px-3 py-2.5 text-xs">
-        <p className="truncate font-semibold text-teal-deep">{galleryEventName(item.eventSlug)}</p>
+        <p className="truncate font-semibold text-navy">{galleryEventName(item.eventSlug)}</p>
         <TenureEditor id={item.id} value={item.tenure} options={tenures} />
         {item.caption && <p className="truncate text-ink-soft">{item.caption}</p>}
         {video && (

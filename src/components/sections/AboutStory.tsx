@@ -35,16 +35,16 @@ export function AboutStory({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
             </p>
             <p>
               Starting with the Maheshwari community in Indore and Mumbai, we are building{" "}
-              <strong className="font-semibold text-teal-deep">one trusted network with many ways to grow</strong>.
+              <strong className="font-semibold text-navy">one trusted network with many ways to grow</strong>.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
-            <figure className="relative mt-10 rounded-3xl bg-teal-deep px-7 py-8 text-cream shadow-soft sm:px-10">
-              <Quote aria-hidden className="absolute -top-5 left-7 size-10 rounded-full bg-saffron p-2 text-teal-deep" />
+            <figure className="relative mt-10 rounded-3xl bg-navy px-7 py-8 text-cream shadow-soft sm:px-10">
+              <Quote aria-hidden className="absolute -top-5 left-7 size-10 rounded-full bg-saffron p-2 text-navy" />
               <blockquote className="font-display text-xl leading-snug tracking-wide sm:text-2xl">
                 {site.positioning}
               </blockquote>
-              <figcaption className="mt-3 font-script text-2xl text-saffron">{site.secondaryLine}</figcaption>
+              <figcaption className="mt-3 eyebrow text-saffron">{site.secondaryLine}</figcaption>
             </figure>
           </Reveal>
         </div>

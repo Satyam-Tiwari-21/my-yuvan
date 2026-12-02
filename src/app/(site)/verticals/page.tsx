@@ -19,7 +19,7 @@ export default function VerticalsPage() {
         intro="One membership, eight verticals, all open today. Tap any vertical to explore it, get in touch or sign up. Deeper member features roll out in phases."
       />
       <VerticalsGrid tone="cream" showHeader={false} />
-      <MembershipCta background="bg-cream" />
+      <MembershipCta />
     </>
   );
 }

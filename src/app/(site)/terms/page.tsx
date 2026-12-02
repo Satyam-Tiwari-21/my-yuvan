@@ -17,7 +17,7 @@ export default function TermsPage() {
         <p className="mt-3">
           These terms apply to your use of this website, run by {site.legalName}. By using the site or submitting a form,
           you agree to them. Please also read our{" "}
-          <Link href="/privacy" className="font-semibold text-coral-strong underline">
+          <Link href="/privacy" className="font-semibold text-saffron-deep underline">
             privacy policy
           </Link>
           .

@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Submission" };
 export default function SubmissionPage({ params }: PageProps<"/admin/submissions/[id]">) {
   return (
     <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-10">
-      <Link href="/admin" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-coral-strong">
+      <Link href="/admin" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-saffron-deep">
         <ArrowLeft className="size-4" aria-hidden /> Back to inbox
       </Link>
       <Suspense fallback={<p className="mt-6 text-ink-soft">Loading…</p>}>
@@ -48,7 +48,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">{def.label}</p>
-            <h1 className="heading-display mt-1 text-2xl text-teal-deep">{s.name}</h1>
+            <h1 className="heading-display mt-1 text-2xl text-navy">{s.name}</h1>
             <p className="mt-1 text-sm text-ink-soft">
               {sub.reference} · received {formatDate(sub.createdAt)}
             </p>
@@ -57,7 +57,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
         </div>
 
         {sub.sensitive && (
-          <p className="mt-6 flex items-start gap-2 rounded-2xl bg-coral-strong/10 px-4 py-3 text-sm text-coral-strong">
+          <p className="mt-6 flex items-start gap-2 rounded-2xl bg-saffron-deep/10 px-4 py-3 text-sm text-saffron-deep">
             <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
             Confidential. Visible only to the {def.role} role and administrators. Do not copy or forward these details.
           </p>
@@ -71,10 +71,10 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
           {s.email && <ContactButton href={`mailto:${s.email}`} icon={Mail} label={s.email} />}
         </div>
 
-        <dl className="mt-8 divide-y divide-beige">
+        <dl className="mt-8 divide-y divide-white">
           {Object.entries(sub.payload).map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 sm:grid-cols-[200px_1fr] sm:gap-4">
-              <dt className="text-sm font-semibold text-teal-deep">{humanize(k)}</dt>
+              <dt className="text-sm font-semibold text-navy">{humanize(k)}</dt>
               <dd className="text-sm whitespace-pre-line text-ink">{formatValue(v)}</dd>
             </div>
           ))}
@@ -86,7 +86,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
         {sub.kind === "membership" && <MembershipPanel id={sub.id} membership={membership} />}
 
         <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="status-h">
-          <h2 id="status-h" className="font-display text-lg tracking-wide text-teal-deep uppercase">
+          <h2 id="status-h" className="font-display text-lg tracking-wide text-navy uppercase">
             Status
           </h2>
           <div className="mt-4 grid grid-cols-2 gap-2">
@@ -100,8 +100,8 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
                   className={cn(
                     "w-full rounded-full border-2 px-3 py-2 text-sm font-medium",
                     sub.status === st
-                      ? "border-coral-strong bg-coral-strong text-white"
-                      : "border-teal-deep/20 text-teal-deep hover:border-coral-strong",
+                      ? "border-saffron-deep bg-saffron-deep text-white"
+                      : "border-navy/20 text-navy hover:border-saffron-deep",
                   )}
                 >
                   {statusLabel[st]}
@@ -112,7 +112,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
         </section>
 
         <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="notes-h">
-          <h2 id="notes-h" className="font-display text-lg tracking-wide text-teal-deep uppercase">
+          <h2 id="notes-h" className="font-display text-lg tracking-wide text-navy uppercase">
             Internal notes
           </h2>
           {notes.length === 0 ? (
@@ -141,17 +141,17 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
               maxLength={2000}
               required
               placeholder="e.g. Called on 24 Nov, review call booked"
-              className="block w-full rounded-xl border border-teal-deep/20 px-3 py-2 text-sm"
+              className="block w-full rounded-xl border border-navy/20 px-3 py-2 text-sm"
             />
-            <button type="submit" className="rounded-full bg-teal-deep px-4 py-2 text-sm font-semibold text-cream hover:bg-teal">
+            <button type="submit" className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-cream hover:bg-navy-soft">
               Add note
             </button>
           </form>
         </section>
 
         {staff.roles.includes("admin") && (
-          <section className="rounded-3xl border border-coral-strong/20 bg-white p-6 shadow-soft" aria-labelledby="danger-h">
-            <h2 id="danger-h" className="font-display text-lg tracking-wide text-coral-strong uppercase">
+          <section className="rounded-3xl border border-saffron-deep/20 bg-white p-6 shadow-soft" aria-labelledby="danger-h">
+            <h2 id="danger-h" className="font-display text-lg tracking-wide text-saffron-deep uppercase">
               Delete
             </h2>
             <p className="mt-2 mb-4 text-sm text-ink-soft">
@@ -180,7 +180,7 @@ function ContactButton({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="inline-flex items-center gap-2 rounded-full border border-teal-deep/20 px-4 py-2 text-sm text-teal-deep hover:border-coral-strong hover:text-coral-strong"
+      className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-4 py-2 text-sm text-navy hover:border-saffron-deep hover:text-saffron-deep"
     >
       <Icon className="size-4" aria-hidden /> {label}
     </a>

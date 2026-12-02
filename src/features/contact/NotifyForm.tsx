@@ -54,7 +54,7 @@ export function NotifyForm({ topic, topicLabel }: { topic: string; topicLabel: s
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-coral-strong px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#a93826] disabled:opacity-60 sm:py-2.5"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron-deep px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#8a4b06] disabled:opacity-60 sm:py-2.5"
         >
           {isSubmitting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <BellRing className="size-4" aria-hidden />}
           Get notified

@@ -21,7 +21,7 @@ export function EventCard({ event, headingLevel = "h2" }: { event: SignatureEven
         </Tag>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <Heading className="font-display text-xl tracking-wide text-teal-deep uppercase">
+        <Heading className="font-display text-xl tracking-wide text-navy uppercase">
           {/* Stretched link: whole card is clickable, single tab stop */}
           <Link
             href={`/events/${event.slug}`}
@@ -32,7 +32,7 @@ export function EventCard({ event, headingLevel = "h2" }: { event: SignatureEven
           </Link>
         </Heading>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{event.short}</p>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-strong">
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-saffron-deep">
           View details
           <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </span>

@@ -12,16 +12,16 @@ export function Tag({
   className?: string;
 }) {
   const tones = {
-    saffron: "bg-saffron text-teal-deep",
-    coral: "bg-coral-strong text-white",
-    teal: "bg-teal-deep text-cream",
-    cream: "bg-cream text-teal-deep",
-    outline: "border border-teal-deep/30 text-teal-deep",
+    saffron: "bg-saffron text-navy",
+    coral: "bg-saffron-deep text-white",
+    teal: "bg-navy text-cream",
+    cream: "bg-cream text-navy",
+    outline: "border border-navy/30 text-navy",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider uppercase",
+        "inline-flex items-center px-3 py-1 text-[11px] font-bold tracking-wider uppercase",
         tones[tone],
         className,
       )}
@@ -34,7 +34,7 @@ export function Tag({
 type PillOption<T extends string> = { id: T; label: string };
 
 /**
- * Pill-shaped filter buttons. Active = filled coral, inactive = outline.
+ * Square filter buttons. Active = filled saffron with navy text, inactive = outline.
  * Implemented as toggle buttons (aria-pressed) for simple keyboard use.
  */
 export function PillTabs<T extends string>({
@@ -63,12 +63,12 @@ export function PillTabs<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(o.id)}
             className={cn(
-              "rounded-full border-2 px-5 py-2 text-sm font-medium transition-colors duration-200",
+              "border-2 px-5 py-2 font-display text-sm font-bold tracking-[0.08em] uppercase transition-colors duration-200",
               active
-                ? "border-coral-strong bg-coral-strong text-white"
+                ? "border-saffron bg-saffron text-navy"
                 : tone === "dark"
                   ? "border-cream/40 text-cream hover:border-saffron hover:text-saffron"
-                  : "border-teal-deep/25 text-teal-deep hover:border-coral-strong hover:text-coral-strong",
+                  : "border-navy/25 text-navy hover:border-saffron-deep hover:text-saffron-deep",
             )}
           >
             {o.label}

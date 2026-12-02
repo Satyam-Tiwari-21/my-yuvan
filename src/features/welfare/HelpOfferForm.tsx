@@ -38,7 +38,7 @@ export function HelpOfferForm() {
       <FormSuccess title="Thank you for helping" headingRef={successRef}>
         <p>
           Our welfare team will be in touch to match your offer with a need in the community. Reference{" "}
-          <strong className="text-teal-deep">{reference}</strong>.
+          <strong className="text-navy">{reference}</strong>.
         </p>
       </FormSuccess>
     );

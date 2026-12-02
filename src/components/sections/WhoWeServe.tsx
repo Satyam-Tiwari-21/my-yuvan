@@ -22,11 +22,11 @@ export function WhoWeServe() {
             return (
               <Reveal as="li" key={a.title} delay={(i % 3) * 0.08}>
                 <Card interactive className="flex h-full items-start gap-5 p-7">
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-saffron/20 text-coral-strong">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-saffron/20 text-saffron-deep">
                     <Icon className="size-5" aria-hidden strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h3 className="font-display text-lg tracking-wide text-teal-deep uppercase">{a.title}</h3>
+                    <h3 className="font-display text-lg tracking-wide text-navy uppercase">{a.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{a.text}</p>
                   </div>
                 </Card>
@@ -36,7 +36,7 @@ export function WhoWeServe() {
         </ul>
         <Reveal>
           <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-ink-soft">
-            <span className="font-semibold text-teal-deep">Also partnering with </span>
+            <span className="font-semibold text-navy">Also partnering with </span>
             {alsoServed.join(" · ")}
           </p>
         </Reveal>

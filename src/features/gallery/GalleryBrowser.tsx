@@ -94,7 +94,7 @@ export function GalleryBrowser({ items }: { items: PublicGalleryItem[] }) {
       {shown.length === 0 ? (
         <p className="mx-auto max-w-md rounded-3xl bg-white px-6 py-10 text-center text-ink-soft shadow-soft">
           Nothing from this event in {tenure} yet.{" "}
-          <button type="button" onClick={() => chooseTenure("all")} className="font-semibold text-coral-strong underline">
+          <button type="button" onClick={() => chooseTenure("all")} className="font-semibold text-saffron-deep underline">
             See all tenures
           </button>
         </p>

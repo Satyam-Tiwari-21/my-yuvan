@@ -117,11 +117,11 @@ export function BiodataForm() {
   if (reference) {
     return (
       <FormSuccess title="Biodata received" headingRef={successRef}>
-        <p className="text-lg text-teal-deep">Thank you. Our matchmaking team will call you to verify the details.</p>
+        <p className="text-lg text-navy">Thank you. Our matchmaking team will call you to verify the details.</p>
         <p className="mt-3 text-sm">
-          Your reference is <strong className="text-teal-deep">{reference}</strong>. Nothing you shared is published.
+          Your reference is <strong className="text-navy">{reference}</strong>. Nothing you shared is published.
           Questions? Call{" "}
-          <a className="font-semibold text-coral-strong underline" href={`tel:${site.contact.phoneHref}`}>
+          <a className="font-semibold text-saffron-deep underline" href={`tel:${site.contact.phoneHref}`}>
             {site.contact.phone}
           </a>
           .
@@ -147,9 +147,9 @@ export function BiodataForm() {
           id="biodata-step-title"
           ref={headingRef}
           tabIndex={-1}
-          className="heading-display text-xl text-teal-deep focus:outline-none sm:text-2xl"
+          className="heading-display text-xl text-navy focus:outline-none sm:text-2xl"
         >
-          <span className="text-coral-strong">0{step + 1}.</span> {current.heading}
+          <span className="text-saffron-deep">0{step + 1}.</span> {current.heading}
         </h3>
 
         <div className="mt-6 space-y-5">
@@ -238,7 +238,7 @@ export function BiodataForm() {
                 <Select id="income" placeholder="Select a range" options={incomeOptions} {...register("income")} />
               </Field>
 
-              <p className="border-t border-beige pt-5 text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">
+              <p className="border-t border-white pt-5 text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">
                 Family
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
@@ -274,7 +274,7 @@ export function BiodataForm() {
           {step === 2 && (
             <>
               <fieldset>
-                <legend className="mb-1.5 text-sm font-semibold text-teal-deep">Preferred partner age</legend>
+                <legend className="mb-1.5 text-sm font-semibold text-navy">Preferred partner age</legend>
                 <div className="grid grid-cols-2 gap-5">
                   <Field id="partnerAgeMin" label={<span className="font-normal text-ink-soft">From</span>} error={errors.partnerAgeMin?.message}>
                     <Select
@@ -352,7 +352,7 @@ export function BiodataForm() {
                 />
               </div>
               <p className="flex items-start gap-2 rounded-2xl bg-cream px-4 py-3 text-xs leading-relaxed text-ink-soft">
-                <Lock className="mt-0.5 size-3.5 shrink-0 text-teal" aria-hidden />
+                <Lock className="mt-0.5 size-3.5 shrink-0 text-navy-soft" aria-hidden />
                 Your details are seen only by our matchmaking team and are never published. Photos are requested
                 privately after the verification call.
               </p>
@@ -362,7 +362,7 @@ export function BiodataForm() {
 
         <FormError message={serverError} />
 
-        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-beige pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-white pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step > 0 ? (
             <Button variant="outline" onClick={goBack}>
               <ArrowLeft className="size-4" aria-hidden /> Back

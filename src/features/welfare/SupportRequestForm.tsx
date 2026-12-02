@@ -39,8 +39,8 @@ export function SupportRequestForm() {
           request is confidential.
         </p>
         <p className="mt-3 text-sm">
-          Reference <strong className="text-teal-deep">{reference}</strong>. Urgent? Call{" "}
-          <a className="font-semibold text-coral-strong underline" href={`tel:${site.contact.phoneHref}`}>
+          Reference <strong className="text-navy">{reference}</strong>. Urgent? Call{" "}
+          <a className="font-semibold text-saffron-deep underline" href={`tel:${site.contact.phoneHref}`}>
             {site.contact.phone}
           </a>
           .
@@ -51,7 +51,7 @@ export function SupportRequestForm() {
 
   return (
     <form onSubmit={handleSubmit(run)} noValidate className="space-y-5" aria-label="Request support">
-      <p className="flex items-start gap-2.5 rounded-2xl bg-teal/5 px-4 py-3 text-sm text-teal-deep">
+      <p className="flex items-start gap-2.5 rounded-2xl bg-navy-soft/5 px-4 py-3 text-sm text-navy">
         <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
         Confidential. Only our welfare committee sees this. Please do not include medical reports or bank details;
         we will discuss everything privately on a call.

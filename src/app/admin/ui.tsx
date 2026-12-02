@@ -12,10 +12,10 @@ export const statusLabel: Record<SubmissionStatus, string> = {
 
 export function StatusBadge({ status }: { status: SubmissionStatus }) {
   const tone = {
-    new: "bg-coral-strong text-white",
-    in_progress: "bg-saffron text-teal-deep",
-    done: "bg-teal text-cream",
-    archived: "bg-beige text-ink-soft",
+    new: "bg-saffron-deep text-white",
+    in_progress: "bg-saffron text-navy",
+    done: "bg-navy-soft text-cream",
+    archived: "bg-white text-ink-soft",
   }[status];
   return (
     <span className={cn("inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase", tone)}>
