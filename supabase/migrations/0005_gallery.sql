@@ -1,5 +1,5 @@
 -- My Yuvan, event gallery.
--- Run after 0004_app_settings.sql: Dashboard → SQL Editor → paste → Run.
+-- Run after 0003_members.sql: Dashboard → SQL Editor → paste → Run.
 --
 -- Staff add photos and videos in /admin/gallery. Photos are stored in the public
 -- Storage bucket "gallery" (a full-size and a small grid version of each); videos

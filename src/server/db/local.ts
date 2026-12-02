@@ -105,11 +105,6 @@ CREATE TABLE IF NOT EXISTS gallery_items (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS gallery_items_created_idx ON gallery_items (created_at DESC);
-CREATE TABLE IF NOT EXISTS app_settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
 `;
 
 type Row = Record<string, unknown>;
@@ -410,19 +405,6 @@ export const localStore: Store = {
 
   galleryFileUrl(relPath) {
     return `/media/gallery/${relPath}`;
-  },
-
-  async getSetting(key) {
-    const r = open().prepare("SELECT value, updated_at FROM app_settings WHERE key = ?").get(key) as Row | undefined;
-    return r ? { value: String(r.value), updatedAt: String(r.updated_at) } : null;
-  },
-
-  async saveSetting(key, value) {
-    open()
-      .prepare(
-        "INSERT INTO app_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
-      )
-      .run(key, value, new Date().toISOString());
   },
 };
 

@@ -3,7 +3,6 @@ import { AboutStory } from "@/components/sections/AboutStory";
 import { Directors } from "@/components/sections/Directors";
 import { EventsCollage } from "@/components/sections/EventsCollage";
 import { Hero } from "@/components/sections/Hero";
-import { InstagramFeed } from "@/components/sections/InstagramFeed";
 import { MembershipCta } from "@/components/sections/MembershipCta";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { TractionStrip } from "@/components/sections/TractionStrip";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <EventsCollage />
       <Directors />
       <Testimonials />
-      <InstagramFeed />
       <MembershipCta />
     </>
   );

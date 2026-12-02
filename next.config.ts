@@ -10,13 +10,6 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4mb",
     },
   },
-  images: {
-    // Instagram feed pictures (server/instagram.ts) are served from Instagram's CDN.
-    remotePatterns: [
-      { protocol: "https", hostname: "**.cdninstagram.com" },
-      { protocol: "https", hostname: "**.fbcdn.net" },
-    ],
-  },
   turbopack: {
     rules: {
       "*.css": {

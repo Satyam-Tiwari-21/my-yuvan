@@ -285,15 +285,6 @@ export const supabaseStore: Store = {
   galleryFileUrl(path) {
     return `${env.supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${GALLERY_BUCKET}/${path}`;
   },
-
-  async getSetting(key) {
-    const r = check(await db().from("app_settings").select("value, updated_at").eq("key", key).maybeSingle()) as Row | null;
-    return r ? { value: String(r.value), updatedAt: String(r.updated_at) } : null;
-  },
-
-  async saveSetting(key, value) {
-    check(await db().from("app_settings").upsert({ key, value, updated_at: new Date().toISOString() }));
-  },
 };
 
 const toMembership = (r: Row): MembershipRecord => ({

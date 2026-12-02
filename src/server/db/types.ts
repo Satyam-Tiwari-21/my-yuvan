@@ -81,9 +81,6 @@ export type GalleryItem = {
 
 export type NewGalleryItem = Omit<GalleryItem, "id" | "createdAt">;
 
-/** A server-side key/value setting. `updatedAt` is an ISO date-time. */
-export type SettingRecord = { value: string; updatedAt: string };
-
 export type OtpRecord = { phone: string; codeHash: string; expiresAt: string; attempts: number };
 
 /** What we keep after a permanent deletion: no personal data, only the fact it happened. */
@@ -146,8 +143,4 @@ export interface Store {
   removeGalleryFiles(paths: string[]): Promise<void>;
   /** Public URL a browser can load the stored file from. */
   galleryFileUrl(path: string): string;
-
-  /* Small server-side settings, e.g. the auto-renewed Instagram access token. */
-  getSetting(key: string): Promise<SettingRecord | null>;
-  saveSetting(key: string, value: string): Promise<void>;
 }
