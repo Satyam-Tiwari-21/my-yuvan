@@ -58,6 +58,9 @@ export type MembershipUpdate = {
   reviewAt: string | null;
 };
 
+/** A server-side key/value setting. `updatedAt` is an ISO date-time. */
+export type SettingRecord = { value: string; updatedAt: string };
+
 export type OtpRecord = { phone: string; codeHash: string; expiresAt: string; attempts: number };
 
 /** What we keep after a permanent deletion: no personal data, only the fact it happened. */
@@ -109,4 +112,8 @@ export interface Store {
   getOtp(phone: string): Promise<OtpRecord | null>;
   bumpOtpAttempts(phone: string): Promise<void>;
   deleteOtp(phone: string): Promise<void>;
+
+  /* Small server-side settings, e.g. the auto-renewed Instagram access token. */
+  getSetting(key: string): Promise<SettingRecord | null>;
+  saveSetting(key: string, value: string): Promise<void>;
 }
