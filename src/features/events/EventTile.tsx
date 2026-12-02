@@ -9,9 +9,10 @@ export function EventTile({ event, className, sizes }: { event: SignatureEvent; 
   return (
     <Link
       href={`/events/${event.slug}`}
-          prefetch
+      prefetch
       className={cn(
-        "group relative block overflow-hidden rounded-3xl bg-navy shadow-soft transition-shadow duration-300 hover:shadow-lift",
+        // Saffron border separates the dark images from the navy section behind them.
+        "group relative block overflow-hidden rounded-3xl border-2 border-saffron/80 bg-navy shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-saffron hover:shadow-lift",
         className,
       )}
     >
