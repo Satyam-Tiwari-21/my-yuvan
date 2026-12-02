@@ -42,7 +42,13 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
   const sp = await searchParams;
   const eventParam = typeof sp.event === "string" ? sp.event : "";
   const store = await getStore();
-  const all = await store.listGalleryItems();
+  let all: GalleryItem[];
+  try {
+    all = await store.listGalleryItems();
+  } catch (err) {
+    console.error("[gallery] admin could not load items:", (err as Error).message);
+    return <SetupNeeded />;
+  }
   const counts = new Map<string, number>();
   for (const i of all) counts.set(i.eventSlug, (counts.get(i.eventSlug) ?? 0) + 1);
   const selected = galleryEventOptions.some((o) => o.slug === eventParam) ? eventParam : "";
@@ -116,6 +122,26 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
           </ul>
         )}
       </section>
+    </div>
+  );
+}
+
+/** Shown when the gallery table can't be read, almost always because migration 0005 hasn't been run. */
+function SetupNeeded() {
+  return (
+    <div className={card}>
+      <Link href="/admin" className="text-sm text-ink-soft hover:text-coral-strong">
+        ← Inbox
+      </Link>
+      <h1 className="heading-display mt-1 text-2xl text-teal-deep">Gallery isn&apos;t set up yet</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">
+        The website couldn&apos;t reach the gallery in the database. If this is a new setup, an administrator needs to run{" "}
+        <code className="rounded bg-beige px-1.5 py-0.5 text-sm text-teal-deep">supabase/migrations/0005_gallery.sql</code> once
+        in Supabase (Dashboard → SQL Editor → paste → Run), in the same project the website uses. Then reload this page.
+      </p>
+      <p className="mt-3 max-w-2xl text-sm text-ink-soft">
+        If it was already set up, this is a temporary connection problem: try again in a minute.
+      </p>
     </div>
   );
 }
