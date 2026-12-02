@@ -23,6 +23,8 @@ export type PublicGalleryPhoto = {
   eventSlug: string;
   kind: "photo";
   caption: string;
+  /** e.g. "2023-2024"; null when staff haven't set one. */
+  tenure: string | null;
   full: string;
   thumb: string;
   width: number;
@@ -34,6 +36,7 @@ export type PublicGalleryVideo = {
   eventSlug: string;
   kind: "video";
   caption: string;
+  tenure: string | null;
   provider: VideoLink["provider"];
   /** The original link, for "watch on YouTube/Instagram". */
   url: string;

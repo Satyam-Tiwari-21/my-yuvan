@@ -43,6 +43,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
   const media = await getEventGallery(event.slug);
   const PREVIEW = 6;
+  // [tenure, item count], newest first (media is already in that order).
+  const tenures = [...Map.groupBy(media.filter((m) => m.tenure), (m) => m.tenure!)].map(([t, list]) => [t, list.length] as const);
 
   const related = [
     ...events.filter((e) => e.category === event.category && e.slug !== event.slug),
@@ -102,6 +104,19 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
               <h2 className="heading-display mt-2 mb-8 text-2xl text-teal-deep sm:text-3xl">Gallery</h2>
               {media.length > 0 ? (
                 <>
+                  {tenures.length > 0 && (
+                    <nav aria-label="Editions by tenure" className="mb-6 flex flex-wrap gap-2">
+                      {tenures.map(([tenure, count]) => (
+                        <Link
+                          key={tenure}
+                          href={`/gallery?event=${event.slug}&tenure=${tenure}`}
+                          className="rounded-full border border-teal-deep/20 bg-white px-3.5 py-1.5 text-sm text-teal-deep hover:border-teal-deep"
+                        >
+                          {tenure} <span className="text-ink-soft">{count}</span>
+                        </Link>
+                      ))}
+                    </nav>
+                  )}
                   <GalleryGrid items={media.slice(0, PREVIEW)} showEventNames={false} compact />
                   {media.length > PREVIEW && (
                     <div className="mt-6">

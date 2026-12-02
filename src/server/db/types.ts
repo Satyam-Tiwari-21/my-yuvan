@@ -71,6 +71,8 @@ export type GalleryItem = {
   /** Photo: storage path of the small grid image. Video: null. */
   thumb: string | null;
   caption: string;
+  /** Club tenure the photo/video is from, e.g. "2023-2024" (see lib/tenure.ts). Null if not set. */
+  tenure: string | null;
   width: number | null;
   height: number | null;
   createdBy: string;
@@ -139,6 +141,7 @@ export interface Store {
   getGalleryItem(id: string): Promise<GalleryItem | null>;
   createGalleryItem(input: NewGalleryItem): Promise<GalleryItem>;
   deleteGalleryItem(id: string): Promise<void>;
+  setGalleryTenure(id: string, tenure: string | null): Promise<void>;
   putGalleryFile(path: string, data: Uint8Array, contentType: string): Promise<void>;
   removeGalleryFiles(paths: string[]): Promise<void>;
   /** Public URL a browser can load the stored file from. */

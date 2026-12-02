@@ -14,7 +14,7 @@ Connecting takes about 15 minutes. Do these steps yourself in your own accounts;
 
 1. In the project, open **SQL Editor → New query**.
 2. Paste the whole of [`supabase/migrations/0001_foundation.sql`](../supabase/migrations/0001_foundation.sql) and click **Run**.
-3. Do the same, in order, with [`0002_deletion_log.sql`](../supabase/migrations/0002_deletion_log.sql), [`0003_members.sql`](../supabase/migrations/0003_members.sql), [`0004_app_settings.sql`](../supabase/migrations/0004_app_settings.sql) and [`0005_gallery.sql`](../supabase/migrations/0005_gallery.sql).
+3. Do the same, in order, with [`0002_deletion_log.sql`](../supabase/migrations/0002_deletion_log.sql), [`0003_members.sql`](../supabase/migrations/0003_members.sql), [`0004_app_settings.sql`](../supabase/migrations/0004_app_settings.sql), [`0005_gallery.sql`](../supabase/migrations/0005_gallery.sql) and [`0006_gallery_tenure.sql`](../supabase/migrations/0006_gallery_tenure.sql).
 4. Check **Table Editor**: you should see `submissions`, `submission_notes`, `staff`, `deletion_log`, `memberships` and `member_otps`, each marked as RLS-enabled.
 
 Row Level Security is on with no public policies, so the public (anon) key cannot read anything. Only the website's server can.

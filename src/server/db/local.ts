@@ -98,6 +98,7 @@ CREATE TABLE IF NOT EXISTS gallery_items (
   src TEXT NOT NULL,
   thumb TEXT,
   caption TEXT NOT NULL DEFAULT '',
+  tenure TEXT,
   width INTEGER,
   height INTEGER,
   created_by TEXT NOT NULL,
@@ -114,12 +115,20 @@ CREATE TABLE IF NOT EXISTS app_settings (
 type Row = Record<string, unknown>;
 
 /** Bump when SCHEMA changes so an already-open dev connection re-applies it. */
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
+
+/** Columns added after a table first shipped: CREATE TABLE IF NOT EXISTS won't add them to an existing file. */
+function migrate(db: DatabaseSync) {
+  const cols = db.prepare("PRAGMA table_info(gallery_items)").all() as Row[];
+  if (!cols.some((c) => c.name === "tenure")) db.exec("ALTER TABLE gallery_items ADD COLUMN tenure TEXT");
+  db.exec("CREATE INDEX IF NOT EXISTS gallery_items_tenure_idx ON gallery_items (tenure)");
+}
 
 function open(): DatabaseSync {
   const g = globalThis as unknown as { __myYuvanDb?: DatabaseSync; __myYuvanDbVersion?: number };
   if (g.__myYuvanDb && g.__myYuvanDbVersion !== SCHEMA_VERSION) {
     g.__myYuvanDb.exec(SCHEMA); // all statements are IF NOT EXISTS, so this is safe to repeat
+    migrate(g.__myYuvanDb);
     g.__myYuvanDb.exec("PRAGMA secure_delete = ON;");
     g.__myYuvanDbVersion = SCHEMA_VERSION;
   }
@@ -130,6 +139,7 @@ function open(): DatabaseSync {
     // does not linger in free space inside the file.
     db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON;");
     db.exec(SCHEMA);
+    migrate(db);
     g.__myYuvanDb = db; // reuse across hot reloads
     g.__myYuvanDbVersion = SCHEMA_VERSION;
   }
@@ -358,14 +368,30 @@ export const localStore: Store = {
     const item: GalleryItem = { ...input, id: randomUUID(), createdAt: new Date().toISOString() };
     open()
       .prepare(
-        "INSERT INTO gallery_items (id, event_slug, kind, src, thumb, caption, width, height, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO gallery_items (id, event_slug, kind, src, thumb, caption, tenure, width, height, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       )
-      .run(item.id, item.eventSlug, item.kind, item.src, item.thumb, item.caption, item.width, item.height, item.createdBy, item.createdAt);
+      .run(
+        item.id,
+        item.eventSlug,
+        item.kind,
+        item.src,
+        item.thumb,
+        item.caption,
+        item.tenure,
+        item.width,
+        item.height,
+        item.createdBy,
+        item.createdAt,
+      );
     return item;
   },
 
   async deleteGalleryItem(id) {
     open().prepare("DELETE FROM gallery_items WHERE id = ?").run(id);
+  },
+
+  async setGalleryTenure(id, tenure) {
+    open().prepare("UPDATE gallery_items SET tenure = ? WHERE id = ?").run(tenure, id);
   },
 
   async putGalleryFile(relPath, data) {
@@ -419,6 +445,7 @@ const toGalleryItem = (r: Row): GalleryItem => ({
   src: String(r.src),
   thumb: r.thumb ? String(r.thumb) : null,
   caption: String(r.caption ?? ""),
+  tenure: r.tenure ? String(r.tenure) : null,
   width: r.width == null ? null : Number(r.width),
   height: r.height == null ? null : Number(r.height),
   createdBy: String(r.created_by),

@@ -5,11 +5,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { galleryEventName, galleryEventOptions, parseVideoUrl } from "@/lib/gallery";
+import { compareTenureDesc, tenureFor, tenureOptions } from "@/lib/tenure";
 import { requireStaff } from "@/server/auth/dal";
 import { getStore } from "@/server/db";
 import type { GalleryItem } from "@/server/db/types";
 import { canManageGallery } from "./access";
-import { DeleteItemButton, PhotoUploader, VideoForm } from "./GalleryForms";
+import { DeleteItemButton, PhotoUploader, TenureEditor, VideoForm, type TenureChoices } from "./GalleryForms";
 
 export const metadata: Metadata = { title: "Gallery" };
 
@@ -41,6 +42,9 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
 
   const sp = await searchParams;
   const eventParam = typeof sp.event === "string" ? sp.event : "";
+  const tenureParam = typeof sp.tenure === "string" ? sp.tenure : "";
+  const now = new Date();
+  const tenures: TenureChoices = { options: tenureOptions(now), current: tenureFor(now) };
   const store = await getStore();
   let all: GalleryItem[];
   try {
@@ -49,10 +53,29 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
     console.error("[gallery] admin could not load items:", (err as Error).message);
     return <SetupNeeded />;
   }
-  const counts = new Map<string, number>();
-  for (const i of all) counts.set(i.eventSlug, (counts.get(i.eventSlug) ?? 0) + 1);
   const selected = galleryEventOptions.some((o) => o.slug === eventParam) ? eventParam : "";
-  const shown = selected ? all.filter((i) => i.eventSlug === selected) : all;
+  // "none" lists items that still need a tenure.
+  const selectedTenure = tenureParam === "none" || tenures.options.includes(tenureParam) ? tenureParam : "";
+  const tenureMatches = (i: GalleryItem) =>
+    !selectedTenure || (selectedTenure === "none" ? i.tenure === null : i.tenure === selectedTenure);
+
+  // Each row of filters counts within the other row's choice, so the numbers match what a click shows.
+  const eventCounts = new Map<string, number>();
+  for (const i of all.filter(tenureMatches)) eventCounts.set(i.eventSlug, (eventCounts.get(i.eventSlug) ?? 0) + 1);
+  const inEvent = selected ? all.filter((i) => i.eventSlug === selected) : all;
+  const tenureCounts = new Map<string, number>();
+  for (const i of inEvent) tenureCounts.set(i.tenure ?? "none", (tenureCounts.get(i.tenure ?? "none") ?? 0) + 1);
+  const tenureFilters = [...tenureCounts.keys()].filter((t) => t !== "none").sort(compareTenureDesc);
+
+  const shown = inEvent.filter(tenureMatches).sort((a, b) => compareTenureDesc(a.tenure, b.tenure));
+  const href = (event: string, tenure: string) => {
+    const q = new URLSearchParams();
+    if (event) q.set("event", event);
+    if (tenure) q.set("tenure", tenure);
+    const qs = q.toString();
+    return qs ? `/admin/gallery?${qs}` : "/admin/gallery";
+  };
+  const missingTenure = all.filter((i) => i.tenure === null).length;
 
   return (
     <div className="space-y-8">
@@ -78,7 +101,7 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
             Add photos
           </h2>
           <div className="mt-5">
-            <PhotoUploader defaultEvent={selected || undefined} />
+            <PhotoUploader defaultEvent={selected || undefined} defaultTenure={tenures.options.includes(selectedTenure) ? selectedTenure : undefined} tenures={tenures} />
           </div>
         </section>
         <section aria-labelledby="add-video" className={card}>
@@ -86,7 +109,7 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
             Add a video
           </h2>
           <div className="mt-5">
-            <VideoForm defaultEvent={selected || undefined} />
+            <VideoForm defaultEvent={selected || undefined} defaultTenure={tenures.options.includes(selectedTenure) ? selectedTenure : undefined} tenures={tenures} />
           </div>
         </section>
       </div>
@@ -95,20 +118,45 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
         <h2 id="on-site" className="heading-display text-xl text-teal-deep">
           On the website
         </h2>
+        {missingTenure > 0 && (
+          <p className="rounded-2xl bg-saffron/15 px-4 py-3 text-sm text-teal-deep">
+            {missingTenure} item{missingTenure === 1 ? " has" : "s have"} no tenure yet.{" "}
+            <Link href={href("", "none")} className="font-semibold underline hover:text-coral-strong">
+              Show them
+            </Link>{" "}
+            and pick a tenure under each one.
+          </p>
+        )}
         <nav aria-label="Filter by event" className="flex flex-wrap gap-2">
-          <FilterLink href="/admin/gallery" active={!selected} label="All" count={all.length} />
+          <FilterLink href={href("", selectedTenure)} active={!selected} label="All events" count={all.filter(tenureMatches).length} />
           {galleryEventOptions
-            .filter((o) => counts.has(o.slug) || o.slug === selected)
+            .filter((o) => eventCounts.has(o.slug) || o.slug === selected)
             .map((o) => (
               <FilterLink
                 key={o.slug}
-                href={`/admin/gallery?event=${o.slug}`}
+                href={href(o.slug, selectedTenure)}
                 active={selected === o.slug}
                 label={o.name}
-                count={counts.get(o.slug) ?? 0}
+                count={eventCounts.get(o.slug) ?? 0}
               />
             ))}
         </nav>
+        {(tenureFilters.length > 0 || selectedTenure) && (
+          <nav aria-label="Filter by tenure" className="flex flex-wrap gap-2">
+            <FilterLink href={href(selected, "")} active={!selectedTenure} label="All tenures" count={inEvent.length} />
+            {tenureFilters.map((t) => (
+              <FilterLink key={t} href={href(selected, t)} active={selectedTenure === t} label={t} count={tenureCounts.get(t) ?? 0} />
+            ))}
+            {(tenureCounts.has("none") || selectedTenure === "none") && (
+              <FilterLink
+                href={href(selected, "none")}
+                active={selectedTenure === "none"}
+                label="No tenure"
+                count={tenureCounts.get("none") ?? 0}
+              />
+            )}
+          </nav>
+        )}
 
         {shown.length === 0 ? (
           <p className="rounded-3xl bg-white px-6 py-10 text-center text-ink-soft shadow-soft">
@@ -117,7 +165,12 @@ async function GalleryAdmin({ searchParams }: { searchParams: PageProps<"/admin/
         ) : (
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {shown.map((item) => (
-              <AdminTile key={item.id} item={item} url={item.kind === "photo" && item.thumb ? store.galleryFileUrl(item.thumb) : null} />
+              <AdminTile
+                key={item.id}
+                item={item}
+                url={item.kind === "photo" && item.thumb ? store.galleryFileUrl(item.thumb) : null}
+                tenures={tenures.options}
+              />
             ))}
           </ul>
         )}
@@ -161,7 +214,7 @@ function FilterLink({ href, active, label, count }: { href: string; active: bool
   );
 }
 
-function AdminTile({ item, url }: { item: GalleryItem; url: string | null }) {
+function AdminTile({ item, url, tenures }: { item: GalleryItem; url: string | null; tenures: string[] }) {
   const video = item.kind === "video" ? parseVideoUrl(item.src) : null;
   const picture = url ?? video?.thumb ?? null;
   const what = item.kind === "photo" ? "photo" : "video";
@@ -182,8 +235,9 @@ function AdminTile({ item, url }: { item: GalleryItem; url: string | null }) {
           <DeleteItemButton id={item.id} what={what} />
         </div>
       </div>
-      <div className="space-y-0.5 px-3 py-2.5 text-xs">
+      <div className="space-y-1 px-3 py-2.5 text-xs">
         <p className="truncate font-semibold text-teal-deep">{galleryEventName(item.eventSlug)}</p>
+        <TenureEditor id={item.id} value={item.tenure} options={tenures} />
         {item.caption && <p className="truncate text-ink-soft">{item.caption}</p>}
         {video && (
           <a href={video.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-ink-soft underline">

@@ -61,7 +61,9 @@ export function GalleryGrid({
 
 function describe(item: PublicGalleryItem, showEventName: boolean) {
   const kind = item.kind === "photo" ? "Photo" : "Video";
-  const parts = [showEventName ? `${kind} from ${galleryEventName(item.eventSlug)}` : kind];
+  let what = showEventName ? `${kind} from ${galleryEventName(item.eventSlug)}` : kind;
+  if (item.tenure) what += `, ${item.tenure}`;
+  const parts = [what];
   if (item.caption) parts.push(item.caption);
   return parts.join(": ");
 }
@@ -105,12 +107,16 @@ function Tile({ item, showEventName, onOpen }: { item: PublicGalleryItem; showEv
         </span>
       )}
 
-      {(item.caption || showEventName) && (
+      {(item.caption || showEventName || item.tenure) && (
         <span
           aria-hidden
           className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pt-8 pb-2.5 text-left text-xs text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          {showEventName && <span className="block font-semibold text-saffron">{galleryEventName(item.eventSlug)}</span>}
+          {(showEventName || item.tenure) && (
+            <span className="block font-semibold text-saffron">
+              {[showEventName && galleryEventName(item.eventSlug), item.tenure].filter(Boolean).join(" · ")}
+            </span>
+          )}
           {item.caption && <span className="line-clamp-2">{item.caption}</span>}
         </span>
       )}
@@ -245,7 +251,11 @@ function Viewer({
         </div>
 
         <div className="flex min-h-16 flex-wrap items-center justify-center gap-x-4 gap-y-1 px-6 py-4 text-center text-sm">
-          {showEventNames && <span className="font-semibold text-saffron">{galleryEventName(item.eventSlug)}</span>}
+          {(showEventNames || item.tenure) && (
+            <span className="font-semibold text-saffron">
+              {[showEventNames && galleryEventName(item.eventSlug), item.tenure].filter(Boolean).join(" · ")}
+            </span>
+          )}
           {item.caption && <span className="text-white/85">{item.caption}</span>}
           {item.kind === "video" && (
             <a

@@ -6,6 +6,7 @@ import { getStaff, type CurrentStaff } from "@/server/auth/dal";
 import { getStore } from "@/server/db";
 import { GALLERY_TAG } from "@/server/gallery";
 import { isGalleryEventSlug, parseVideoUrl } from "@/lib/gallery";
+import { isTenureOption } from "@/lib/tenure";
 import { canManageGallery } from "./access";
 
 export type GalleryActionResult = { ok: true } | { ok: false; error: string };
@@ -23,7 +24,20 @@ async function gate(): Promise<CurrentStaff | null> {
 function readCommon(formData: FormData) {
   const eventSlug = String(formData.get("eventSlug") ?? "");
   const caption = String(formData.get("caption") ?? "").trim().replace(/\s+/g, " ").slice(0, MAX_CAPTION);
-  return { eventSlug, caption };
+  const tenure = String(formData.get("tenure") ?? "");
+  return { eventSlug, caption, tenure };
+}
+
+const TENURE_ERROR = "Choose which tenure (year) it is from.";
+
+/** Saving fails this way when the code is deployed before supabase/migrations/0006_gallery_tenure.sql has been run. */
+function failure(err: unknown, fallback: string): GalleryActionResult {
+  const message = (err as Error).message ?? "";
+  console.error("[gallery]", message);
+  if (/tenure/i.test(message)) {
+    return { ok: false, error: "The gallery needs a database update first: an administrator must run migration 0006 in Supabase." };
+  }
+  return { ok: false, error: fallback };
 }
 
 /** JPEG starts FF D8 FF; WebP is RIFF....WEBP. Checked on the bytes, not the browser-supplied type. */
@@ -56,8 +70,9 @@ export async function addGalleryPhoto(formData: FormData): Promise<GalleryAction
   const staff = await gate();
   if (!staff) return { ok: false, error: "You don't have access to the gallery. Sign in again." };
 
-  const { eventSlug, caption } = readCommon(formData);
+  const { eventSlug, caption, tenure } = readCommon(formData);
   if (!isGalleryEventSlug(eventSlug)) return { ok: false, error: "Choose which event the photo is from." };
+  if (!isTenureOption(tenure, new Date())) return { ok: false, error: TENURE_ERROR };
 
   const full = await readImage(formData.get("full"), MAX_FULL_BYTES);
   const thumb = await readImage(formData.get("thumb"), MAX_THUMB_BYTES);
@@ -82,14 +97,14 @@ export async function addGalleryPhoto(formData: FormData): Promise<GalleryAction
       src,
       thumb: thumbPath,
       caption,
+      tenure,
       width,
       height,
       createdBy: staff.email,
     });
   } catch (err) {
-    console.error("[gallery] photo upload failed:", (err as Error).message);
     await store.removeGalleryFiles([src, thumbPath]).catch(() => {});
-    return { ok: false, error: "The upload didn't go through. Please try again." };
+    return failure(err, "The upload didn't go through. Please try again.");
   }
   changed();
   return { ok: true };
@@ -100,24 +115,30 @@ export async function addGalleryVideo(_prev: GalleryActionResult | null, formDat
   const staff = await gate();
   if (!staff) return { ok: false, error: "You don't have access to the gallery. Sign in again." };
 
-  const { eventSlug, caption } = readCommon(formData);
+  const { eventSlug, caption, tenure } = readCommon(formData);
   if (!isGalleryEventSlug(eventSlug)) return { ok: false, error: "Choose which event the video is from." };
+  if (!isTenureOption(tenure, new Date())) return { ok: false, error: TENURE_ERROR };
   const video = parseVideoUrl(String(formData.get("url") ?? ""));
   if (!video) {
     return { ok: false, error: "Paste a YouTube link (youtube.com or youtu.be) or an Instagram reel or post link." };
   }
 
   const store = await getStore();
-  await store.createGalleryItem({
-    eventSlug,
-    kind: "video",
-    src: video.url,
-    thumb: null,
-    caption,
-    width: null,
-    height: null,
-    createdBy: staff.email,
-  });
+  try {
+    await store.createGalleryItem({
+      eventSlug,
+      kind: "video",
+      src: video.url,
+      thumb: null,
+      caption,
+      tenure,
+      width: null,
+      height: null,
+      createdBy: staff.email,
+    });
+  } catch (err) {
+    return failure(err, "The video couldn't be saved. Please try again.");
+  }
   changed();
   return { ok: true };
 }
@@ -136,6 +157,25 @@ export async function deleteGalleryItem(formData: FormData): Promise<GalleryActi
     await store
       .removeGalleryFiles([item.src, item.thumb].filter((p): p is string => !!p))
       .catch((err) => console.error("[gallery] could not delete files:", (err as Error).message));
+  }
+  changed();
+  return { ok: true };
+}
+
+/** Moves an item to another tenure (or clears it with an empty value). */
+export async function setGalleryItemTenure(formData: FormData): Promise<GalleryActionResult> {
+  const staff = await gate();
+  if (!staff) return { ok: false, error: "You don't have access to the gallery. Sign in again." };
+
+  const tenure = String(formData.get("tenure") ?? "");
+  if (tenure !== "" && !isTenureOption(tenure, new Date())) return { ok: false, error: TENURE_ERROR };
+  const store = await getStore();
+  const item = await store.getGalleryItem(String(formData.get("id") ?? ""));
+  if (!item) return { ok: false, error: "That item was removed." };
+  try {
+    await store.setGalleryTenure(item.id, tenure || null);
+  } catch (err) {
+    return failure(err, "The tenure couldn't be saved. Please try again.");
   }
   changed();
   return { ok: true };

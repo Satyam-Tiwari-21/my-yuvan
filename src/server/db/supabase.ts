@@ -250,6 +250,7 @@ export const supabaseStore: Store = {
           src: input.src,
           thumb: input.thumb,
           caption: input.caption,
+          tenure: input.tenure,
           width: input.width,
           height: input.height,
           created_by: input.createdBy,
@@ -262,6 +263,10 @@ export const supabaseStore: Store = {
 
   async deleteGalleryItem(id) {
     check(await db().from("gallery_items").delete().eq("id", id));
+  },
+
+  async setGalleryTenure(id, tenure) {
+    check(await db().from("gallery_items").update({ tenure }).eq("id", id));
   },
 
   async putGalleryFile(path, data, contentType) {
@@ -309,6 +314,7 @@ const toGalleryItem = (r: Row): GalleryItem => ({
   src: String(r.src),
   thumb: r.thumb ? String(r.thumb) : null,
   caption: String(r.caption ?? ""),
+  tenure: r.tenure ? String(r.tenure) : null,
   width: r.width == null ? null : Number(r.width),
   height: r.height == null ? null : Number(r.height),
   createdBy: String(r.created_by),

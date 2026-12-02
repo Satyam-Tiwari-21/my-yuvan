@@ -4,7 +4,14 @@ import { CheckCircle2, ImagePlus, Link2, Loader2, Trash2, XCircle } from "lucide
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
 import { galleryEventOptions } from "@/lib/gallery";
-import { addGalleryPhoto, addGalleryVideo, deleteGalleryItem, type GalleryActionResult } from "./actions";
+import { cn } from "@/lib/utils";
+import {
+  addGalleryPhoto,
+  addGalleryVideo,
+  deleteGalleryItem,
+  setGalleryItemTenure,
+  type GalleryActionResult,
+} from "./actions";
 
 const field = "block w-full rounded-xl border border-teal-deep/20 bg-white px-3 py-2.5 text-sm";
 const label = "block text-sm font-semibold text-teal-deep";
@@ -20,6 +27,22 @@ function EventSelect({ id, defaultValue }: { id: string; defaultValue?: string }
       {galleryEventOptions.map((o) => (
         <option key={o.slug} value={o.slug}>
           {o.name}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** Tenures newest first; `current` is pre-selected for new uploads. */
+export type TenureChoices = { options: string[]; current: string };
+
+function TenureSelect({ id, tenures, defaultValue }: { id: string; tenures: TenureChoices; defaultValue?: string }) {
+  return (
+    <select id={id} name="tenure" required defaultValue={defaultValue ?? tenures.current} className={field}>
+      {tenures.options.map((t) => (
+        <option key={t} value={t}>
+          {t}
+          {t === tenures.current ? " (current)" : ""}
         </option>
       ))}
     </select>
@@ -62,7 +85,9 @@ async function resize(file: File) {
 
 type FileStatus = { name: string; state: "waiting" | "uploading" | "done" | "error"; error?: string };
 
-export function PhotoUploader({ defaultEvent }: { defaultEvent?: string }) {
+type UploadProps = { defaultEvent?: string; defaultTenure?: string; tenures: TenureChoices };
+
+export function PhotoUploader({ defaultEvent, defaultTenure, tenures }: UploadProps) {
   const uid = useId();
   const router = useRouter();
   const [files, setFiles] = useState<FileStatus[]>([]);
@@ -75,7 +100,9 @@ export function PhotoUploader({ defaultEvent }: { defaultEvent?: string }) {
     const data = new FormData(form);
     const picked = (data.getAll("photos") as File[]).filter((f) => f.size > 0);
     const eventSlug = String(data.get("eventSlug") ?? "");
+    const tenure = String(data.get("tenure") ?? "");
     if (!eventSlug) return setFormError("Choose which event these photos are from.");
+    if (!tenure) return setFormError("Choose which tenure these photos are from.");
     if (picked.length === 0) return setFormError("Choose at least one photo.");
     setFormError(null);
     setBusy(true);
@@ -90,6 +117,7 @@ export function PhotoUploader({ defaultEvent }: { defaultEvent?: string }) {
         const { full, thumb } = await resize(picked[i]);
         const body = new FormData();
         body.set("eventSlug", eventSlug);
+        body.set("tenure", tenure);
         body.set("caption", String(data.get("caption") ?? ""));
         body.set("full", full.blob, "full.jpg");
         body.set("thumb", thumb.blob, "thumb.jpg");
@@ -123,11 +151,17 @@ export function PhotoUploader({ defaultEvent }: { defaultEvent?: string }) {
           <EventSelect id={`${uid}-event`} defaultValue={defaultEvent} />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${uid}-caption`} className={label}>
-            Caption <span className="font-normal text-ink-soft">(optional, used for every photo in this batch)</span>
+          <label htmlFor={`${uid}-tenure`} className={label}>
+            Tenure
           </label>
-          <input id={`${uid}-caption`} name="caption" maxLength={200} placeholder="e.g. Award Night 2026, Indore" className={field} />
+          <TenureSelect id={`${uid}-tenure`} tenures={tenures} defaultValue={defaultTenure} />
         </div>
+      </div>
+      <div className="space-y-1.5">
+        <label htmlFor={`${uid}-caption`} className={label}>
+          Caption <span className="font-normal text-ink-soft">(optional, used for every photo in this batch)</span>
+        </label>
+        <input id={`${uid}-caption`} name="caption" maxLength={200} placeholder="e.g. Award Night, Indore" className={field} />
       </div>
       <div className="space-y-1.5">
         <label htmlFor={`${uid}-photos`} className={label}>
@@ -182,7 +216,7 @@ export function PhotoUploader({ defaultEvent }: { defaultEvent?: string }) {
 
 /* ───────────────────────── Videos ───────────────────────── */
 
-export function VideoForm({ defaultEvent }: { defaultEvent?: string }) {
+export function VideoForm({ defaultEvent, defaultTenure, tenures }: UploadProps) {
   const uid = useId();
   const [state, action, pending] = useActionState(addGalleryVideo, null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -217,11 +251,17 @@ export function VideoForm({ defaultEvent }: { defaultEvent?: string }) {
           <EventSelect id={`${uid}-event`} defaultValue={defaultEvent} />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${uid}-caption`} className={label}>
-            Caption <span className="font-normal text-ink-soft">(optional)</span>
+          <label htmlFor={`${uid}-tenure`} className={label}>
+            Tenure
           </label>
-          <input id={`${uid}-caption`} name="caption" maxLength={200} placeholder="e.g. Highlights" className={field} />
+          <TenureSelect id={`${uid}-tenure`} tenures={tenures} defaultValue={defaultTenure} />
         </div>
+      </div>
+      <div className="space-y-1.5">
+        <label htmlFor={`${uid}-caption`} className={label}>
+          Caption <span className="font-normal text-ink-soft">(optional)</span>
+        </label>
+        <input id={`${uid}-caption`} name="caption" maxLength={200} placeholder="e.g. Highlights" className={field} />
       </div>
       {state && !state.ok && (
         <p role="alert" className="text-sm text-coral-strong">
@@ -273,5 +313,54 @@ export function DeleteItemButton({ id, what }: { id: string; what: string }) {
         </span>
       )}
     </>
+  );
+}
+
+/* ───────────────────────── Change tenure ───────────────────────── */
+
+/** Saves as soon as a different tenure is picked. */
+export function TenureEditor({ id, value, options }: { id: string; value: string | null; options: string[] }) {
+  const uid = useId();
+  const [pending, start] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  // An older item may carry a tenure that's no longer offered; keep it selectable.
+  const list = value && !options.includes(value) ? [value, ...options] : options;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <label htmlFor={uid} className="sr-only">
+        Tenure
+      </label>
+      <select
+        id={uid}
+        value={value ?? ""}
+        disabled={pending}
+        onChange={(e) => {
+          const fd = new FormData();
+          fd.set("id", id);
+          fd.set("tenure", e.target.value);
+          start(async () => {
+            const r = await setGalleryItemTenure(fd);
+            setError(r.ok ? null : r.error);
+          });
+        }}
+        className={cn(
+          "w-full min-w-0 rounded-lg border bg-white px-1.5 py-1 text-xs disabled:opacity-60",
+          value ? "border-teal-deep/20 text-teal-deep" : "border-coral-strong/50 text-coral-strong",
+        )}
+      >
+        <option value="">No tenure</option>
+        {list.map((t) => (
+          <option key={t} value={t}>
+            {t}
+          </option>
+        ))}
+      </select>
+      {pending && <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-soft" aria-hidden />}
+      {error && (
+        <span role="alert" className="text-xs text-coral-strong">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }
