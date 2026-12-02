@@ -25,7 +25,7 @@ export default function HomePage() {
       <WhoWeServe />
       <TractionStrip />
       <EventsCollage />
-      <Directors />
+      <Directors tone="cream" />
       <Testimonials />
       <MembershipCta />
     </>

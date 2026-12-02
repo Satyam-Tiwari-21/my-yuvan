@@ -44,13 +44,14 @@ export function EventsCollage() {
   const visible = events.filter((e) => filter === "all" || e.category === filter).slice(0, MAX_TILES);
 
   return (
-    <Section aria-labelledby="events-title" className="overflow-hidden">
+    <Section tone="dark" aria-labelledby="events-title" className="overflow-hidden">
       <Container>
         <Reveal>
           <SectionHeader
             script="Moments"
             title="Signature Events"
             id="events-title"
+            tone="dark"
             intro={`Fifteen signature events a year, ${figures.events} editions so far, across culture, sport, careers, celebration and travel.`}
           />
         </Reveal>
@@ -60,6 +61,7 @@ export function EventsCollage() {
           value={filter}
           onChange={setFilter}
           label="Filter events by category"
+          tone="dark"
           className="mt-10"
         />
 
@@ -89,7 +91,7 @@ export function EventsCollage() {
         </div>
 
         <div className="mt-16 text-center">
-          <ButtonLink href="/events" variant="outline" size="lg">
+          <ButtonLink href="/events" variant="outline-light" size="lg">
             See all 15 events <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
