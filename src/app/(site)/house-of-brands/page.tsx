@@ -10,14 +10,14 @@ import { Container, Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TabbedPanels } from "@/components/ui/TabbedPanels";
 import { brandFaqs, brandSupport, partnerOptions } from "@/data/houseOfBrands";
-import { site } from "@/data/site";
+import { figures, site } from "@/data/site";
 import { BrandFeatureForm, SponsorForm } from "@/features/houseOfBrands/forms";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "House of Brands",
   description:
-    "Partner with My Yuvan to reach an engaged, high-trust community, or feature your community-built brand in the My Yuvan House of Brands.",
+    `Partner with My Yuvan to reach an engaged, high-trust community of ${figures.members} members, or feature your community-built brand in the My Yuvan House of Brands.`,
   path: "/house-of-brands",
 });
 
@@ -28,7 +28,7 @@ export default function HouseOfBrandsPage() {
         script="House of Brands"
         title="Brands that belong"
         image="house-of-brands-hero"
-        intro="A home for community-built brands, and an engaged, high-trust audience for the partners who support them."
+        intro={`A home for community-built brands, and an engaged, high-trust audience of ${figures.members} members for the partners who support them.`}
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink href="#partner" size="lg">

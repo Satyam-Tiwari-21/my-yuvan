@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { eventCategories, events, type EventCategory } from "@/data/events";
+import { figures } from "@/data/site";
 import { EventTile } from "@/features/events/EventTile";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export function EventsCollage() {
             script="Moments"
             title="Signature Events"
             id="events-title"
-            intro="Fifteen signature events a year across culture, sport, careers, celebration and travel."
+            intro={`Fifteen signature events a year, ${figures.events} editions so far, across culture, sport, careers, celebration and travel.`}
           />
         </Reveal>
 

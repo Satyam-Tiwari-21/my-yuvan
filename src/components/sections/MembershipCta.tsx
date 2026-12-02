@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Section";
-import { site } from "@/data/site";
+import { figures, site } from "@/data/site";
 import { formatINR } from "@/lib/utils";
 
 /** Bold dark band with pricing and benefits. Sits directly above the footer. */
@@ -24,7 +24,8 @@ export function MembershipCta({ background = "bg-beige" }: { background?: string
               Join My Yuvan
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-cream/85 sm:text-lg">
-              One membership opens every door in the network: your chapter, our events and all eight verticals.
+              Join {figures.members} members. One membership opens every door in the network: your chapter, our
+              events and all eight verticals.
             </p>
             <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
               <p>

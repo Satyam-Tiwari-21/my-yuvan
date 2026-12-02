@@ -56,9 +56,9 @@ export const site = {
 
   /** Current traction. Real figures supplied by the client. */
   stats: [
-    { value: 20, suffix: "+", label: "Businesses & professionals" },
+    { value: 320, suffix: "+", label: "Members" },
     { value: 2, suffix: "", label: "Cities: Indore & Mumbai" },
-    { value: 15, suffix: "+", label: "Signature events" },
+    { value: 55, suffix: "+", label: "Signature events" },
     { value: 10, suffix: "+", label: "Business sectors" },
   ] satisfies Stat[],
 
@@ -85,6 +85,17 @@ export const site = {
     { platform: "youtube", label: "YouTube", href: null },
   ] satisfies SocialLink[],
 } as const;
+
+/** Figures from `stats` for use in page copy (e.g. "320+"), so the text always matches the strip. */
+function figure(label: string): string {
+  const s = site.stats.find((x) => x.label === label);
+  if (!s) throw new Error(`No stat labelled "${label}" in site.stats`);
+  return `${s.value}${s.suffix}`;
+}
+export const figures = {
+  members: figure("Members"),
+  events: figure("Signature events"),
+};
 
 export const navLinks = [
   { href: "/", label: "Home" },

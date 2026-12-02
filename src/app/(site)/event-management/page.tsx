@@ -9,7 +9,7 @@ import { Container, Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { eventMgmtFaqs, eventProcess, eventServices, portfolioSlugs } from "@/data/eventManagement";
 import { getEvent } from "@/data/events";
-import { site } from "@/data/site";
+import { figures, site } from "@/data/site";
 import { EventEnquiryForm } from "@/features/eventManagement/forms";
 import { EventTile } from "@/features/events/EventTile";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Brand & Event Management",
   description:
-    "The team behind My Yuvan's 15+ signature events can plan yours: community and cultural events, business events, brand activations and celebrations.",
+    `The team behind My Yuvan's ${figures.events} signature events can plan yours: community and cultural events, business events, brand activations and celebrations.`,
   path: "/event-management",
 });
 
@@ -29,7 +29,7 @@ export default function EventManagementPage() {
         script="Brand & Event Management"
         title="Events, planned with care"
         image="event-management-hero"
-        intro="The team behind 15+ signature events can bring the same care to yours, from the first idea to the last guest home."
+        intro={`The team behind ${figures.events} signature events can bring the same care to yours, from the first idea to the last guest home.`}
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink href="#enquiry" size="lg">

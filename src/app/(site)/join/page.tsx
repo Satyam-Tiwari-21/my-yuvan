@@ -3,7 +3,7 @@ import { FaqList } from "@/components/ui/Blocks";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { membershipFaqs } from "@/data/chapters";
-import { site } from "@/data/site";
+import { figures, site } from "@/data/site";
 import { JoinExplainer } from "@/features/membership/JoinExplainer";
 import { MembershipForm } from "@/features/membership/MembershipForm";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +11,7 @@ import { formatINR } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Become a Member",
-  description: `Apply to join My Yuvan, the trusted Maheshwari community network. Annual membership ${formatINR(
+  description: `Apply to join My Yuvan, the trusted Maheshwari community network of ${figures.members} members. Annual membership ${formatINR(
     site.membership.annualFee,
   )} + ${formatINR(site.membership.joiningFee)} joining fee. Apply online in 3 minutes; our team calls you within 48 hours.`,
   path: "/join",
@@ -24,7 +24,7 @@ export default function JoinPage() {
         script="Membership"
         title="Join My Yuvan"
         image="join-hero"
-        intro="Become part of one trusted network with many ways to grow. Apply in about three minutes and our team will be in touch within 48 hours."
+        intro={`Become one of ${figures.members} members in one trusted network with many ways to grow. Apply in about three minutes and our team will be in touch within 48 hours.`}
       />
       <Section className="pt-16! sm:pt-20!">
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
