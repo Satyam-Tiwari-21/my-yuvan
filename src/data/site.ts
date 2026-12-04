@@ -30,9 +30,9 @@ export const site = {
 
   contact: {
     email: "myyuvan2026@gmail.com",
-    phone: "+91 93013 00600",
-    phoneHref: "+919301300600",
-    whatsappHref: "https://wa.me/919301300600",
+    phone: "+91 62622 88882",
+    phoneHref: "+916262288882",
+    whatsappHref: "https://wa.me/916262288882",
     city: "Indore, Madhya Pradesh",
   },
 
