@@ -52,7 +52,7 @@ export function EventsCollage() {
             title="Signature Events"
             id="events-title"
             tone="dark"
-            intro={`Fifteen signature events a year, ${figures.events} editions so far, across culture, sport, careers, celebration and travel.`}
+            intro={`${events.length} signature events a year, ${figures.events} editions so far, across culture, sport, careers, celebration and travel.`}
           />
         </Reveal>
 
@@ -92,7 +92,7 @@ export function EventsCollage() {
 
         <div className="mt-16 text-center">
           <ButtonLink href="/events" variant="outline-light" size="lg">
-            See all 15 events <ArrowRight className="size-4" aria-hidden />
+            See all {events.length} events <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
       </Container>

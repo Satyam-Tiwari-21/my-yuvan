@@ -30,6 +30,8 @@ To regenerate the illustrations (for example after adding an event): `node scrip
 | `director-mohan.jpg` | Directors section: Mohan Jhawar | Portrait 4:5, 1000×1250, professional headshot |
 | `director-manisha.jpg` | Directors section: Manisha Jhawar | Portrait 4:5, 1000×1250, professional headshot |
 | `event-installation.jpg` | Installation Ceremony: event card, homepage collage and event page hero | Landscape, 1600×1100 |
+| `event-yuvaan-ki-udaan.jpg` | Yuvaan Ki Udaan: event card, homepage collage and event page hero. **Real photo in place** (2026 edition) | Landscape, 1600×1100 |
+| `event-casino-night.jpg` | Casino Night: event card, homepage collage and event page hero. **Real photo in place** (2026 edition) | Landscape, 1600×1100 |
 | `event-kbc.jpg` | KBC Quiz: event card, homepage collage and event page hero | Landscape, 1600×1100 |
 | `event-govind.jpg` | Govind Chale Aao: event card, homepage collage and event page hero | Landscape, 1600×1100 |
 | `event-ypl.jpg` | YPL (Cricket): event card, homepage collage and event page hero | Landscape, 1600×1100 |

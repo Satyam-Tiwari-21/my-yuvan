@@ -125,16 +125,33 @@ const base: Omit<ImageSlot, "src">[] = [
   },
 ];
 
+/**
+ * Alt text for event slots that hold real photos instead of illustrations.
+ * When you swap a photo into an event slot, describe it here.
+ */
+const eventPhotoAlts: Record<string, string> = {
+  "event-yuvaan-ki-udaan":
+    "Hosts dressed as cabin crew and pilots pose at the Yuvaan Ki Udaan boarding-gate entrance",
+  "event-yuvaan-ki-udaan-1": "Members and families cheering from their seats at Yuvaan Ki Udaan",
+  "event-yuvaan-ki-udaan-2": "A couple with a suitcase at the Yuvaan Ki Udaan international departures gate",
+  "event-yuvaan-ki-udaan-3": "A member dancing with the cabin-crew hosts in front of the Yuvaan Ki Udaan banner",
+  "event-casino-night":
+    "Masked members in black stand in a row on a checkered floor in front of the Casino Night backdrop",
+  "event-casino-night-1": "A masked couple walking the checkered floor at Casino Night",
+  "event-casino-night-2": "A couple in red posing beside the roulette wheel and dice at Casino Night",
+  "event-casino-night-3": "The Casino Night venue lit up at night beside a fountain",
+};
+
 const eventSlots: Omit<ImageSlot, "src">[] = events.flatMap((e, i) => [
   {
     key: e.image,
-    alt: `Illustration for ${e.name}, a My Yuvan signature event`,
+    alt: eventPhotoAlts[e.image] ?? `Illustration for ${e.name}, a My Yuvan signature event`,
     tone: tones[i % tones.length],
     brief: `${e.name}: cover image, landscape 1600×1100.`,
   },
   ...[1, 2, 3].map((n) => ({
     key: `${e.image}-${n}`,
-    alt: `Illustration for ${e.name} (${n} of 3)`,
+    alt: eventPhotoAlts[`${e.image}-${n}`] ?? `Illustration for ${e.name} (${n} of 3)`,
     tone: tones[(i + n) % tones.length],
     brief: `${e.name}: gallery photo ${n}, any orientation, 1200px+.`,
   })),

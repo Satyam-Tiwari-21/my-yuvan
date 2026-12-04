@@ -7,7 +7,7 @@ The public website for **My Yuvan House of Brands Pvt. Ltd.**, a membership-base
 Phase 1 is a polished, deployable frontend with three working features:
 
 1. **Homepage**: hero, story, 8 verticals, audiences, traction, signature events collage, directors, testimonials, membership CTA.
-2. **Events**: `/events` (filter pills + search) and `/events/[slug]` (details, gallery, "I'm interested" form) for all 15 signature events.
+2. **Events**: `/events` (filter pills + search) and `/events/[slug]` (details, gallery, "I'm interested" form) for all the signature events.
 3. **Membership application**: `/join`, a 3-step validated form with a confirmation screen (no payment).
 4. **Matrimony & Matchmaking, Phase A**: `/matrimony`, an assisted-matchmaking page (promise, how it works, privacy, FAQ) with a 4-step **biodata form**. The team matches offline; there are no public profiles or accounts.
 5. **Welfare & Expansion, Phase A**: `/welfare`, with welfare programme areas, a **confidential support request**, an **offer help** form (volunteer, expertise, in-kind), a fake-appeal warning, current chapters, how a chapter starts, a **start a chapter** form and an FAQ. No money is collected online.
@@ -136,7 +136,7 @@ All content lives in typed files in **`src/data/`**. Edit a file, save, and the 
 |---|---|
 | `site.ts` | Brand lines, **contact details**, **membership fees** (`membership.joiningFee`, `membership.annualFee`), benefits, join steps, **traction stats**, **directors**, **social links**, nav links |
 | `verticals.ts` | The 8 verticals: title, one-line value, icon, and `href` (`null` = "Coming soon" page) |
-| `events.ts` | The 15 signature events: name, category, short + long description, **next edition date/venue** |
+| `events.ts` | The signature events: name, category, short + long description, **next edition date/venue** |
 | `testimonials.ts` | Testimonials (currently samples; see placeholders below) |
 | `audiences.ts` | "Who we serve" cards |
 | `welfare.ts` | Welfare programme areas, **impact stats (empty until real)**, FAQ |

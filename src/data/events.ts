@@ -45,6 +45,30 @@ export const events: SignatureEvent[] = [
     nextEdition: tba,
   },
   {
+    slug: "yuvaan-ki-udaan",
+    name: "Yuvaan Ki Udaan",
+    category: "social",
+    short: "An airport-themed evening about big dreams and bright futures.",
+    description: [
+      "The venue becomes an international airport for the night, from the boarding-gate entrance and boarding passes to cabin-crew hosts and departure boards.",
+      "Members and families check in, pose at the gate and take off together for an evening of fun, dance and celebration.",
+    ],
+    image: "event-yuvaan-ki-udaan",
+    nextEdition: tba,
+  },
+  {
+    slug: "casino-night",
+    name: "Casino Night",
+    category: "social",
+    short: "A masked casino-themed evening of games, glamour and celebration.",
+    description: [
+      "A casino-themed evening with roulette wheels, playing cards and dice, where members dress up in masks and red and black.",
+      "Guests walk the checkered floor, play the tables for fun and spend the night celebrating with friends.",
+    ],
+    image: "event-casino-night",
+    nextEdition: tba,
+  },
+  {
     slug: "kbc-quiz",
     name: "KBC Quiz",
     category: "cultural",

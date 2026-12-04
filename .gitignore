@@ -37,6 +37,9 @@ yarn-error.log*
 # local stand-in database (Phase 2 foundation)
 .data/
 
+# client photo downloads, sorted here before uploading at /admin/gallery
+/client-photos/
+
 # vercel
 .vercel
 
