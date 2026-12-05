@@ -112,12 +112,15 @@ export async function Footer() {
           <p className="tracking-wide">
             © {year} {site.legalName}. All rights reserved.
           </p>
-          <p className="flex gap-5">
+          <p className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <Link href="/privacy" className="hover:text-saffron">
               Privacy policy
             </Link>
             <Link href="/terms" className="hover:text-saffron">
               Terms of use
+            </Link>
+            <Link href="/refunds" className="hover:text-saffron">
+              Refunds &amp; cancellation
             </Link>
           </p>
         </Container>

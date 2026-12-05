@@ -1,6 +1,7 @@
 "use client";
 
 import { CreditCard, Loader2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
@@ -129,8 +130,14 @@ export function PayFeeButton({ amountLabel }: { amountLabel: string }) {
         </p>
       )}
       <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
-        <ShieldCheck className="size-3.5 text-navy-soft" aria-hidden /> Secure payment by Razorpay. We never see your card
-        or bank details.
+        <ShieldCheck className="size-3.5 shrink-0 text-navy-soft" aria-hidden />
+        <span>
+          Secure payment by Razorpay. We never see your card or bank details. See our{" "}
+          <Link href="/refunds" className="font-semibold text-saffron-deep underline">
+            refund policy
+          </Link>
+          .
+        </span>
       </p>
     </div>
   );

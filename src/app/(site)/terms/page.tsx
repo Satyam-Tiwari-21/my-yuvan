@@ -43,7 +43,11 @@ export default function TermsPage() {
           <li>
             Nothing is charged when you apply. Once your membership is approved, you can pay the membership fee online
             from your account through our payment partner Razorpay, or as our team advises. No other payment is taken on
-            this website.
+            this website. Refunds and cancellations follow our{" "}
+            <Link href="/refunds" className="font-semibold text-saffron-deep underline">
+              refund and cancellation policy
+            </Link>
+            .
           </li>
           <li>
             Event details, dates, venues and programmes may change. Information on the site is provided in good faith

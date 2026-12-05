@@ -13,7 +13,7 @@ Do these steps yourself in your own accounts; never paste keys into chats or ema
 3. Razorpay checks the website before activating it. It must show:
    - **Terms** (`/terms`), **Privacy policy** (`/privacy`) and **Contact us** (`/contact`): already on the site.
    - **Pricing**: the membership fees on `/join` and `/chapters`: already on the site.
-   - **A refund and cancellation policy.** This is **not on the site yet**. Decide the policy (for example, whether the joining fee is refundable) and add a page or a section to `/terms`. Have your lawyer review it with the rest of the terms.
+   - **A refund and cancellation policy** (`/refunds`): drafted on the site, linked from the footer, the terms and the payment box. The client must confirm its choices (7-day cooling-off, joining fee non-refundable after that, response times) and name a grievance officer in `src/app/(site)/refunds/page.tsx`. Have your lawyer review it with the rest of the terms.
 
 ## 2. Create the database table
 

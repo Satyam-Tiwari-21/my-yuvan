@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.6 },
     { path: "/privacy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
+    { path: "/refunds", priority: 0.2 },
     ...events.map((e) => ({ path: `/events/${e.slug}`, priority: 0.6 })),
     ...comingSoonVerticals.map((v) => ({ path: `/verticals/${v.slug}`, priority: 0.3 })),
   ];

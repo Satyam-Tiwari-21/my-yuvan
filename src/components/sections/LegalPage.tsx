@@ -28,8 +28,8 @@ export function LegalPage({
         >
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-saffron-deep" aria-hidden />
           <span>
-            <strong>Draft for legal review.</strong> This page explains how the website handles personal data in plain
-            language. It must be reviewed by a qualified lawyer before the site goes live.
+            <strong>Draft for legal review.</strong> This page is written in plain language. It must be reviewed by a
+            qualified lawyer before the site goes live.
           </span>
         </p>
         <div className="legal mt-10 space-y-8 text-base leading-relaxed text-ink [&_h2]:font-display [&_h2]:text-xl [&_h2]:tracking-wide [&_h2]:text-navy [&_h2]:uppercase [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_p]:text-ink-soft [&_ul]:space-y-1.5 [&_ul]:text-ink-soft">
