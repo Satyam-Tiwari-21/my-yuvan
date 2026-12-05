@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="23 November 2026">
+    <LegalPage title="Terms of Use" updated="5 December 2026">
       <section>
         <h2>About these terms</h2>
         <p className="mt-3">
@@ -40,7 +40,11 @@ export default function TermsPage() {
         <h2>Membership, events and services</h2>
         <ul className="mt-3">
           <li>Submitting an application does not guarantee membership. Every application is reviewed by our team.</li>
-          <li>No payment is taken on this website. Fees and any other terms are confirmed with you directly.</li>
+          <li>
+            Nothing is charged when you apply. Once your membership is approved, you can pay the membership fee online
+            from your account through our payment partner Razorpay, or as our team advises. No other payment is taken on
+            this website.
+          </li>
           <li>
             Event details, dates, venues and programmes may change. Information on the site is provided in good faith
             and may be updated without notice.

@@ -34,9 +34,10 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
   const sub = await getSubmissionForStaff(staff, id);
   if (!sub) notFound();
   const store = await getStore();
-  const [notes, membership] = await Promise.all([
+  const [notes, membership, payments] = await Promise.all([
     store.listNotes(sub.id),
     sub.kind === "membership" ? store.getMembership(sub.id) : Promise.resolve(null),
+    sub.kind === "membership" ? store.listPayments(sub.id) : Promise.resolve([]),
   ]);
   const def = formDef(sub.kind as FormKind);
   const s = summarize(sub.payload);
@@ -83,7 +84,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
       </article>
 
       <aside className="space-y-6">
-        {sub.kind === "membership" && <MembershipPanel id={sub.id} membership={membership} />}
+        {sub.kind === "membership" && <MembershipPanel id={sub.id} membership={membership} payments={payments} />}
 
         <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="status-h">
           <h2 id="status-h" className="font-display text-lg tracking-wide text-navy uppercase">

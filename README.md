@@ -50,7 +50,7 @@ Create a staff account (local or Supabase):
 npm run staff:add -- --email you@example.com --name "Your Name" --roles admin
 ```
 
-Still to come in the foundation: member mobile-OTP login, Razorpay payments, email/WhatsApp alerts to staff and Cloudflare Turnstile (each needs an account the client sets up). Key server files:
+Still to come in the foundation: member mobile-OTP login, email/WhatsApp alerts to staff and Cloudflare Turnstile (each needs an account the client sets up). Key server files:
 
 ```
 src/app/api/submissions/route.ts   # single entry point for all forms
@@ -73,6 +73,7 @@ All of these are off until their keys are set, so the site works without them. S
 | **Bot protection** (Cloudflare Turnstile) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Invisible for most people; Cloudflare shows a check box only when unsure. Every form is verified on the server. |
 | **Staff email alerts** (Resend) | `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` (+ optional `ALERT_EMAIL_<ROLE>`) | Sent after the response, so submitting stays fast. **No personal details** in the email, only the form type, reference and an admin link. |
 | **Member login links** | `NEXT_PUBLIC_MEMBER_LOGIN=on` | Hidden on the live site until SMS is connected. Always shown in development. |
+| **Online fee payment** (Razorpay) | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Approved members with a pending fee get a **Pay** button on their member card (`/account`). Payment is checked on the server (signature + amount), marks the fee **Paid** and adds a note on the application. Setup: **[docs/SETUP-RAZORPAY.md](docs/SETUP-RAZORPAY.md)**. |
 
 Also: **sample testimonials are hidden**. The homepage section appears once a real quote (`isPlaceholder: false`) is added in `src/data/testimonials.ts`. Director cards show their portraits (from the pitch deck).
 

@@ -11,6 +11,8 @@ import type {
   MembershipStage,
   FeeStatus,
   GalleryItem,
+  PaymentRecord,
+  PaymentStatus,
   StaffRecord,
   Store,
   Submission,
@@ -105,12 +107,25 @@ CREATE TABLE IF NOT EXISTS gallery_items (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS gallery_items_created_idx ON gallery_items (created_at DESC);
+CREATE TABLE IF NOT EXISTS payments (
+  order_id TEXT PRIMARY KEY,
+  submission_id TEXT NOT NULL REFERENCES submissions(id) ON DELETE CASCADE,
+  purpose TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  currency TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'created',
+  payment_id TEXT UNIQUE,
+  method TEXT,
+  paid_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS payments_submission_idx ON payments (submission_id, created_at DESC);
 `;
 
 type Row = Record<string, unknown>;
 
 /** Bump when SCHEMA changes so an already-open dev connection re-applies it. */
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7;
 
 /** Columns added after a table first shipped: CREATE TABLE IF NOT EXISTS won't add them to an existing file. */
 function migrate(db: DatabaseSync) {
@@ -277,6 +292,7 @@ export const localStore: Store = {
     try {
       db.prepare("DELETE FROM submission_notes WHERE submission_id = ?").run(id);
       db.prepare("DELETE FROM memberships WHERE submission_id = ?").run(id);
+      db.prepare("DELETE FROM payments WHERE submission_id = ?").run(id);
       db.prepare("DELETE FROM submissions WHERE id = ?").run(id);
       db.prepare(
         "INSERT INTO deletion_log (id, reference, kind, deleted_by, reason, deleted_at) VALUES (?, ?, ?, ?, ?, ?)",
@@ -349,6 +365,35 @@ export const localStore: Store = {
     open().prepare("DELETE FROM member_otps WHERE phone = ?").run(phone);
   },
 
+  async createPayment(input) {
+    const createdAt = new Date().toISOString();
+    open()
+      .prepare(
+        "INSERT INTO payments (order_id, submission_id, purpose, amount, currency, status, created_at) VALUES (?, ?, ?, ?, ?, 'created', ?)",
+      )
+      .run(input.orderId, input.submissionId, input.purpose, input.amount, input.currency, createdAt);
+    return { ...input, status: "created", paymentId: null, method: null, paidAt: null, createdAt };
+  },
+
+  async getPayment(orderId) {
+    const r = open().prepare("SELECT * FROM payments WHERE order_id = ?").get(orderId) as Row | undefined;
+    return r ? toPayment(r) : null;
+  },
+
+  async listPayments(submissionId) {
+    const rows = open()
+      .prepare("SELECT * FROM payments WHERE submission_id = ? ORDER BY created_at DESC")
+      .all(submissionId) as Row[];
+    return rows.map(toPayment);
+  },
+
+  async markPaymentPaid(orderId, paymentId, method) {
+    const res = open()
+      .prepare("UPDATE payments SET status = 'paid', payment_id = ?, method = ?, paid_at = ? WHERE order_id = ? AND status = 'created'")
+      .run(paymentId, method, new Date().toISOString(), orderId);
+    return Number(res.changes) > 0;
+  },
+
   async listGalleryItems() {
     const rows = open().prepare("SELECT * FROM gallery_items ORDER BY created_at DESC").all() as Row[];
     return rows.map(toGalleryItem);
@@ -419,6 +464,18 @@ const toMembership = (r: Row): MembershipRecord => ({
   updatedAt: String(r.updated_at),
 });
 
+const toPayment = (r: Row): PaymentRecord => ({
+  orderId: String(r.order_id),
+  submissionId: String(r.submission_id),
+  purpose: "membership",
+  amount: Number(r.amount),
+  currency: String(r.currency),
+  status: r.status as PaymentStatus,
+  paymentId: r.payment_id ? String(r.payment_id) : null,
+  method: r.method ? String(r.method) : null,
+  paidAt: r.paid_at ? String(r.paid_at) : null,
+  createdAt: String(r.created_at),
+});
 
 const toGalleryItem = (r: Row): GalleryItem => ({
   id: String(r.id),

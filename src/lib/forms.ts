@@ -75,7 +75,7 @@ export function kindsForRoles(roles: readonly string[]): FormKind[] {
 }
 
 /** Version of the consent wording/privacy policy each submission was made under. */
-export const CONSENT_VERSION = "2026-11-23";
+export const CONSENT_VERSION = "2026-12-05";
 
 /** Pull a readable name / contact out of any form's payload for list views. */
 export function summarize(payload: Record<string, unknown>) {

@@ -1,5 +1,6 @@
 import { chapters } from "@/data/chapters";
-import { feeStatuses, membershipStages, type MembershipRecord } from "@/server/db/types";
+import { formatINR } from "@/lib/utils";
+import { feeStatuses, membershipStages, type MembershipRecord, type PaymentRecord } from "@/server/db/types";
 import { saveMembership } from "../../actions";
 
 const stageText = {
@@ -18,8 +19,17 @@ function toLocalInput(iso: string | null): string {
 }
 
 /** Admin controls for a membership application: what the member sees on their dashboard. */
-export function MembershipPanel({ id, membership }: { id: string; membership: MembershipRecord | null }) {
+export function MembershipPanel({
+  id,
+  membership,
+  payments = [],
+}: {
+  id: string;
+  membership: MembershipRecord | null;
+  payments?: PaymentRecord[];
+}) {
   const m = membership;
+  const paid = payments.filter((p) => p.status === "paid");
   const field = "block w-full rounded-xl border border-navy/20 bg-white px-3 py-2 text-sm";
   return (
     <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="membership-h">
@@ -32,6 +42,15 @@ export function MembershipPanel({ id, membership }: { id: string; membership: Me
           Member no. <strong className="font-mono text-navy">{m.memberNumber}</strong>
         </p>
       )}
+      {paid.map((p) => (
+        <p key={p.orderId} className="mt-3 rounded-2xl bg-cream px-3 py-2 text-sm">
+          <strong className="text-navy">Paid online {formatINR(p.amount / 100)}</strong>
+          {p.method ? ` by ${p.method}` : ""}
+          {p.paidAt ? ` on ${new Date(p.paidAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium" })}` : ""}
+          <br />
+          <span className="font-mono text-xs text-ink-soft">{p.paymentId}</span>
+        </p>
+      ))}
       {/* Re-mount after each save so the fields show the saved values (React resets forms after an action). */}
       <form key={m?.updatedAt ?? "new"} action={saveMembership} className="mt-4 space-y-3">
         <input type="hidden" name="id" value={id} />

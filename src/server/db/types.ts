@@ -83,6 +83,29 @@ export type NewGalleryItem = Omit<GalleryItem, "id" | "createdAt">;
 
 export type OtpRecord = { phone: string; codeHash: string; expiresAt: string; attempts: number };
 
+/** An online payment through Razorpay: one row per Razorpay order we create. */
+export const paymentStatuses = ["created", "paid"] as const;
+export type PaymentStatus = (typeof paymentStatuses)[number];
+export type PaymentPurpose = "membership";
+
+export type PaymentRecord = {
+  /** Razorpay order id (order_…). */
+  orderId: string;
+  submissionId: string;
+  purpose: PaymentPurpose;
+  /** In paise (₹1 = 100). */
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+  /** Razorpay payment id (pay_…), once paid. */
+  paymentId: string | null;
+  method: string | null;
+  paidAt: string | null;
+  createdAt: string;
+};
+
+export type NewPayment = Pick<PaymentRecord, "orderId" | "submissionId" | "purpose" | "amount" | "currency">;
+
 /** What we keep after a permanent deletion: no personal data, only the fact it happened. */
 export type DeletionRecord = {
   reference: string;
@@ -132,6 +155,17 @@ export interface Store {
   getOtp(phone: string): Promise<OtpRecord | null>;
   bumpOtpAttempts(phone: string): Promise<void>;
   deleteOtp(phone: string): Promise<void>;
+
+  /* Online payments (Razorpay). */
+  createPayment(input: NewPayment): Promise<PaymentRecord>;
+  getPayment(orderId: string): Promise<PaymentRecord | null>;
+  /** Newest first. */
+  listPayments(submissionId: string): Promise<PaymentRecord[]>;
+  /**
+   * Mark an order paid. Returns true only for the call that changed it from "created",
+   * so the browser and the webhook can both report the same payment without doubling up.
+   */
+  markPaymentPaid(orderId: string, paymentId: string, method: string | null): Promise<boolean>;
 
   /* Event gallery. Files live in local .data/gallery or the Supabase "gallery" bucket. */
   listGalleryItems(): Promise<GalleryItem[]>;

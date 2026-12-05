@@ -14,8 +14,8 @@ Connecting takes about 15 minutes. Do these steps yourself in your own accounts;
 
 1. In the project, open **SQL Editor → New query**.
 2. Paste the whole of [`supabase/migrations/0001_foundation.sql`](../supabase/migrations/0001_foundation.sql) and click **Run**.
-3. Do the same, in order, with [`0002_deletion_log.sql`](../supabase/migrations/0002_deletion_log.sql), [`0003_members.sql`](../supabase/migrations/0003_members.sql), [`0005_gallery.sql`](../supabase/migrations/0005_gallery.sql) and [`0006_gallery_tenure.sql`](../supabase/migrations/0006_gallery_tenure.sql).
-4. Check **Table Editor**: you should see `submissions`, `submission_notes`, `staff`, `deletion_log`, `memberships` and `member_otps`, each marked as RLS-enabled.
+3. Do the same, in order, with [`0002_deletion_log.sql`](../supabase/migrations/0002_deletion_log.sql), [`0003_members.sql`](../supabase/migrations/0003_members.sql), [`0005_gallery.sql`](../supabase/migrations/0005_gallery.sql), [`0006_gallery_tenure.sql`](../supabase/migrations/0006_gallery_tenure.sql) and [`0007_payments.sql`](../supabase/migrations/0007_payments.sql).
+4. Check **Table Editor**: you should see `submissions`, `submission_notes`, `staff`, `deletion_log`, `memberships`, `member_otps`, `gallery_items` and `payments`, each marked as RLS-enabled.
 
 Row Level Security is on with no public policies, so the public (anon) key cannot read anything. Only the website's server can.
 
@@ -72,6 +72,6 @@ The local database holds test data only, so don't migrate it. Start fresh in Sup
 ## Next foundation slices (need accounts the client must set up)
 
 - **SMS for member login codes.** The member dashboard (`/account`) and its mobile-number login are built. In development the code is shown on screen; on the live site an SMS (or WhatsApp) provider such as MSG91 or Twilio must be connected in `src/server/members/sms.ts`, paid per message. Until then, the live login politely asks people to call instead.
-- **Online payments:** a Razorpay account (needs company KYC documents).
+- **Online payments:** built; needs a Razorpay account (company KYC documents). See [SETUP-RAZORPAY.md](SETUP-RAZORPAY.md).
 - **Email/WhatsApp alerts** to the team for new submissions: an email provider such as Resend. Plug it into `src/server/notify.ts`.
 - **Bot protection:** Cloudflare Turnstile (free) on all public forms.

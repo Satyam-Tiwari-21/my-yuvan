@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 });
 
 /** Keep in sync with CONSENT_VERSION in src/lib/forms.ts when the policy changes. */
-const UPDATED = "23 November 2026";
+const UPDATED = "5 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -75,6 +75,11 @@ export default function PrivacyPage() {
           <li>
             Trusted service providers that host this website and its database for us, under contract, and only to
             provide that service.
+          </li>
+          <li>
+            If you pay your membership fee online, Razorpay processes the payment. Your card, UPI or bank details go
+            straight to Razorpay; we never see or store them. We keep only the amount, the date, the payment method type
+            and Razorpay&apos;s payment reference.
           </li>
           <li>
             To protect our forms from spam, we use Cloudflare Turnstile. When you submit a form it checks your browser

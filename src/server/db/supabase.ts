@@ -8,6 +8,8 @@ import type {
   GalleryItem,
   MembershipRecord,
   MembershipStage,
+  PaymentRecord,
+  PaymentStatus,
   StaffRecord,
   Store,
   Submission,
@@ -230,6 +232,48 @@ export const supabaseStore: Store = {
     check(await db().from("member_otps").delete().eq("phone", phone));
   },
 
+  async createPayment(input) {
+    const row = check(
+      await db()
+        .from("payments")
+        .insert({
+          order_id: input.orderId,
+          submission_id: input.submissionId,
+          purpose: input.purpose,
+          amount: input.amount,
+          currency: input.currency,
+        })
+        .select("*")
+        .single(),
+    );
+    return toPayment(row as Row);
+  },
+
+  async getPayment(orderId) {
+    const r = check(await db().from("payments").select("*").eq("order_id", orderId).maybeSingle()) as Row | null;
+    return r ? toPayment(r) : null;
+  },
+
+  async listPayments(submissionId) {
+    const rows = check(
+      await db().from("payments").select("*").eq("submission_id", submissionId).order("created_at", { ascending: false }),
+    ) as Row[];
+    return rows.map(toPayment);
+  },
+
+  async markPaymentPaid(orderId, paymentId, method) {
+    // Conditional update: only the first caller sees a row come back.
+    const rows = check(
+      await db()
+        .from("payments")
+        .update({ status: "paid", payment_id: paymentId, method, paid_at: new Date().toISOString() })
+        .eq("order_id", orderId)
+        .eq("status", "created")
+        .select("order_id"),
+    ) as Row[];
+    return rows.length > 0;
+  },
+
   async listGalleryItems() {
     const rows = check(await db().from("gallery_items").select("*").order("created_at", { ascending: false })) as Row[];
     return rows.map(toGalleryItem);
@@ -296,6 +340,19 @@ const toMembership = (r: Row): MembershipRecord => ({
   feeStatus: r.fee_status as FeeStatus,
   reviewAt: r.review_at ? String(r.review_at) : null,
   updatedAt: String(r.updated_at),
+});
+
+const toPayment = (r: Row): PaymentRecord => ({
+  orderId: String(r.order_id),
+  submissionId: String(r.submission_id),
+  purpose: "membership",
+  amount: Number(r.amount),
+  currency: String(r.currency),
+  status: r.status as PaymentStatus,
+  paymentId: r.payment_id ? String(r.payment_id) : null,
+  method: r.method ? String(r.method) : null,
+  paidAt: r.paid_at ? String(r.paid_at) : null,
+  createdAt: String(r.created_at),
 });
 
 const toGalleryItem = (r: Row): GalleryItem => ({
