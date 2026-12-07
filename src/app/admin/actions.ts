@@ -15,6 +15,7 @@ import { getStore } from "@/server/db";
 import { verifyPassword } from "@/server/auth/password";
 import { clearSession, createSession } from "@/server/auth/session";
 import { getSubmissionForStaff, requireStaff } from "@/server/auth/dal";
+import { driveAccessLink } from "@/server/driveAccess";
 import { sendDriveAccessEmail } from "@/server/notify";
 import { clientIp, rateLimit } from "@/server/rateLimit";
 import { DRIVE_LINK_SENT_NOTE, deletionReasons } from "./constants";
@@ -160,19 +161,8 @@ export async function saveMembership(formData: FormData) {
 
 export type DriveAccessState = { error?: string; sent?: string };
 
-/** Accept only https links to Google Drive / Docs, so a typo can't email people somewhere else. */
-function driveLink(raw: string): string | null {
-  try {
-    const url = new URL(raw.trim());
-    const okHost = url.hostname === "drive.google.com" || url.hostname === "docs.google.com";
-    return url.protocol === "https:" && okHost ? url.toString() : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
- * Approve a Google Drive access request (/resources): email the link to the
+ * Approve a Google Drive access request (/resources): email the DRIVE_ACCESS_URL link to the
  * address the person gave, mark the request Done and log it as a note.
  */
 export async function approveDriveAccess(_prev: DriveAccessState, formData: FormData): Promise<DriveAccessState> {
@@ -181,8 +171,8 @@ export async function approveDriveAccess(_prev: DriveAccessState, formData: Form
   const sub = await getSubmissionForStaff(staff, id);
   if (!sub || sub.kind !== "drive-access") return { error: "This request no longer exists." };
 
-  const link = driveLink(String(formData.get("link") ?? ""));
-  if (!link) return { error: "Enter a Google Drive link starting with https://drive.google.com/" };
+  const link = driveAccessLink();
+  if (!link) return { error: "The Google Drive link (DRIVE_ACCESS_URL) is not set up, so nothing was sent." };
   const email = typeof sub.payload.email === "string" ? sub.payload.email : "";
   const name = typeof sub.payload.fullName === "string" ? sub.payload.fullName : "";
   if (!email) return { error: "This request has no email address." };

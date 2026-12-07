@@ -7,6 +7,7 @@ import { formDef, summarize, type FormKind } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { getSubmissionForStaff, requireStaff } from "@/server/auth/dal";
 import { getStore } from "@/server/db";
+import { driveAccessLink } from "@/server/driveAccess";
 import { emailConfigured } from "@/server/notify";
 import { submissionStatuses } from "@/server/db/types";
 import { addNote, setStatus } from "../../actions";
@@ -94,7 +95,7 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
             email={s.email}
             status={sub.status}
             sent={notes.some((n) => n.body.startsWith(DRIVE_LINK_SENT_NOTE))}
-            defaultLink={process.env.DRIVE_ACCESS_URL ?? ""}
+            link={driveAccessLink()}
             emailReady={emailConfigured()}
           />
         )}

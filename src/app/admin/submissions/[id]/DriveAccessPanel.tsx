@@ -11,7 +11,7 @@ export function DriveAccessPanel({
   email,
   status,
   sent,
-  defaultLink,
+  link,
   emailReady,
 }: {
   id: string;
@@ -19,7 +19,8 @@ export function DriveAccessPanel({
   status: SubmissionStatus;
   /** A link has been emailed at least once. */
   sent: boolean;
-  defaultLink: string;
+  /** The one link that is emailed (DRIVE_ACCESS_URL), or null if not set up. */
+  link: string | null;
   emailReady: boolean;
 }) {
   const [state, action, pending] = useActionState<DriveAccessState, FormData>(approveDriveAccess, {});
@@ -50,17 +51,23 @@ export function DriveAccessPanel({
 
       <form action={action} className="mt-4 space-y-3">
         <input type="hidden" name="id" value={id} />
-        <label className="block space-y-1 text-sm">
-          <span className="font-semibold text-navy">Drive link</span>
-          <input
-            name="link"
-            type="url"
-            required
-            defaultValue={defaultLink}
-            placeholder="https://drive.google.com/drive/folders/…"
-            className="block w-full rounded-xl border border-navy/20 bg-white px-3 py-2 text-sm"
-          />
-        </label>
+        <div className="space-y-1 text-sm">
+          <p className="font-semibold text-navy">Link that will be sent</p>
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block truncate rounded-xl bg-cream px-3 py-2 text-navy underline hover:text-saffron-deep"
+            >
+              {link}
+            </a>
+          ) : (
+            <p className="rounded-xl bg-saffron-deep/10 px-3 py-2 text-saffron-deep">
+              Not set up. Add DRIVE_ACCESS_URL to the site settings.
+            </p>
+          )}
+        </div>
         {state.error && (
           <p role="alert" className="text-sm text-saffron-deep">
             {state.error}
@@ -73,7 +80,7 @@ export function DriveAccessPanel({
         )}
         <button
           type="submit"
-          disabled={pending || !emailReady}
+          disabled={pending || !emailReady || !link}
           className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-cream hover:bg-navy-soft disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4" aria-hidden />}
