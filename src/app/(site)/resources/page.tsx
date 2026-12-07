@@ -21,7 +21,7 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
-        script="Resources"
+        script="Directory"
         title="Google Drive access"
         intro="New to My Yuvan? Request access to our shared Google Drive. Tell us a little about yourself and, once our team has verified you, we will email you the link."
       />
