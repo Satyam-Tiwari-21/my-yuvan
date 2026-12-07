@@ -9,6 +9,7 @@
 import type { BusinessListing, ReferralRequest } from "@/features/business/schema";
 import type { Mentee, Mentor } from "@/features/careers/schema";
 import type { Enquiry, NotifyRequest } from "@/features/contact/schema";
+import type { DriveAccessRequest } from "@/features/driveAccess/schema";
 import type { EventEnquiry } from "@/features/eventManagement/schema";
 import type { EventInterest } from "@/features/events/schema";
 import type { BrandFeature, SponsorEnquiry } from "@/features/houseOfBrands/schema";
@@ -40,6 +41,8 @@ async function send(kind: FormKind, data: unknown): Promise<ApiResult> {
 }
 
 export const submitMembershipApplication = (data: MembershipApplication) => send("membership", data);
+/** Google Drive access: a team member verifies the person, then the link is emailed to them. */
+export const submitDriveAccessRequest = (data: DriveAccessRequest) => send("drive-access", data);
 export const submitEventInterest = (data: EventInterest) => send("event-interest", data);
 export const submitEnquiry = (data: Enquiry) => send("enquiry", data);
 export const submitNotifyRequest = (data: NotifyRequest) => send("notify", data);

@@ -2,6 +2,7 @@ import type { z } from "zod";
 import { businessListingSchema, referralRequestSchema } from "@/features/business/schema";
 import { menteeSchema, mentorSchema } from "@/features/careers/schema";
 import { enquirySchema, notifySchema } from "@/features/contact/schema";
+import { driveAccessSchema } from "@/features/driveAccess/schema";
 import { eventEnquirySchema } from "@/features/eventManagement/schema";
 import { eventInterestSchema } from "@/features/events/schema";
 import { brandFeatureSchema, sponsorSchema } from "@/features/houseOfBrands/schema";
@@ -41,6 +42,7 @@ type FormDef = {
 
 export const formRegistry = {
   membership: { label: "Membership application", prefix: "MY", role: "membership", schema: membershipSchema },
+  "drive-access": { label: "Google Drive access request", prefix: "GD", role: "membership", schema: driveAccessSchema },
   "chapter-interest": { label: "Start a chapter", prefix: "CH", role: "membership", schema: chapterInterestSchema },
   "event-interest": { label: "Event interest", prefix: "EV", role: "events", schema: eventInterestSchema },
   biodata: { label: "Matrimony biodata", prefix: "MB", role: "matchmaking", sensitive: true, schema: biodataSchema },

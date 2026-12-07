@@ -5,3 +5,6 @@ export const deletionReasons = [
   "No longer needed (retention)",
   "Other",
 ] as const;
+
+/** Start of the note logged when a Google Drive link is emailed; the admin reads it to show "Link sent". */
+export const DRIVE_LINK_SENT_NOTE = "Verified. Google Drive link emailed";

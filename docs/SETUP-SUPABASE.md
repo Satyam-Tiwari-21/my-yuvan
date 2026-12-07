@@ -48,7 +48,7 @@ Roles control what each person sees in the admin inbox:
 | Role | Sees |
 |---|---|
 | `admin` | Everything |
-| `membership` | Membership applications, start-a-chapter |
+| `membership` | Membership applications, start-a-chapter, Google Drive access requests |
 | `events` | Event interest |
 | `matchmaking` | Matrimony biodata (**sensitive**) |
 | `welfare` | Welfare support requests (**sensitive**), offers to help |

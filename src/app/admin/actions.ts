@@ -15,8 +15,9 @@ import { getStore } from "@/server/db";
 import { verifyPassword } from "@/server/auth/password";
 import { clearSession, createSession } from "@/server/auth/session";
 import { getSubmissionForStaff, requireStaff } from "@/server/auth/dal";
+import { sendDriveAccessEmail } from "@/server/notify";
 import { clientIp, rateLimit } from "@/server/rateLimit";
-import { deletionReasons } from "./constants";
+import { DRIVE_LINK_SENT_NOTE, deletionReasons } from "./constants";
 
 export type LoginState = { error?: string; email?: string; ok?: boolean };
 
@@ -155,4 +156,66 @@ export async function saveMembership(formData: FormData) {
   ].filter(Boolean);
   if (changes.length) await store.addNote(id, staff.name, `Membership updated: ${changes.join(", ")}.`);
   revalidatePath(`/admin/submissions/${id}`);
+}
+
+export type DriveAccessState = { error?: string; sent?: string };
+
+/** Accept only https links to Google Drive / Docs, so a typo can't email people somewhere else. */
+function driveLink(raw: string): string | null {
+  try {
+    const url = new URL(raw.trim());
+    const okHost = url.hostname === "drive.google.com" || url.hostname === "docs.google.com";
+    return url.protocol === "https:" && okHost ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Approve a Google Drive access request (/resources): email the link to the
+ * address the person gave, mark the request Done and log it as a note.
+ */
+export async function approveDriveAccess(_prev: DriveAccessState, formData: FormData): Promise<DriveAccessState> {
+  const staff = await requireStaff();
+  const id = String(formData.get("id") ?? "");
+  const sub = await getSubmissionForStaff(staff, id);
+  if (!sub || sub.kind !== "drive-access") return { error: "This request no longer exists." };
+
+  const link = driveLink(String(formData.get("link") ?? ""));
+  if (!link) return { error: "Enter a Google Drive link starting with https://drive.google.com/" };
+  const email = typeof sub.payload.email === "string" ? sub.payload.email : "";
+  const name = typeof sub.payload.fullName === "string" ? sub.payload.fullName : "";
+  if (!email) return { error: "This request has no email address." };
+
+  try {
+    await sendDriveAccessEmail({ to: email, name, link });
+  } catch (e) {
+    console.error("[drive-access] email failed", e);
+    const notSetUp = String(e).includes("not set up");
+    return {
+      error: notSetUp
+        ? "Email sending is not set up yet (Resend keys missing), so nothing was sent."
+        : "The email could not be sent. Please try again in a minute.",
+    };
+  }
+
+  const store = await getStore();
+  if (sub.status !== "done") await store.updateStatus(id, "done");
+  await store.addNote(id, staff.name, `${DRIVE_LINK_SENT_NOTE} to ${email}.`);
+  revalidatePath(`/admin/submissions/${id}`);
+  revalidatePath("/admin");
+  return { sent: email };
+}
+
+/** Decline a Google Drive access request: no email is sent; the request is archived. */
+export async function declineDriveAccess(formData: FormData) {
+  const staff = await requireStaff();
+  const id = String(formData.get("id") ?? "");
+  const sub = await getSubmissionForStaff(staff, id);
+  if (!sub || sub.kind !== "drive-access" || sub.status === "archived") return;
+  const store = await getStore();
+  await store.updateStatus(id, "archived");
+  await store.addNote(id, staff.name, "Not verified. Drive access declined; no link sent.");
+  revalidatePath(`/admin/submissions/${id}`);
+  revalidatePath("/admin");
 }

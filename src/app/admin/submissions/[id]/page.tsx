@@ -7,10 +7,13 @@ import { formDef, summarize, type FormKind } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { getSubmissionForStaff, requireStaff } from "@/server/auth/dal";
 import { getStore } from "@/server/db";
+import { emailConfigured } from "@/server/notify";
 import { submissionStatuses } from "@/server/db/types";
 import { addNote, setStatus } from "../../actions";
+import { DRIVE_LINK_SENT_NOTE } from "../../constants";
 import { StatusBadge, formatDate, formatValue, humanize, statusLabel } from "../../ui";
 import { DeletePanel } from "./DeletePanel";
+import { DriveAccessPanel } from "./DriveAccessPanel";
 import { MembershipPanel } from "./MembershipPanel";
 
 export const metadata: Metadata = { title: "Submission" };
@@ -85,6 +88,16 @@ async function Detail({ params }: { params: PageProps<"/admin/submissions/[id]">
 
       <aside className="space-y-6">
         {sub.kind === "membership" && <MembershipPanel id={sub.id} membership={membership} payments={payments} />}
+        {sub.kind === "drive-access" && (
+          <DriveAccessPanel
+            id={sub.id}
+            email={s.email}
+            status={sub.status}
+            sent={notes.some((n) => n.body.startsWith(DRIVE_LINK_SENT_NOTE))}
+            defaultLink={process.env.DRIVE_ACCESS_URL ?? ""}
+            emailReady={emailConfigured()}
+          />
+        )}
 
         <section className="rounded-3xl bg-white p-6 shadow-soft" aria-labelledby="status-h">
           <h2 id="status-h" className="font-display text-lg tracking-wide text-navy uppercase">

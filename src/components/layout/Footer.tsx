@@ -11,6 +11,7 @@ import { Wordmark } from "./Wordmark";
 const quickLinks = [
   ...navLinks.filter((l) => l.href !== "/"),
   { href: "/join", label: "Become a Member" },
+  { href: "/resources", label: "Google Drive access" },
   ...(memberLoginEnabled ? [{ href: "/account", label: "Member login" }] : []),
 ];
 

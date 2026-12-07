@@ -61,3 +61,52 @@ export async function notifyTeam(sub: Submission) {
   });
   if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text().catch(() => "")}`);
 }
+
+/** True when Resend is set up, so the site can send email. */
+export function emailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY && process.env.ALERT_EMAIL_FROM);
+}
+
+/**
+ * Email a verified person the Google Drive link they asked for (/resources).
+ * Sent only when a staff member approves the request in the admin.
+ * Throws if email is not configured or Resend refuses it, so the admin sees the problem.
+ */
+export async function sendDriveAccessEmail({ to, name, link }: { to: string; name: string; link: string }) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.ALERT_EMAIL_FROM;
+  if (!key || !from) throw new Error("Email is not set up (RESEND_API_KEY and ALERT_EMAIL_FROM).");
+
+  const firstName = name.trim().split(/\s+/)[0] || "there";
+  const subject = "Your My Yuvan Google Drive access";
+  const text = [
+    `Hi ${firstName},`,
+    "",
+    "Thank you for your interest in My Yuvan. Our team has verified your details, and here is your link to our Google Drive:",
+    "",
+    link,
+    "",
+    "Please keep this link to yourself and do not forward it.",
+    "",
+    "Warm regards,",
+    "Team My Yuvan",
+    siteUrl,
+  ].join("\n");
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2a44">
+<p>Hi ${esc(firstName)},</p>
+<p>Thank you for your interest in My Yuvan. Our team has verified your details, and here is your link to our Google Drive:</p>
+<p><a href="${esc(link)}" style="display:inline-block;background:#b45f06;color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Open the Google Drive</a></p>
+<p style="font-size:13px;color:#555">Or copy this link: ${esc(link)}</p>
+<p>Please keep this link to yourself and do not forward it.</p>
+<p>Warm regards,<br>Team My Yuvan<br><a href="${esc(siteUrl)}">${esc(siteUrl.replace(/^https?:\/\//, ""))}</a></p>
+</div>`;
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [to], subject, text, html }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text().catch(() => "")}`);
+}
