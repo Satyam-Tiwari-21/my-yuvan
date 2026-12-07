@@ -162,7 +162,7 @@ export async function saveMembership(formData: FormData) {
 export type DriveAccessState = { error?: string; sent?: string };
 
 /**
- * Approve a Google Drive access request (/resources): email the DRIVE_ACCESS_URL link to the
+ * Approve a Google Drive access request (/directory): email the DRIVE_ACCESS_URL link to the
  * address the person gave, mark the request Done and log it as a note.
  */
 export async function approveDriveAccess(_prev: DriveAccessState, formData: FormData): Promise<DriveAccessState> {

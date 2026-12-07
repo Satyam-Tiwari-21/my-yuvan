@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   title: "Request Google Drive Access",
   description:
     "Request access to the My Yuvan Google Drive. Share a few details; once our team verifies you, the link is emailed to you.",
-  path: "/resources",
+  path: "/directory",
 });
 
 const steps = [
@@ -17,7 +17,7 @@ const steps = [
   { icon: MailCheck, title: "Get the link", text: "Once verified, the Google Drive link arrives in your inbox." },
 ];
 
-export default function ResourcesPage() {
+export default function DirectoryPage() {
   return (
     <>
       <PageHero

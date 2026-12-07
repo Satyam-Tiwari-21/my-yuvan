@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Array<{ path: string; priority: number }> = [
     { path: "/", priority: 1 },
     { path: "/join", priority: 0.9 },
-    { path: "/resources", priority: 0.5 },
+    { path: "/directory", priority: 0.5 },
     { path: "/matrimony", priority: 0.8 },
     { path: "/welfare", priority: 0.7 },
     { path: "/chapters", priority: 0.8 },

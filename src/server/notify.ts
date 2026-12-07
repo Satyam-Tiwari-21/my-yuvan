@@ -68,7 +68,7 @@ export function emailConfigured(): boolean {
 }
 
 /**
- * Email a verified person the Google Drive link they asked for (/resources).
+ * Email a verified person the Google Drive link they asked for (/directory).
  * Sent only when a staff member approves the request in the admin.
  * Throws if email is not configured or Resend refuses it, so the admin sees the problem.
  */

@@ -104,7 +104,7 @@ export const navLinks = [
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
-  { href: "/resources", label: "Directory" },
+  { href: "/directory", label: "Directory" },
 ] as const;
 
 /** Absolute site URL, used for metadata, sitemap and Open Graph. */
