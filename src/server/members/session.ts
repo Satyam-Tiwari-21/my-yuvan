@@ -5,19 +5,24 @@ import { connection } from "next/server";
 import { env, sessionSecret } from "../config";
 
 /**
- * Member session: a signed, HttpOnly cookie holding the member's verified mobile
- * number. Signed with a "member:" prefix so a staff cookie can never be replayed
- * as a member cookie (or the reverse).
+ * Member session: a signed, HttpOnly cookie holding what the member proved they own:
+ * a mobile number (SMS code) or an email address (emailed code). The dashboard shows
+ * only submissions made with that same number or address. Signed with a "member:"
+ * prefix so a staff cookie can never be replayed as a member cookie (or the reverse).
  */
-const COOKIE = "my_yuvan_member";
+const COOKIE = "my_yuvan_member_v2"; // v2: sessions hold the verified email or phone (older ones are void)
 const MAX_AGE_SEC = 7 * 24 * 60 * 60; // 7 days
 
-type MemberSession = { phone: string; exp: number };
+/** Exactly one of phone / email: the identity the member verified. */
+export type MemberIdentity = { phone: string; email?: undefined } | { email: string; phone?: undefined };
+type MemberSession = MemberIdentity & { exp: number };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const sign = (value: string) => createHmac("sha256", sessionSecret()).update(`member:${value}`).digest("base64url");
 
-export async function createMemberSession(phone: string) {
-  const data: MemberSession = { phone, exp: Date.now() + MAX_AGE_SEC * 1000 };
+export async function createMemberSession(identity: MemberIdentity) {
+  const data: MemberSession = { ...identity, exp: Date.now() + MAX_AGE_SEC * 1000 };
   const value = Buffer.from(JSON.stringify(data)).toString("base64url");
   (await cookies()).set(COOKIE, `${value}.${sign(value)}`, {
     httpOnly: true,
@@ -39,7 +44,14 @@ export async function readMemberSession(): Promise<MemberSession | null> {
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
   try {
     const data = JSON.parse(Buffer.from(value, "base64url").toString()) as MemberSession;
-    return data.exp > Date.now() && /^[6-9]\d{9}$/.test(data.phone) ? data : null;
+    if (!(data.exp > Date.now())) return null;
+    if (typeof data.phone === "string" && /^[6-9]\d{9}$/.test(data.phone) && data.email === undefined) {
+      return { phone: data.phone, exp: data.exp };
+    }
+    if (typeof data.email === "string" && EMAIL_RE.test(data.email) && data.phone === undefined) {
+      return { email: data.email.toLowerCase(), exp: data.exp };
+    }
+    return null;
   } catch {
     return null;
   }

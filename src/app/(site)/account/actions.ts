@@ -6,7 +6,6 @@ import { z } from "zod";
 import { normalizeIndianPhone } from "@/lib/validation";
 import { env, sessionSecret } from "@/server/config";
 import { getStore } from "@/server/db";
-import type { Submission } from "@/server/db/types";
 import { clearMemberSession, createMemberSession } from "@/server/members/session";
 import { SmsNotConfiguredError, sendLoginCode } from "@/server/members/sms";
 import { emailConfigured, sendLoginCodeEmail } from "@/server/notify";
@@ -84,14 +83,14 @@ export async function verifyCode(prev: MemberLoginState, formData: FormData): Pr
   }
 
   await store.deleteOtp(phone);
-  await createMemberSession(phone);
+  await createMemberSession({ phone });
   return { step: "code", phone, ok: true }; // the client does a full page load to /account
 }
 
 /* ── Login by email ─────────────────────────────────────────────────────────
  * The member enters the email address from their application and gets the code by email.
- * The session is still tied to the application's mobile number (what the dashboard uses),
- * which is looked up on the server and never sent to the browser.
+ * The session holds that verified email, and the dashboard shows only submissions made
+ * with it (never ones matched through a phone number someone else could have typed).
  */
 
 export type EmailLoginState = {
@@ -105,15 +104,10 @@ export type EmailLoginState = {
 };
 
 const emailSchema = z.email().max(254);
+/** Email codes are stored apart from SMS codes (the table's key column is shared). */
+const emailKey = (email: string) => `email:${email}`;
 
-/** The mobile number of the newest application made with this email (membership first), or null. */
-async function phoneForEmail(email: string): Promise<string | null> {
-  const subs = await (await getStore()).listSubmissionsByEmail(email);
-  const pick = (s?: Submission) => (s ? normalizeIndianPhone(String(s.payload.phone ?? "")) : null);
-  return pick(subs.find((s) => s.kind === "membership")) ?? subs.map((s) => pick(s)).find(Boolean) ?? null;
-}
-
-/** Step 1: email a 6-digit code to the address, if it belongs to an application. */
+/** Step 1: email a 6-digit code to the address, if any application uses it. */
 export async function requestEmailCode(_prev: EmailLoginState, formData: FormData): Promise<EmailLoginState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!emailSchema.safeParse(email).success) return { step: "email", email, error: "Enter a valid email address." };
@@ -131,13 +125,13 @@ export async function requestEmailCode(_prev: EmailLoginState, formData: FormDat
   }
 
   const sentAt = Date.now();
-  const phone = await phoneForEmail(email);
-  // Same answer whether or not the address is on file, so nobody can use this to find out who applied.
-  if (!phone) return { step: "code", email, sentAt };
-
-  const code = String(randomInt(100000, 1000000));
   const store = await getStore();
-  await store.saveOtp(phone, hashCode(phone, code), new Date(Date.now() + CODE_TTL_MS).toISOString());
+  // Same answer whether or not the address is on file, so nobody can use this to find out who applied.
+  if ((await store.listSubmissionsByEmail(email)).length === 0) return { step: "code", email, sentAt };
+
+  const key = emailKey(email);
+  const code = String(randomInt(100000, 1000000));
+  await store.saveOtp(key, hashCode(key, code), new Date(Date.now() + CODE_TTL_MS).toISOString());
 
   if (!canEmail) {
     console.info(`[email:dev] Login code for ${email.replace(/^(.).*@/, "$1***@")}: ${code}`);
@@ -147,41 +141,39 @@ export async function requestEmailCode(_prev: EmailLoginState, formData: FormDat
     await sendLoginCodeEmail({ to: email, code });
   } catch (e) {
     console.error("[login] email code failed:", e);
-    await store.deleteOtp(phone);
+    await store.deleteOtp(key);
     return { step: "email", email, error: "We couldn't send the email just now. Please try again in a few minutes." };
   }
   return { step: "code", email, sentAt };
 }
 
-/** Step 2: check the emailed code and start a member session. */
+/** Step 2: check the emailed code and start a member session for that email. */
 export async function verifyEmailCode(prev: EmailLoginState, formData: FormData): Promise<EmailLoginState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const code = String(formData.get("code") ?? "").replace(/\D/g, "");
   if (!emailSchema.safeParse(email).success) return { step: "email", error: "Please start again with your email address." };
   if (code.length !== 6) return { ...prev, step: "code", email, error: "Enter the 6-digit code." };
 
-  const WRONG = "That code isn't right. Please check and try again.";
-  const phone = await phoneForEmail(email);
-  if (!phone) return { ...prev, step: "code", email, error: WRONG };
-
+  const key = emailKey(email);
   const store = await getStore();
-  const otp = await store.getOtp(phone);
-  if (!otp || new Date(otp.expiresAt).getTime() < Date.now()) {
+  const otp = await store.getOtp(key);
+  if (!otp) return { ...prev, step: "code", email, error: "That code isn't right. Please check and try again." };
+  if (new Date(otp.expiresAt).getTime() < Date.now()) {
     return { step: "email", email, error: "That code has expired. Please request a new one." };
   }
   if (otp.attempts >= MAX_ATTEMPTS) {
-    await store.deleteOtp(phone);
+    await store.deleteOtp(key);
     return { step: "email", email, error: "Too many wrong codes. Please request a new one." };
   }
   const expected = Buffer.from(otp.codeHash);
-  const given = Buffer.from(hashCode(phone, code));
+  const given = Buffer.from(hashCode(key, code));
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
-    await store.bumpOtpAttempts(phone);
-    return { ...prev, step: "code", email, error: WRONG };
+    await store.bumpOtpAttempts(key);
+    return { ...prev, step: "code", email, error: "That code isn't right. Please check and try again." };
   }
 
-  await store.deleteOtp(phone);
-  await createMemberSession(phone);
+  await store.deleteOtp(key);
+  await createMemberSession({ email });
   return { step: "code", email, ok: true };
 }
 

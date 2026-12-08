@@ -45,7 +45,7 @@ export async function startMembershipPayment(): Promise<StartPaymentResult> {
   if ("error" in target) return { ok: false, error: target.error };
 
   const { dashboard: d, submissionId, reference } = target;
-  if (!rateLimit(`pay:${d.phone}`, 6, 10 * 60_000).ok) {
+  if (!rateLimit(`pay:${submissionId}`, 6, 10 * 60_000).ok) {
     return { ok: false, error: "Too many attempts. Please wait 10 minutes and try again." };
   }
 
@@ -71,7 +71,7 @@ export async function startMembershipPayment(): Promise<StartPaymentResult> {
       amount,
       currency,
       description: `Membership fee (${reference})`,
-      prefill: { name: d.name, email: d.email, contact: `+91${d.phone}` },
+      prefill: { name: d.name, email: d.email, contact: d.phone ? `+91${d.phone}` : "" },
     };
   } catch (e) {
     console.error("[payments] start failed:", e instanceof RazorpayError ? e.message : e);

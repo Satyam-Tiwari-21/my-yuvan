@@ -1,20 +1,26 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { formDef, summarize, type FormKind } from "@/lib/forms";
+import { normalizeIndianPhone } from "@/lib/validation";
 import { getStore } from "../db";
 import type { MembershipRecord, Submission, SubmissionStatus } from "../db/types";
-import { readMemberSession } from "./session";
+import { readMemberSession, type MemberIdentity } from "./session";
 
 /**
- * Data access for the member dashboard. Everything is scoped to the verified
- * mobile number in the member's session; nothing else can be requested.
+ * Data access for the member dashboard. Everything is scoped to what the member
+ * verified at login (their mobile number or their email address); nothing else
+ * can be requested. Submissions are never matched across the two, because anyone
+ * can type someone else's number or email into a public form.
  */
 
-export async function requireMember(): Promise<{ phone: string }> {
+export async function requireMember(): Promise<MemberIdentity> {
   const session = await readMemberSession();
   if (!session) redirect("/account/login");
-  return { phone: session.phone };
+  return session.email !== undefined ? { email: session.email } : { phone: session.phone };
 }
+
+const maskPhone = (p: string) => `+91 ******${p.slice(-4)}`;
+const maskEmail = (e: string) => e.replace(/^(.)[^@]*@/, "$1***@");
 
 export type DashboardRequest = {
   reference: string;
@@ -25,6 +31,9 @@ export type DashboardRequest = {
 };
 
 export type Dashboard = {
+  /** What they logged in with, masked for display ("+91 ******1234" or "a***@example.com"). */
+  loginLabel: string;
+  /** The mobile number from their application (or the one they logged in with), or "". */
   phone: string;
   name: string;
   email: string;
@@ -46,9 +55,10 @@ const memberStatus: Record<SubmissionStatus, string> = {
 };
 
 export async function getDashboard(): Promise<Dashboard> {
-  const { phone } = await requireMember();
+  const who = await requireMember();
   const store = await getStore();
-  const subs = await store.listSubmissionsByPhone(phone);
+  const subs =
+    who.email !== undefined ? await store.listSubmissionsByEmail(who.email) : await store.listSubmissionsByPhone(who.phone);
 
   const membershipSub = subs.find((s) => s.kind === "membership") ?? null;
   const contactSource: Submission | undefined = membershipSub ?? subs[0];
@@ -81,7 +91,9 @@ export async function getDashboard(): Promise<Dashboard> {
       sensitive: s.sensitive,
     }));
 
+  const phone = who.phone ?? (contactSource ? normalizeIndianPhone(String(contactSource.payload.phone ?? "")) : null) ?? "";
   return {
+    loginLabel: who.email !== undefined ? maskEmail(who.email) : maskPhone(who.phone),
     phone,
     name: contact?.name && contact.name !== "(no name)" ? contact.name : "",
     email: contact?.email ?? "",

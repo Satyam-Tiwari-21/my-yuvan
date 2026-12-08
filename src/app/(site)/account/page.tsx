@@ -48,7 +48,7 @@ async function AccountContent() {
           <div>
             <p className="eyebrow text-saffron">Your account</p>
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">{firstName ? `Namaste, ${firstName}` : "Welcome"}</h1>
-            <p className="mt-3 text-sm text-cream/75">Logged in with {maskPhone(d.phone)}</p>
+            <p className="mt-3 text-sm text-cream/75">Logged in with {d.loginLabel}</p>
           </div>
           <MemberLogoutButton />
         </Container>
@@ -241,7 +241,7 @@ function Requests({ requests }: { requests: Dashboard["requests"] }) {
       </h2>
       {requests.length === 0 ? (
         <p className="mt-3 text-sm text-ink-soft">
-          Event registrations, enquiries and other forms you send us with this number will appear here.
+          Event registrations, enquiries and other forms you send us with the same email address or number you logged in with will appear here.
         </p>
       ) : (
         <ul className="mt-5 divide-y divide-white">
@@ -281,9 +281,11 @@ function Details({ dashboard: d }: { dashboard: Dashboard }) {
         Your details
       </h2>
       <ul className="mt-4 space-y-3 text-sm">
-        <li className="flex items-center gap-3">
-          <Phone className="size-4 text-saffron-deep" aria-hidden /> {maskPhone(d.phone)}
-        </li>
+        {d.phone && (
+          <li className="flex items-center gap-3">
+            <Phone className="size-4 text-saffron-deep" aria-hidden /> {maskPhone(d.phone)}
+          </li>
+        )}
         {d.email && (
           <li className="flex items-center gap-3 break-all">
             <Mail className="size-4 shrink-0 text-saffron-deep" aria-hidden /> {d.email}
