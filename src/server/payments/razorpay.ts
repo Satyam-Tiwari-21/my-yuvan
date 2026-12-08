@@ -67,8 +67,11 @@ export type RazorpayPayment = {
   captured: boolean;
 };
 
-/** Create an order. `amount` is in paise. */
-export function createOrder(input: { amount: number; currency: string; receipt: string; notes: Record<string, string> }) {
+/** Create an order. `amount` is in paise (whole number, at least 100: Razorpay's minimum of ₹1). */
+export async function createOrder(input: { amount: number; currency: string; receipt: string; notes: Record<string, string> }) {
+  if (!Number.isInteger(input.amount) || input.amount < 100) {
+    throw new RazorpayError(`Order amount must be a whole number of paise, at least 100 (got ${input.amount}).`);
+  }
   return call<RazorpayOrder>("/orders", { method: "POST", body: input });
 }
 
