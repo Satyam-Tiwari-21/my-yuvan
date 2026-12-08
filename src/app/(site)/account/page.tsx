@@ -79,8 +79,8 @@ function MembershipCard({ dashboard: d }: { dashboard: Dashboard }) {
           No application yet
         </h2>
         <p className="mt-3 text-ink-soft">
-          We could not find a membership application for this mobile number. If you applied with a different number, log
-          in with that one.
+          We could not find a membership application for this login. If you applied with a different email address,
+          log in with that one.
         </p>
         <ButtonLink href="/join" className="mt-6">
           Apply for membership <ArrowRight className="size-4" aria-hidden />

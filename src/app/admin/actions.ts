@@ -16,7 +16,10 @@ import { verifyPassword } from "@/server/auth/password";
 import { clearSession, createSession } from "@/server/auth/session";
 import { getSubmissionForStaff, requireStaff } from "@/server/auth/dal";
 import { driveAccessLink } from "@/server/driveAccess";
-import { sendDriveAccessEmail } from "@/server/notify";
+import { emailConfigured, sendDriveAccessEmail, sendMembershipApprovedEmail } from "@/server/notify";
+import { membershipFeePaise } from "@/server/payments/membership";
+import { paymentsEnabled } from "@/server/payments/razorpay";
+import { formatINR } from "@/lib/utils";
 import { clientIp, rateLimit } from "@/server/rateLimit";
 import { DRIVE_LINK_SENT_NOTE, deletionReasons } from "./constants";
 
@@ -156,7 +159,35 @@ export async function saveMembership(formData: FormData) {
     (before?.reviewAt ?? null) !== saved.reviewAt && saved.reviewAt ? "review call booked" : null,
   ].filter(Boolean);
   if (changes.length) await store.addNote(id, staff.name, `Membership updated: ${changes.join(", ")}.`);
+
+  // Newly approved: tell the applicant by email, with a link to log in (and pay, if the fee is pending).
+  if (before?.stage !== "approved" && saved.stage === "approved") {
+    await store.addNote(id, "Website", await emailApproval(sub.payload, saved));
+  }
   revalidatePath(`/admin/submissions/${id}`);
+}
+
+/** Send the "membership approved" email and say what happened, for the application's notes. */
+async function emailApproval(
+  payload: Record<string, unknown>,
+  m: { memberNumber: string | null; chapter: string | null; feeStatus: FeeStatus },
+): Promise<string> {
+  const to = String(payload.email ?? "").trim();
+  if (!to) return "Approval email not sent: the application has no email address. Please call the member.";
+  if (!emailConfigured()) return "Approval email not sent: email isn't set up on the website. Please call the member.";
+  try {
+    await sendMembershipApprovedEmail({
+      to,
+      name: String(payload.fullName ?? ""),
+      memberNumber: m.memberNumber,
+      chapter: m.chapter,
+      payOnline: m.feeStatus === "pending" && paymentsEnabled() ? formatINR(membershipFeePaise() / 100) : null,
+    });
+    return "Approval email sent to the applicant, with a link to log in" + (m.feeStatus === "pending" && paymentsEnabled() ? " and pay." : ".");
+  } catch (e) {
+    console.error("[admin] approval email failed:", e);
+    return "Approval email could not be sent (the email service refused it). Please call the member.";
+  }
 }
 
 export type DriveAccessState = { error?: string; sent?: string };

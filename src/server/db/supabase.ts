@@ -169,6 +169,15 @@ export const supabaseStore: Store = {
     return rows.map(toSubmission);
   },
 
+  async listSubmissionsByEmail(email) {
+    // ILIKE without wildcards: a case-insensitive exact match. Escape % _ \ so an address can't act as a pattern.
+    const exact = email.trim().toLowerCase().replace(/[\\%_]/g, (c) => `\\${c}`);
+    const rows = check(
+      await db().from("submissions").select("*").ilike("payload->>email", exact).order("created_at", { ascending: false }).limit(100),
+    ) as Row[];
+    return rows.map(toSubmission);
+  },
+
   async getMembership(submissionId) {
     const row = check(await db().from("memberships").select("*").eq("submission_id", submissionId).maybeSingle());
     return row ? toMembership(row as Row) : null;

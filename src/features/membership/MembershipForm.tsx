@@ -102,7 +102,7 @@ export function MembershipForm() {
         <p className="text-lg text-navy">Thank you — our team will contact you within 48 hours.</p>
         {memberLoginEnabled && (
           <p className="mt-2 text-sm">
-            You can check your application status any time: log in with this mobile number under <strong>Member login</strong>.
+            You can check your application status any time: log in with this email address under <strong>Member login</strong>.
           </p>
         )}
         <p className="mt-3 text-sm">

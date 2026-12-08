@@ -4,9 +4,9 @@
  */
 
 /**
- * Member login needs an SMS provider for the one-time codes. The "Login" links are
- * always shown in development, and on the live site only once NEXT_PUBLIC_MEMBER_LOGIN=on.
- * (The /account pages still exist; without SMS they ask people to call instead.)
+ * Member login sends a one-time code by email (Resend). The "Login" links are always
+ * shown in development, and on the live site only once NEXT_PUBLIC_MEMBER_LOGIN=on.
+ * (The /account pages still exist either way; approval emails link straight to them.)
  */
 export const memberLoginEnabled =
   process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_MEMBER_LOGIN === "on";

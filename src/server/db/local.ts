@@ -313,6 +313,15 @@ export const localStore: Store = {
     return rows.map(toSubmission);
   },
 
+  async listSubmissionsByEmail(email) {
+    const rows = open()
+      .prepare(
+        "SELECT * FROM submissions WHERE lower(trim(json_extract(payload, '$.email'))) = ? ORDER BY created_at DESC LIMIT 100",
+      )
+      .all(email.trim().toLowerCase()) as Row[];
+    return rows.map(toSubmission);
+  },
+
   async getMembership(submissionId) {
     const r = open().prepare("SELECT * FROM memberships WHERE submission_id = ?").get(submissionId) as Row | undefined;
     return r ? toMembership(r) : null;

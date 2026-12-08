@@ -13,6 +13,11 @@ export type SmsResult = { delivered: true } | { delivered: false; devCode: strin
 
 export class SmsNotConfiguredError extends Error {}
 
+/** Whether login by SMS code can work here: development only until a provider is connected below. */
+export function smsLoginAvailable(): boolean {
+  return !env.isProduction;
+}
+
 export async function sendLoginCode(phone: string, code: string): Promise<SmsResult> {
   const provider = process.env.SMS_PROVIDER ?? "";
 

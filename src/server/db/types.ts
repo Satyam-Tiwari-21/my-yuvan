@@ -148,6 +148,8 @@ export interface Store {
   /* Members (Phase 2): dashboard and application status. */
   /** Every submission made with this (normalised, 10-digit) mobile number, newest first. */
   listSubmissionsByPhone(phone: string): Promise<Submission[]>;
+  /** Every submission made with this email address (matched without regard to case), newest first. */
+  listSubmissionsByEmail(email: string): Promise<Submission[]>;
   getMembership(submissionId: string): Promise<MembershipRecord | null>;
   /** Create or update; assigns the next member number the first time a membership is approved. */
   saveMembership(submissionId: string, update: MembershipUpdate): Promise<MembershipRecord>;

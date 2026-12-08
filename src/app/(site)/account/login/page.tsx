@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Section";
+import { smsLoginAvailable } from "@/server/members/sms";
+import { EmailLoginForm } from "./EmailLoginForm";
 import { MemberLoginForm } from "./MemberLoginForm";
 
 export const metadata: Metadata = {
@@ -16,13 +18,23 @@ export default function MemberLoginPage() {
           <p className="eyebrow text-saffron">Welcome back</p>
           <h1 className="heading-display mt-2 text-3xl sm:text-5xl">Member login</h1>
           <p className="mx-auto mt-4 max-w-md text-cream/85">
-            Check your application status, your membership card and your requests. Use the mobile number you gave us.
+            Check your application status, your membership card and your requests. Use the email address you gave us.
           </p>
         </Container>
       </section>
       <Container className="-mt-14 max-w-md pb-20">
         <div className="rounded-3xl bg-white p-6 shadow-lift sm:p-8">
-          <MemberLoginForm />
+          <EmailLoginForm />
+          {smsLoginAvailable() && (
+            <details className="mt-6 border-t border-navy/10 pt-5">
+              <summary className="cursor-pointer text-center text-sm font-semibold text-navy-soft">
+                Log in with your mobile number instead
+              </summary>
+              <div className="mt-5">
+                <MemberLoginForm />
+              </div>
+            </details>
+          )}
         </div>
       </Container>
     </>
