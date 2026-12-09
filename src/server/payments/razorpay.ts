@@ -13,8 +13,39 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 const API = "https://api.razorpay.com/v1";
 
-const keyId = () => process.env.RAZORPAY_KEY_ID ?? "";
-const keySecret = () => process.env.RAZORPAY_KEY_SECRET ?? "";
+/**
+ * Keys are pasted into Vercel by hand, and a stray space, line break, pair of quotes or the
+ * whole `NAME=value` line breaks Razorpay's login (401 "Authentication failed") while looking
+ * fine in the dashboard. Strip all of that so only the key itself is sent.
+ */
+function cleanKey(name: string): string {
+  let v = (process.env[name] ?? "").trim();
+  if (v.startsWith(`${name}=`)) v = v.slice(name.length + 1).trim();
+  if (v.length >= 2 && (v[0] === '"' || v[0] === "'") && v.at(-1) === v[0]) v = v.slice(1, -1).trim();
+  return v;
+}
+
+const keyId = () => cleanKey("RAZORPAY_KEY_ID");
+const keySecret = () => cleanKey("RAZORPAY_KEY_SECRET");
+
+/**
+ * Why Razorpay may be refusing the keys, without revealing them: which mode the key id is for
+ * and both lengths (a key id is rzp_test_/rzp_live_ + 14 characters, a secret 24 characters).
+ */
+function describeKeys(): string {
+  const id = keyId();
+  const secret = keySecret();
+  const mode = id.startsWith("rzp_live_") ? "live" : id.startsWith("rzp_test_") ? "test" : "unrecognised";
+  const rawChanged = (n: string) => (process.env[n] ?? "") !== cleanKey(n);
+  const notes = [
+    `key id is a ${mode} key, ${id.length} characters (expected 23)`,
+    `secret ${secret.length} characters (expected 24)`,
+  ];
+  if (rawChanged("RAZORPAY_KEY_ID") || rawChanged("RAZORPAY_KEY_SECRET")) {
+    notes.push("spaces, quotes or a NAME= prefix were stripped from the Vercel values");
+  }
+  return notes.join("; ");
+}
 
 /** True when both API keys are set. Without them the site keeps the "our team will share how to pay" message. */
 export function paymentsEnabled(): boolean {
@@ -50,7 +81,8 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown })
   });
   const data = (await res.json().catch(() => null)) as (T & { error?: { description?: string } }) | null;
   if (!res.ok || !data) {
-    throw new RazorpayError(`Razorpay ${path} responded ${res.status}: ${data?.error?.description ?? "no details"}`, res.status);
+    const why = res.status === 401 ? ` [${describeKeys()}; the key id and secret must come from the same Razorpay mode and the same key generation]` : "";
+    throw new RazorpayError(`Razorpay ${path} responded ${res.status}: ${data?.error?.description ?? "no details"}${why}`, res.status);
   }
   return data;
 }
@@ -119,7 +151,7 @@ export function verifyCheckoutSignature(orderId: string, paymentId: string, sign
 
 /** The X-Razorpay-Signature header on webhooks, computed over the raw request body. */
 export function verifyWebhookSignature(rawBody: string, signature: string): boolean {
-  const secret = process.env.RAZORPAY_WEBHOOK_SECRET ?? "";
+  const secret = cleanKey("RAZORPAY_WEBHOOK_SECRET");
   if (!secret) return false;
   const expected = createHmac("sha256", secret).update(rawBody).digest("hex");
   return safeEqualHex(expected, signature);
