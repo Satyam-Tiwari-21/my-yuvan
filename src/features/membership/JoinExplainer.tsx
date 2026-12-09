@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { site } from "@/data/site";
 import { formatINR } from "@/lib/utils";
+import { JoinPayButton } from "./JoinPayButton";
 
 /** Benefits, fees (from data/site.ts) and the 3 steps to membership. */
 export function JoinExplainer() {
@@ -38,7 +39,10 @@ export function JoinExplainer() {
             <dd className="font-display text-2xl text-cream">{formatINR(joiningFee)}</dd>
           </div>
         </dl>
-        <p className="mt-5 text-xs text-cream/70">No payment is taken online. Fees are confirmed on your review call.</p>
+        <JoinPayButton amountLabel={formatINR(joiningFee + annualFee)} />
+        <p className="mt-3 text-xs text-cream/70">
+          Pay online by UPI, card, net banking or wallet once our team has verified your application.
+        </p>
       </div>
 
       <div>

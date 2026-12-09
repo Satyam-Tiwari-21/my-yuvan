@@ -3,6 +3,7 @@
 import { site } from "@/data/site";
 import { getStore } from "@/server/db";
 import { getDashboard } from "@/server/members/dashboard";
+import { readMemberSession } from "@/server/members/session";
 import { membershipFeePaise, reconcileOpenOrders, recordPayment } from "@/server/payments/membership";
 import {
   createOrder,
@@ -24,25 +25,30 @@ export type StartPaymentResult =
       description: string;
       prefill: { name: string; email: string; contact: string };
     }
-  | { ok: false; alreadyPaid?: boolean; error?: string };
+  | { ok: false; alreadyPaid?: boolean; notVerified?: boolean; error?: string };
 
 const TRY_LATER = "We couldn't start the payment. Please try again in a few minutes, or call us.";
 
-/** The logged-in member's approved membership that still owes its fee, or why not. */
+/**
+ * The logged-in member's approved membership that still owes its fee, or why not.
+ * Visitors who are not logged in, and members our team has not approved yet, get
+ * `notVerified` (the /join page shows them a "wait for verification" message).
+ */
 async function payableMembership() {
-  const d = await getDashboard(); // redirects to /account/login without a member session
+  if (!(await readMemberSession())) return { notVerified: true } as const; // checked first: getDashboard would redirect
+  const d = await getDashboard();
   const m = d.application?.membership;
-  if (!d.application || !m || m.stage !== "approved") return { error: "Your membership isn't ready for payment yet." } as const;
+  if (!d.application || !m || m.stage !== "approved") return { notVerified: true } as const;
   if (m.feeStatus !== "pending") return { alreadyPaid: true } as const;
   return { dashboard: d, submissionId: m.submissionId, reference: d.application.reference } as const;
 }
 
 /** Step 1: create a Razorpay order for the membership fee and hand Checkout what it needs. */
 export async function startMembershipPayment(): Promise<StartPaymentResult> {
-  if (!paymentsEnabled()) return { ok: false, error: "Online payment isn't available yet. Please call us to pay." };
   const target = await payableMembership();
+  if ("notVerified" in target) return { ok: false, notVerified: true };
   if ("alreadyPaid" in target) return { ok: false, alreadyPaid: true };
-  if ("error" in target) return { ok: false, error: target.error };
+  if (!paymentsEnabled()) return { ok: false, error: "Online payment isn't available yet. Please call us to pay." };
 
   const { dashboard: d, submissionId, reference } = target;
   if (!rateLimit(`pay:${submissionId}`, 6, 10 * 60_000).ok) {

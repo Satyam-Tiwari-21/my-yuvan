@@ -36,7 +36,7 @@ export const membershipFaqs = [
   },
   {
     q: "Do I pay online?",
-    a: "Not yet. Fees are confirmed on your review call, and our team explains how to pay.",
+    a: "Yes, once our team has verified your application. Log in to your account, or use the Pay now button on this page, and pay by UPI, card, net banking or wallet.",
   },
   {
     q: "I live outside Indore and Mumbai. Can I join?",
