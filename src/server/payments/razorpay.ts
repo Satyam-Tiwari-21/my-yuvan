@@ -26,7 +26,15 @@ export function publicKeyId(): string {
   return keyId();
 }
 
-export class RazorpayError extends Error {}
+export class RazorpayError extends Error {
+  constructor(
+    message: string,
+    /** Razorpay's HTTP status, or 0 when no request was made. */
+    readonly status = 0,
+  ) {
+    super(message);
+  }
+}
 
 async function call<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   if (!paymentsEnabled()) throw new RazorpayError("Razorpay is not configured.");
@@ -42,7 +50,7 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown })
   });
   const data = (await res.json().catch(() => null)) as (T & { error?: { description?: string } }) | null;
   if (!res.ok || !data) {
-    throw new RazorpayError(`Razorpay ${path} responded ${res.status}: ${data?.error?.description ?? "no details"}`);
+    throw new RazorpayError(`Razorpay ${path} responded ${res.status}: ${data?.error?.description ?? "no details"}`, res.status);
   }
   return data;
 }

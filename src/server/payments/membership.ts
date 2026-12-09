@@ -6,6 +6,8 @@ import {
   capturePayment,
   fetchOrder,
   fetchOrderPayments,
+  RazorpayError,
+  type RazorpayOrder,
   type RazorpayPayment,
 } from "./razorpay";
 
@@ -75,10 +77,28 @@ export async function reconcileOpenOrders(submissionId: string): Promise<boolean
   const open = (await store.listPayments(submissionId)).filter((p) => p.status === "created").slice(0, 3);
   let found = false;
   for (const p of open) {
-    const order = await fetchOrder(p.orderId);
-    if (order.status !== "paid") continue;
+    const order = await fetchOrderIfKnown(p.orderId);
+    if (!order || order.status !== "paid") continue;
     const captured = (await fetchOrderPayments(p.orderId)).find((x) => x.status === "captured");
     if (captured && (await recordPayment(p.orderId, captured)) === "paid") found = true;
   }
   return found;
+}
+
+/**
+ * An order Razorpay no longer knows under the current keys (made in Test mode before the
+ * switch to Live, or under keys since replaced) cannot have been paid on this account, so
+ * it must not block a new payment. Any other error (network, Razorpay down) still throws:
+ * then we can't rule out an earlier payment, and never risk charging twice.
+ */
+async function fetchOrderIfKnown(orderId: string): Promise<RazorpayOrder | null> {
+  try {
+    return await fetchOrder(orderId);
+  } catch (e) {
+    if (e instanceof RazorpayError && (e.status === 400 || e.status === 404) && /does not exist|not found/i.test(e.message)) {
+      console.warn(`[payments] skipping ${orderId}: Razorpay doesn't know it under the current keys.`);
+      return null;
+    }
+    throw e;
+  }
 }
