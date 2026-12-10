@@ -9,7 +9,7 @@ import { cn, formatINR } from "@/lib/utils";
 import { getDashboard, type Dashboard } from "@/server/members/dashboard";
 import type { MembershipRecord } from "@/server/db/types";
 import { membershipFeePaise } from "@/server/payments/membership";
-import { paymentsEnabled } from "@/server/payments/razorpay";
+import { onlinePaymentEnabled, paymentPageUrl } from "@/server/payments/razorpay";
 import { MemberLogoutButton } from "./MemberLogoutButton";
 import { PayFeeButton } from "./PayFeeButton";
 
@@ -209,10 +209,10 @@ function MemberIdCard({ name, membership: m }: { name: string; membership: Membe
           <CardField label="Fee" value={fee} />
         </dl>
       </div>
-      {m.feeStatus === "pending" && paymentsEnabled() && (
-        <PayFeeButton amountLabel={formatINR(membershipFeePaise() / 100)} />
+      {m.feeStatus === "pending" && onlinePaymentEnabled() && (
+        <PayFeeButton amountLabel={formatINR(membershipFeePaise() / 100)} viaPaymentPage={Boolean(paymentPageUrl())} />
       )}
-      {m.feeStatus === "pending" && !paymentsEnabled() && (
+      {m.feeStatus === "pending" && !onlinePaymentEnabled() && (
         <p className="mt-4 flex items-start gap-2 text-sm text-ink-soft">
           <PartyPopper className="mt-0.5 size-4 shrink-0 text-saffron-deep" aria-hidden />
           Our team will share how to pay your membership fee. Online payment is coming soon.

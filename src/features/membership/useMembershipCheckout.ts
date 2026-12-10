@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { confirmMembershipPayment, startMembershipPayment } from "@/app/(site)/account/payActions";
 import { site } from "@/data/site";
 
@@ -41,7 +41,10 @@ function loadCheckout(): Promise<void> {
  */
 export type CheckoutPhase = "idle" | "starting" | "open" | "confirming" | "done" | "notVerified";
 
-/** Pays the logged-in member's membership fee with Razorpay Checkout (UPI, cards, net banking, wallets). */
+/**
+ * Pays the logged-in member's membership fee: on the hosted Razorpay Payment Page when
+ * RAZORPAY_PAYMENT_PAGE_URL is set, otherwise with Razorpay Checkout on our site.
+ */
 export function useMembershipCheckout() {
   const router = useRouter();
   const [phase, setPhase] = useState<CheckoutPhase>("idle");
@@ -49,6 +52,16 @@ export function useMembershipCheckout() {
   const [, startRefresh] = useTransition();
 
   const refresh = () => startRefresh(() => router.refresh());
+
+  // Coming back from the Payment Page with the browser's Back button restores this page as it
+  // was left ("Please wait…"): make the button usable again.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setPhase((p) => (p === "starting" ? "idle" : p));
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   async function pay() {
     setError(null);
@@ -68,6 +81,11 @@ export function useMembershipCheckout() {
         setError(start.error ?? "Something went wrong. Please try again.");
         setPhase("idle");
         return;
+      }
+      if (start.mode === "page") {
+        // Hosted Razorpay Payment Page. It sends the member back to /account/payment-success when paid.
+        window.location.assign(start.url);
+        return; // stays "starting" while the browser leaves the page
       }
       await loadCheckout();
       if (!window.Razorpay) throw new Error("Checkout unavailable");
@@ -91,7 +109,8 @@ export function useMembershipCheckout() {
           }).catch(() => ({ ok: false as const, error: "We couldn't confirm your payment yet. Please don't pay again; call us if it doesn't show soon." }));
           if (res.ok) {
             setPhase("done");
-            refresh();
+            // Verified and recorded: show the receipt page for this order.
+            router.push(`/account/payment-success?order=${encodeURIComponent(r.razorpay_order_id)}`);
           } else {
             setError(res.error);
             setPhase("done"); // money may have been taken: don't offer to pay again

@@ -52,6 +52,33 @@ export function paymentsEnabled(): boolean {
   return Boolean(keyId() && keySecret());
 }
 
+/**
+ * The hosted Razorpay Payment Page for the membership fee (RAZORPAY_PAYMENT_PAGE_URL), or ""
+ * when it isn't set. When set, "Pay now" sends approved members there instead of opening
+ * Checkout on our site. Server only, so the link is handed out only to approved members.
+ * Only https links on Razorpay's own domains (rzp.io, razorpay.com) are used.
+ */
+export function paymentPageUrl(): string {
+  const raw = cleanKey("RAZORPAY_PAYMENT_PAGE_URL");
+  if (!raw) return "";
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase();
+    if (u.protocol === "https:" && (host === "rzp.io" || host === "razorpay.com" || host.endsWith(".razorpay.com"))) {
+      return u.toString();
+    }
+  } catch {
+    // fall through
+  }
+  console.warn("[payments] RAZORPAY_PAYMENT_PAGE_URL is not an https rzp.io or razorpay.com link; ignoring it.");
+  return "";
+}
+
+/** True when members can pay online, by the Payment Page or by Checkout on our site. */
+export function onlinePaymentEnabled(): boolean {
+  return Boolean(paymentPageUrl()) || paymentsEnabled();
+}
+
 /** The public key id the browser's Checkout needs (safe to share; the secret never leaves the server). */
 export function publicKeyId(): string {
   return keyId();

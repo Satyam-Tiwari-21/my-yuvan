@@ -5,8 +5,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useMembershipCheckout } from "@/features/membership/useMembershipCheckout";
 
-/** "Pay membership fee" on the member card: opens Razorpay Checkout (UPI, cards, net banking, wallets). */
-export function PayFeeButton({ amountLabel }: { amountLabel: string }) {
+/**
+ * "Pay membership fee" on the member card: opens the Razorpay Payment Page, or Razorpay Checkout
+ * on our site when no Payment Page is set up (UPI, cards, net banking, wallets either way).
+ */
+export function PayFeeButton({ amountLabel, viaPaymentPage }: { amountLabel: string; viaPaymentPage: boolean }) {
   const { phase, error, pay, busy } = useMembershipCheckout();
   return (
     <div className="mt-4 rounded-2xl border border-saffron/40 bg-saffron/10 p-5">
@@ -15,6 +18,12 @@ export function PayFeeButton({ amountLabel }: { amountLabel: string }) {
         Pay your joining and first-year fee of <strong className="text-navy">{amountLabel}</strong> online by UPI, card,
         net banking or wallet.
       </p>
+      {viaPaymentPage && (
+        <p className="mt-2 text-sm text-ink-soft">
+          You will go to our secure Razorpay payment page. Enter the <strong className="text-navy">same name, email and
+          mobile number</strong> you applied with, so we can match the payment to your membership.
+        </p>
+      )}
       {phase === "done" && !error ? (
         <p className="mt-4 text-sm font-semibold text-navy" role="status">
           Payment received. Thank you!

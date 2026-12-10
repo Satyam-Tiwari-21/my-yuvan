@@ -8,6 +8,7 @@ import { membershipFeePaise, reconcileOpenOrders, recordPayment } from "@/server
 import {
   createOrder,
   fetchPayment,
+  paymentPageUrl,
   paymentsEnabled,
   publicKeyId,
   RazorpayError,
@@ -16,8 +17,12 @@ import {
 import { rateLimit } from "@/server/rateLimit";
 
 export type StartPaymentResult =
+  /** Pay on the hosted Razorpay Payment Page (RAZORPAY_PAYMENT_PAGE_URL). */
+  | { ok: true; mode: "page"; url: string }
+  /** Pay in Razorpay Checkout on our own site. */
   | {
       ok: true;
+      mode: "checkout";
       keyId: string;
       orderId: string;
       amount: number;
@@ -48,6 +53,10 @@ export async function startMembershipPayment(): Promise<StartPaymentResult> {
   const target = await payableMembership();
   if ("notVerified" in target) return { ok: false, notVerified: true };
   if ("alreadyPaid" in target) return { ok: false, alreadyPaid: true };
+  // The hosted Payment Page wins when it is set up. Its payments are matched to the member by
+  // our team (admin → membership → fee "Paid"), as Razorpay doesn't tell us whose they are.
+  const pageUrl = paymentPageUrl();
+  if (pageUrl) return { ok: true, mode: "page", url: pageUrl };
   if (!paymentsEnabled()) return { ok: false, error: "Online payment isn't available yet. Please call us to pay." };
 
   const { dashboard: d, submissionId, reference } = target;
@@ -72,6 +81,7 @@ export async function startMembershipPayment(): Promise<StartPaymentResult> {
 
     return {
       ok: true,
+      mode: "checkout",
       keyId: publicKeyId(),
       orderId: order.id,
       amount,
